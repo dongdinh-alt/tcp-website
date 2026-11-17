@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viewport preview</title>
+<style>
+  /* Renders a page in a fixed-width frame (default 1440px) and scales it down to fit this window.
+     The framed page sees a real viewport of that width, so its media queries and vw units behave as on that screen. */
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bar:44px}
+  html,body{height:100%;background:#1b1c22;color:#e8e8ee;font:13px/1 system-ui,-apple-system,sans-serif;overflow:hidden}
+  .bar{height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #2c2e37;white-space:nowrap}
+  .bar b{font-weight:600;margin-right:4px}
+  .bar button{height:28px;padding:0 10px;border-radius:999px;border:1px solid #3a3d48;background:#252731;color:#e8e8ee;font:inherit;cursor:pointer}
+  .bar button.on{background:#4f66fc;border-color:#4f66fc;color:#fff}
+  .bar select{height:28px;max-width:320px;padding:0 8px;border-radius:8px;border:1px solid #3a3d48;background:#252731;color:#e8e8ee;font:inherit;cursor:pointer}
+  .bar .sep{width:1px;height:20px;background:#3a3d48;margin:0 4px}
+  .bar .info{margin-left:auto;color:#9a9db0}
+  .live{display:inline-flex;align-items:center;gap:6px}
+  .live i{width:8px;height:8px;border-radius:50%;background:#5c5f6e}
+  .live.on i{background:#3ccf7a;box-shadow:0 0 0 3px rgba(60,207,122,.18)}
+  .live.flash i{background:#fff}
+  .stage{position:relative;height:calc(100% - var(--bar));overflow:hidden;display:flex;justify-content:center}
+  iframe{position:absolute;top:0;border:0;background:#fff;transform-origin:top center}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Trang</b>
+  <select id="page" aria-label="Trang"></select>
+  <button type="button" id="reload" title="Tải lại trang">↻</button>
+  <button type="button" id="live" class="live on" title="Tự tải lại khi file thay đổi"><i></i>Live</button>
+  <span class="sep"></span>
+  <b>Viewport</b>
+  <button type="button" data-w="1920">1920</button>
+  <button type="button" data-w="1440">1440</button>
+  <button type="button" data-w="1280">1280</button>
+  <button type="button" data-w="1024">1024</button>
+  <button type="button" data-w="768">768</button>
+  <button type="button" data-w="375">375</button>
+  <span class="info" id="info"></span>
+</div>
+<div class="stage" id="stage"><iframe id="frame" title="Page preview"></iframe></div>
+<script>
+  // ?w=1440 sets the width, ?src=page.html the page; the page menu is built from /__preview/pages.json, so new pages appear on their own
+  const q = new URLSearchParams(location.search);
+  const frame = document.getElementById('frame'), stage = document.getElementById('stage'), info = document.getElementById('info');
+  const page = document.getElementById('page'), liveBtn = document.getElementById('live');
+  let w = +q.get('w') || 1440, src = q.get('src') || '', version = 0, live = q.get('live') !== '0', keepY = null;
+
+  const setParam = (k, v) => { const u = new URL(location); u.searchParams.set(k, v); history.replaceState(null, '', u); };
+  const url = s => '/' + s.replace(/^\/+/, '');
+
+  function load(preserveScroll) {
+    try { keepY = preserveScroll ? frame.contentWindow.scrollY : null; } catch (e) { keepY = null; }
+    frame.src = url(src) + (src.includes('?') ? '&' : '?') + 't=' + Date.now();   // always a fresh copy, never a cached one
+  }
+  frame.addEventListener('load', () => {   // put the reader back where they were after a live reload
+    if (keepY == null) return;
+    const y = keepY; keepY = null;
+    try { const win = frame.contentWindow; win.document.documentElement.style.scrollBehavior = 'auto'; win.scrollTo(0, y); setTimeout(() => win.scrollTo(0, y), 300); } catch (e) {}
+  });
+
+  async function buildMenu() {
+    const pages = await fetch('/__preview/pages.json', { cache: 'no-store' }).then(r => r.json()).catch(() => []);
+    const cur = page.value;
+    page.innerHTML = '';
+    const groups = {};
+    pages.forEach(p => (groups[p.group] = groups[p.group] || []).push(p));
+    Object.keys(groups).sort((a, b) => (a === '') ? -1 : (b === '') ? 1 : a.localeCompare(b)).forEach(g => {
+      const parent = g ? page.appendChild(Object.assign(document.createElement('optgroup'), { label: g })) : page;
+      groups[g].forEach(p => parent.appendChild(new Option(p.title ? `${p.title} · ${p.path}` : p.path, p.path)));
+    });
+    if (!src) {   // default: a homepage or index page, else the first page found
+      const pick = pages.find(p => /^(index|home(page)?[^/]*)\.html$/i.test(p.path)) || pages[0];
+      src = pick ? pick.path : '';
+    }
+    if (src && ![...page.options].some(o => o.value === src)) page.add(new Option(src, src), 0);
+    page.value = cur && [...page.options].some(o => o.value === cur) ? cur : src;
+    return pages;
+  }
+
+  page.addEventListener('change', () => { src = page.value; version = 0; load(false); setParam('src', src); });
+  page.addEventListener('focus', buildMenu);   // refresh the list each time it is opened
+  document.getElementById('reload').addEventListener('click', () => load(true));
+  liveBtn.addEventListener('click', () => { live = !live; liveBtn.classList.toggle('on', live); setParam('live', live ? 1 : 0); });
+  liveBtn.classList.toggle('on', live);
+
+  async function poll() {   // live reload: the server reports the page's newest change; reload when it moves
+    if (live && src && !document.hidden) {
+      try {
+        const { v } = await fetch('/__preview/version?src=' + encodeURIComponent(src), { cache: 'no-store' }).then(r => r.json());
+        if (version && v > version) { load(true); liveBtn.classList.add('flash'); setTimeout(() => liveBtn.classList.remove('flash'), 400); }
+        version = v;
+      } catch (e) {}
+    }
+    setTimeout(poll, 1000);
+  }
+
+  function fit() {
+    const s = Math.min(1, stage.clientWidth / w);
+    frame.style.width = w + 'px';
+    frame.style.height = (stage.clientHeight / s) + 'px';      // fill the stage height at this scale
+    frame.style.transform = `scale(${s})`;
+    info.textContent = `${w} × ${Math.round(stage.clientHeight / s)} · shown at ${Math.round(s * 100)}%`;
+    document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === w));
+  }
+  document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => { w = +b.dataset.w; fit(); setParam('w', w); }));
+  addEventListener('resize', fit); fit();
+
+  buildMenu().then(() => { if (src) { load(false); setParam('src', src); } poll(); });
+</script>
+</body>
+</html>

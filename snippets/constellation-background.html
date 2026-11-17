@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constellation background</title>
+<!--
+  Constellation background (shadcn-style), saved from the homepage book band on request.
+  To reuse: put <canvas class="book-stars" aria-hidden="true"></canvas> as the first child of a position:relative block,
+  copy the .book-stars CSS rule and the script below (it needs a `still` flag for prefers-reduced-motion).
+  Tweak LINK (point-to-point link distance), PLINK (pointer link distance), the density divisor (6500) and the rgba colours.
+-->
+<style>
+:root{--primary-bright:#4f66fc}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#fff;padding:48px}
+.demo{position:relative;height:420px;border-radius:32px;background:linear-gradient(120deg,#f8f8fa 0%,#f2f3f6 55%,#e9ebf0 100%);display:flex;align-items:center;padding:56px}
+.demo h1{position:relative;z-index:1;font-size:36px;color:#0d0f15}
+.book-stars{position:absolute;inset:0;z-index:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}   /* constellation: drifting points linked by faint lines; the pointer links in too */
+</style></head><body>
+<div class="demo"><canvas class="book-stars" aria-hidden="true"></canvas><h1>Constellation background</h1></div>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Book band constellation: indigo points drift slowly and link to near neighbours; the pointer joins in as a node; runs only while on screen
+  const sky = document.querySelector('.book-stars');
+  if (sky) {
+    const ctx = sky.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), LINK = 130, PLINK = 170;
+    const host = sky.parentElement, mouse = { x: -1e4, y: -1e4 };
+    let W = 0, H = 0, pts = [], raf = 0, last = 0;
+    const seed = () => {
+      const r = sky.getBoundingClientRect(); W = r.width; H = r.height;
+      sky.width = W * dpr; sky.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = Array.from({ length: Math.round(W * H / 6500) }, () => {
+        const ang = Math.random() * 6.283, sp = 6 + Math.random() * 10;   // px per second
+        return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 1 + Math.random() * 1.2 };
+      });
+    };
+    const draw = t => {
+      const dt = Math.min(t - last, 50) / 1000; last = t;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        if (!still) {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+        }
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < LINK) { ctx.strokeStyle = 'rgba(79,102,252,' + (.28 * (1 - d / LINK)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < PLINK) { ctx.strokeStyle = 'rgba(79,102,252,' + (.5 * (1 - dm / PLINK)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(79,102,252,.55)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      if (!still) raf = requestAnimationFrame(draw);
+    };
+    host.addEventListener('pointermove', e => { const r = sky.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (still) draw(0); });
+    host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; if (still) draw(0); });
+    seed(); addEventListener('resize', () => { seed(); if (still) draw(0); });
+    if (still) draw(0);
+    else new IntersectionObserver(([en]) => { cancelAnimationFrame(raf); if (en.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(draw); } }).observe(sky);
+  }
+
+})();
+</script>
+</body></html>

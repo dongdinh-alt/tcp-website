@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talent Connect Plus - Trang chủ (Option 2)</title>
+<meta name="description" content="Talent Connect Plus kết nối trí tuệ lãnh đạo, tích hợp đào tạo và tư vấn phát triển năng lực, kiến tạo tăng trưởng bền vững.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* TCP Design System v2 - tokens + components (from themes/tcp-v2/preview.html) */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* Colors - TCP palette */
+  --canvas:#ffffff;
+  --surface-indigo:#f7f7fb;
+  --surface-subtle:#f8f8fa;
+  --primary-deep:#0b0b40;
+  --primary:#1f1f6d;
+  --primary-bright:#4f66fc;
+  --primary-bright-on-dark:#8091fd;
+  --primary-tint:#dfe7fb;
+  --primary-wash:#eef3ff;
+  --secondary:#f2552c;
+  --ink:#0d0f15;
+  --ink-secondary:#3b3e48;
+  --ink-muted:#686d7c;
+  --ink-subtle:#a3a6b0;
+  --hairline:#e8e8e8;
+  --border-strong:#b1b5c0;
+  --danger:#df3500;
+  --media-fill:#eeeff3;
+
+  /* Translucent */
+  --glass-light:rgba(255,255,255,.5);
+  --glass-button:rgba(255,255,255,.3);
+  --hairline-inverse:#ffffff3d;
+  --hairline-glass:#ffffff1f;   /* 12% white: borders of translucent glass surfaces on dark */
+  --ink-inverse-soft:#ffffffcc;
+  --scrim:rgba(13,15,21,.2);
+
+  /* Gradients */
+  --gradient-hero:linear-gradient(225deg,#4f66fc 0%,#8091fd 40%,#eef3ff 100%);
+  --gradient-twilight:linear-gradient(135deg,#1f1f6d 0%,#4f66fc 100%);
+  --gradient-rise:linear-gradient(135deg,#ebedff 0%,#8091fd 50%,#1f1f6d 100%);
+  --gradient-glass:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.04));
+  --gradient-fade-ink:linear-gradient(rgba(13,15,21,0),#0d0f15 80%,#0d0f15);
+
+  /* Shadows */
+  --shadow-card:rgba(0,0,0,0) 0 0 0 0,rgba(0,0,0,0) 0 0 0 0,rgba(13,15,21,.04) 0 4px 8px 0;
+  --shadow-menu:0 22px 40px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04);
+  --shadow-overlay:rgba(0,0,0,.35) 0 5px 15px 0;
+
+  /* Type */
+  --font-display:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* Radius */
+  --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-cta:32px;--r-full:9999px;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-size:18px;font-weight:500;line-height:24px;height:48px;padding:0 20px;border-radius:var(--r-cta);cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:opacity .15s,transform .15s,background .15s,border-color .15s,color .15s}
+.btn:hover,.btn.is-hover{transform:scale(1.03)}   /* every button lifts slightly on hover; press still shrinks it */
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
+.btn-primary{background:var(--gradient-twilight);color:#fff;border-color:transparent}
+.btn-primary:hover,.btn-primary.is-hover{filter:brightness(1.12)}
+.btn-secondary{background:var(--primary-wash);color:var(--primary);border-color:transparent}
+.btn-secondary:hover,.btn-secondary.is-hover{background:var(--primary-tint)}
+.btn-glass{background:var(--glass-button);color:var(--ink);border-color:#fff}
+.btn-glass:hover,.btn-glass.is-hover{background:rgba(255,255,255,.7)}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--border-strong)}
+.btn-outline:hover,.btn-outline.is-hover{border-color:var(--ink)}
+.btn-inv-primary{background:var(--scrim);color:#fff;border-color:#fff}
+.btn-inv-primary:hover,.btn-inv-primary.is-hover{background:rgba(13,15,21,.35)}
+.btn-inv-secondary{background:#fff;color:var(--ink);border-color:#fff}
+.btn-inv-secondary:hover{opacity:.9}
+.btn[disabled],.btn.is-disabled{background:var(--surface-indigo);color:var(--ink-subtle);border-color:var(--hairline);cursor:not-allowed;opacity:1;transform:none}
+.btn.is-focus{outline:2px solid var(--primary-bright);outline-offset:2px}
+.btn-md{height:40px;padding:0 16px;border-radius:var(--r-full);font-size:16px;font-weight:600;letter-spacing:-.04px;line-height:22px}
+.btn-sm{height:32px;padding:0 12px;border-radius:var(--r-full);font-size:14px;font-weight:600;line-height:20px}
+.btn-text{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:18px;font-weight:500;line-height:24px;color:var(--primary);transition:color .2s}
+.btn-text .arr{transition:transform .2s}
+.btn-text:hover,.btn-text.is-hover{color:var(--primary-bright)}
+.btn-text:hover .arr,.btn-text.is-hover .arr{transform:translateX(4px)}
+.btn-text.on-dark{color:#fff}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);background:#fff;color:var(--primary);cursor:pointer;transition:border-color .15s,background .15s}
+.icon-btn:hover,.icon-btn.is-hover{border-color:var(--ink-subtle)}
+.icon-btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--r-full);font-family:var(--font-display);font-size:13px;font-weight:600;line-height:16px;background:var(--glass-light);color:var(--ink-secondary);border:1px solid rgba(13,15,21,.08);white-space:nowrap}
+.tag-cool{background:var(--surface-indigo);border-color:var(--hairline)}
+.tag-wash{background:var(--primary-wash);color:var(--primary);border-color:transparent}
+.tag-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag-on-dark{background:rgba(255,255,255,.08);color:#fff;border-color:var(--hairline-glass)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:var(--r-full);font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:-.04px;color:var(--ink);background:#fff;border:1px solid var(--hairline);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover,.chip.is-hover{border-color:var(--ink)}
+.chip.is-selected{background:var(--primary-bright);color:#fff;border-color:var(--primary-bright)}
+.chip svg{width:14px;height:14px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:var(--r-full);font-family:var(--font-display);font-size:12px;font-weight:700;line-height:1}
+.badge-accent{background:var(--secondary);color:#fff}
+.badge-primary{background:var(--primary);color:#fff}
+.badge-neutral{background:var(--surface-indigo);color:var(--ink-secondary);box-shadow:inset 0 0 0 1px var(--hairline)}
+.badge-danger{background:#fff;color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.badge-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.field{display:flex;flex-direction:column;gap:8px;min-width:200px;flex:1}
+.field-label{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink)}
+.field-hint{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.field-error{font-size:13px;line-height:18px;color:var(--danger);font-weight:500}
+.text-field{height:48px;padding:0 16px;border:1px solid var(--hairline);border-radius:var(--r-lg);background:#fff;font-family:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.text-field::placeholder{color:var(--ink-muted)}
+.text-field:hover{border-color:var(--border-strong)}
+.text-field:focus,.text-field.is-focus{border-color:var(--primary-bright);box-shadow:0 0 0 1px var(--primary-bright)}
+.text-field.is-error{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+.text-field:disabled{background:var(--surface-indigo);color:var(--ink-subtle)}
+textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24px}
+.select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10' fill='none' stroke='%230d0f15' stroke-width='1.6'%3E%3Cpath d='m2 3.5 3 3 3-3'/%3E%3C/svg%3E") right 16px center no-repeat;padding-right:40px}
+.card{width:260px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:16px;transition:background-color .25s,border-color .2s,box-shadow .2s}
+.card:hover,.card.is-hover{background-color:rgba(255,255,255,.92);box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.card .img{height:140px;border-radius:var(--r-md);background:var(--gradient-hero)}
+.card h5{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.card p{font-size:16px;line-height:24px;color:var(--ink-muted)}
+.card.glass{background:rgba(255,255,255,.06);border-color:var(--hairline-glass)}
+.card.glass:hover,.card.glass.is-hover{background-color:rgba(255,255,255,.14)}
+.card.glass h5{color:#fff}
+.card.glass p{color:var(--ink-inverse-soft)}
+.card.glass .img{background:var(--gradient-twilight)}
+.use-case{display:flex;flex-direction:column;gap:16px;max-width:240px}
+.uc-icon{width:40px;height:40px;border-radius:50%;background:var(--primary-wash);color:var(--primary);border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background .2s,color .2s,border-color .2s}
+.uc-icon svg{width:20px;height:20px;stroke-width:1.8}
+.uc-icon.on-dark{background:rgba(255,255,255,.12);color:#fff;border-color:var(--hairline-glass)}
+.uc-icon.gray{background:var(--surface-subtle);color:var(--ink-secondary);border-color:var(--hairline)}
+.uc-icon.is-active{background:var(--secondary);color:#fff;border-color:transparent}
+.uc-title{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.uc-body{font-size:16px;line-height:24px;color:var(--ink-muted)}
+.stat-card{width:220px;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:24px;background:#fff}
+.stat-num{font-family:var(--font-display);font-size:48px;font-weight:600;letter-spacing:-1.29px;line-height:51px;color:var(--ink)}
+.stat-num em{font-style:normal;color:var(--primary-bright)}
+.stat-label{font-size:15px;line-height:22px;color:var(--ink-muted);margin-top:8px}
+.stat-card.bare{width:auto;background:none;border:0;border-radius:0;padding:0}
+.stat-row{display:flex;flex-wrap:wrap;gap:24px 0}
+.stat-row .stat-card.bare{padding:0 32px}
+.stat-row .stat-card.bare:first-child{padding-left:0}
+.stat-row .stat-card.bare + .stat-card.bare{border-left:1px solid var(--hairline)}
+.stat-card.bare.on-dark .stat-num{color:#fff}
+.stat-card.bare.on-dark .stat-num em{color:var(--primary-bright-on-dark)}
+.stat-card.bare.on-dark .stat-label{color:var(--ink-inverse-soft)}
+.stat-row .stat-card.bare.on-dark + .stat-card.bare.on-dark{border-left-color:var(--hairline-inverse)}
+.overline{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.6px;line-height:16px;text-transform:uppercase;color:var(--primary-bright)}   /* one overline style everywhere: 12/700/16, +0.6px, uppercase, Primary Bright */
+.img-card{--ease:cubic-bezier(.22,1,.36,1);position:relative;width:300px;height:400px;border-radius:var(--r-xl);overflow:hidden;background:var(--gradient-twilight);color:#fff;display:flex;align-items:flex-end;isolation:isolate;box-shadow:var(--shadow-card)}
+.img-card > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.img-card::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,64,0) 15%,rgba(11,11,64,.75) 50%,rgba(11,11,64,.95) 100%);transition:opacity .6s var(--ease)}
+.img-card:hover > img,.img-card.is-hover > img{transform:scale(1.06)}
+.ic-body{padding:24px;display:flex;flex-direction:column;gap:8px}
+.ic-eyebrow{font-family:var(--font-display);font-size:13px;font-weight:600;line-height:18px;color:var(--primary-bright-on-dark)}
+.ic-title{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-0.43px;line-height:27px}
+.ic-desc{font-size:15px;line-height:22px;color:var(--ink-inverse-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ic-cta{margin-top:12px}
+.course-card,.expert-card{width:280px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:12px 12px 16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.expert-card{width:240px}
+.course-card:hover,.course-card.is-hover,.expert-card:hover,.expert-card.is-hover{box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.cc-media{position:relative;height:160px;border-radius:var(--r-md);overflow:hidden;background:var(--gradient-hero)}
+.course-card .cc-media{height:auto;aspect-ratio:16/10}
+.expert-card .cc-media{height:auto;aspect-ratio:1/1;background:linear-gradient(180deg,#eef3ff 0%,#dfe7fb 100%)}
+.expert-card .cc-media::before{content:"";position:absolute;inset:0;z-index:0;background:var(--gradient-rise);opacity:0;transition:opacity .45s ease}
+.expert-card .cc-media img{position:relative;z-index:1}
+.expert-card:hover .cc-media::before,.expert-card.is-hover .cc-media::before{opacity:1}
+.cc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.expert-card .cc-media img{object-position:center top}
+.course-card:hover .cc-media img,.course-card.is-hover .cc-media img,.expert-card:hover .cc-media img,.expert-card.is-hover .cc-media img{transform:scale(1.06)}
+.cc-media .badge{position:absolute;top:10px;left:10px}
+.cc-body{display:flex;flex-direction:column;gap:4px;padding:4px 4px 0;flex:1}
+.cc-body .overline{margin-bottom:2px}
+.cc-title{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.2px;line-height:24px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.cc-sherpa{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--ink-secondary);margin-top:8px}
+.cc-sherpa b{font-weight:600;color:var(--ink)}
+.cc-meta{font-size:13px;line-height:18px;color:var(--ink-muted);display:flex;gap:8px;flex-wrap:wrap}
+.cc-meta i{color:var(--ink-subtle);font-style:normal}
+.cc-role{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.cc-meta i{display:none}
+.cc-meta span ~ span::before{content:'·';margin-right:8px;color:var(--ink-subtle)}
+.cc-price{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:28px;color:var(--ink);margin-top:auto;padding-top:12px;border-top:1px solid var(--hairline)}
+.cc-price s{font-size:14px;font-weight:500;color:var(--ink-muted);margin-left:6px;letter-spacing:0}
+.cc-meta{margin-bottom:12px}
+.cc-ctas{display:flex;gap:8px;padding:0 4px}
+.cc-ctas .btn-secondary{flex:1}
+.btn-round{width:40px;padding:0}
+.btn-round svg{width:18px;height:18px}
+.topic-tile{width:200px;display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);box-shadow:var(--shadow-card);transition:box-shadow .2s}
+.topic-tile b{font-family:var(--font-display);font-size:16px;font-weight:600;line-height:22px;color:var(--ink)}
+.topic-tile .tt-count{font-size:13px;line-height:18px;color:var(--ink-muted);margin-top:-8px}
+.topic-tile:hover,.topic-tile.is-hover{box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.topic-tile:hover .uc-icon,.topic-tile.is-hover .uc-icon{background:var(--secondary);color:#fff;border-color:transparent}
+.impact-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);overflow:hidden}
+.impact-stat{display:flex;flex-direction:column;gap:12px;padding:24px}
+.impact-stat + .impact-stat{border-left:1px solid var(--hairline)}
+.impact-stat .stat-num{color:var(--primary)}
+.impact-stat .stat-num i{font-style:normal;color:var(--primary)}
+.impact-stat .stat-label{margin-top:0}
+.t-card{display:flex;flex-direction:column;gap:32px;width:100%;max-width:760px;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:32px 32px 24px;box-shadow:var(--shadow-card);margin:0}
+/* homepage quote card: square photo on the left, quote (italic) and person on the right */
+.t-track .t-card{flex-direction:row;align-items:stretch;gap:32px;min-height:300px;padding:0 32px 0 0;overflow:hidden;border:0}   /* no outline: the photo runs to the card edge with nothing framing it */
+.t-photo{flex:none;width:300px;align-self:stretch;overflow:hidden}
+.t-photo:has(.t-ini){background:var(--gradient-twilight)}   /* flush with the card's top, bottom and left edge; the card is at least as tall as it is wide */
+.t-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.42)}
+.t-photo img[src^="Testimonials/"]{transform:none}   /* local stock portraits are full square photos, not circle cut-outs */   /* the source photos are circular cut-outs: zooming by √2 crops to the square inside the circle */
+.t-photo .t-ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:72px;font-weight:700;color:#fff}
+.t-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding:32px 0 16px}
+.t-track .t-card blockquote{font-style:italic;font-weight:400}
+.t-main .t-who{padding:16px 0 4px}
+.t-card blockquote{font-family:var(--font-display);font-size:19px;font-weight:500;line-height:29px;letter-spacing:-.2px;color:var(--ink-secondary);text-wrap:pretty}
+.t-card blockquote::before{content:'“'}
+.t-card blockquote::after{content:'”'}
+.t-who{display:flex;align-items:center;gap:16px;margin-top:auto;padding:20px 8px;border-top:1px solid var(--hairline)}
+.t-who img,.t-who .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:var(--gradient-hero);border:2px solid var(--secondary)}
+.t-person{flex:1;min-width:0}
+.t-person b{display:block;font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.2px;line-height:24px;color:var(--primary)}
+.t-person span{display:block;font-size:15px;font-weight:500;line-height:22px;color:var(--ink-muted)}
+.t-meta{text-align:right;flex:none;max-width:45%}
+.t-meta b{display:block;font-family:var(--font-display);font-size:15px;font-weight:500;line-height:21px;color:var(--ink)}
+.t-meta span{display:block;font-size:15px;font-weight:500;line-height:22px;color:var(--ink-muted)}
+.form-card{width:380px;background:#fff;border-radius:var(--r-xl);padding:24px;box-shadow:var(--shadow-overlay);display:flex;flex-direction:column;gap:16px}
+.form-card .field{min-width:0}
+.req{color:var(--secondary)}
+.form-card .btn{width:100%}
+.form-note{font-size:12px;line-height:18px;color:var(--ink-muted);text-align:center}
+.mega-label{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:19px;color:var(--ink);margin:0 12px 6px}
+.mega-link{display:block;font-family:var(--font-display);font-size:16px;font-weight:500;line-height:24px;color:var(--ink);padding:8px 12px;border-radius:var(--r-sm)}
+.mega-link:hover,.mega-link.is-hover{background:var(--surface-indigo)}
+.mega-link small{display:block;font-size:13px;line-height:18px;color:var(--ink-muted);font-weight:400}
+.cta-band{width:100%;border-radius:32px;background:var(--gradient-twilight);padding:56px 32px;text-align:center;color:#fff}
+.cta-band h4{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:39px}
+.cta-band p{font-size:18px;line-height:26px;color:var(--ink-inverse-soft);margin:14px auto 0;max-width:460px}
+.cta-band .row{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.has-pattern{position:relative;overflow:hidden}
+.has-pattern > *:not(.tri-canvas){position:relative;z-index:1}
+.tri-canvas{position:absolute;inset:0;pointer-events:none;z-index:0}
+
+/* Page layout - Amplitude-style stacked section sheets */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-body);background:var(--primary-deep);color:var(--ink-secondary);font-size:18px;line-height:28px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{display:block;max-width:100%}
+::selection{background:rgba(79,102,252,.18);color:var(--ink)}
+:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
+.text-field:focus-visible{outline:none}   /* fields show focus with their own border ring; no second outline */
+.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-full);font-weight:600;font-size:14px}
+.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ── HEADER: a floating solid white pill at all times ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;pointer-events:none}
+.nav-row{position:relative;pointer-events:auto;height:64px;display:flex;align-items:center;gap:20px;border:1px solid transparent;border-radius:var(--r-full);transition:max-width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1),padding .45s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s,border-color .3s}
+/* the row has the pill's exact geometry at the top too, so scrolling only fades the pill in behind the same items */
+.nav .nav-row{max-width:1200px;height:56px;margin-top:12px;padding:0 8px 0 20px}
+.nav.scrolled .nav-row{background:#fff;border-color:#fff;box-shadow:0 4px 11px rgba(11,11,64,.12),0 1px 2px rgba(11,11,64,.06)}
+.nav-logo .logo,.nav-link,.nav-icon,.nav-lang{transition:color .3s,background .2s}
+.nav:not(.scrolled):not(.open):not(.closing) .nav-logo .logo,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .nav-link,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .dd > .nav-link,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-icon,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-lang{color:var(--ink)}
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .nav-link:hover,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .dd > .nav-link:hover,
+.nav:not(.scrolled):not(.open):not(.closing) .dd.open > .nav-link,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-icon:hover,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-lang:hover{background:rgba(13,15,21,.06)}
+.nav-logo{flex:none}
+.nav-logo .logo{height:30px;width:auto;color:var(--primary);display:block}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-link{font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:-.04px;line-height:22px;color:var(--ink);padding:7px 14px;border-radius:var(--r-full);display:inline-flex;align-items:center;gap:4px;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s}
+.nav-link:hover,.dd.open > .nav-link{background:rgba(13,15,21,.06)}
+.nav-link svg{transition:transform .2s}
+/* dropdown panels hang from the whole header row, so they match its width */
+.dd{position:static}
+.dd.open > .nav-link svg{transform:rotate(180deg)}
+.dd-panel{position:absolute;top:calc(100% + 10px);left:0;right:0;display:grid;gap:20px;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow-menu);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd.open .dd-panel{opacity:1;visibility:visible;transform:none}
+/* tabbed mega menus are narrower than the nav and centred under it */
+.dd-panel.mega-tabs{left:50%;right:auto;width:min(880px,100%);transform:translate(-50%,-6px)}
+.dd.open .dd-panel.mega-tabs{transform:translate(-50%,0)}
+.dd-panel.mega-sm{width:min(600px,100%);grid-template-columns:260px minmax(0,1fr)}
+/* Training: pillar tabs on the left; hovering a tab shows that pillar's courses on the right */
+.mega-tabs{grid-template-columns:360px minmax(0,1fr);gap:0;padding:12px}
+.mt-tabs{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:2px;padding-right:12px;border-right:1px solid var(--hairline)}
+.mt-tab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;white-space:nowrap;border:0;border-radius:var(--r-md);background:none;text-align:left;font-family:var(--font-display);font-size:15px;font-weight:600;line-height:21px;color:var(--primary);cursor:pointer;transition:background .15s,color .15s}
+.mt-tab small{display:block;font-family:var(--font-body);font-size:12px;font-weight:500;line-height:17px;color:var(--ink-muted);margin-top:2px}
+.mt-tab svg{flex:none;color:var(--ink-subtle);transition:transform .2s,color .2s}
+.mt-tab.is-active{background:var(--surface-indigo);color:var(--primary)}
+.mt-tab.is-active svg{color:var(--primary);transform:translateX(2px)}
+.mt-all{margin:8px 12px 4px;padding-top:12px;border-top:1px solid var(--hairline);font-size:15px}
+.mt-pane{grid-column:2;grid-row:1;display:none;grid-template-columns:1fr;align-content:start;gap:2px;padding:4px 8px 4px 20px}
+.mt-pane.is-active{display:grid;animation:mtIn .25s ease both}
+.mt-pane .mega-label{display:none}
+@keyframes mtIn{from{opacity:0;transform:translateX(6px)}}
+.mega-link{font-size:15px;line-height:21px}
+.nav-m-extra{display:none}
+.m-stack{display:none}
+.nav-tools{display:flex;align-items:center;gap:4px;flex:none}
+.nav-icon{position:relative;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:none;border:0;cursor:pointer;transition:background .2s}
+.nav-icon[hidden]{display:none}   /* cart is hidden for now */
+.nav-icon:hover{background:rgba(13,15,21,.06)}
+.nav-lang{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--ink);padding:8px 12px;border-radius:var(--r-full)}
+.nav-lang:hover{background:rgba(13,15,21,.06)}
+.nav-cta{margin-left:8px}
+.nav-burger{display:none}
+.nav-burger span{display:inline-flex}
+.nav-burger .i-close,.nav.open .nav-burger .i-menu{display:none}
+.nav.open .nav-burger .i-close{display:inline-flex}
+.cart-count{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-full);background:var(--secondary);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.cart-count[hidden]{display:none}
+.bump .cart-count{animation:bump .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{50%{transform:scale(1.35)}}
+
+/* ── SECTION SHEETS: bottom-only 32px radius, each overlaps the next ── */
+/* equal visible space above and below every section. Each sheet tucks 32px under the one above, so its top padding carries that extra 32px */
+.sheet{--pad:72px;position:relative;border-radius:0 0 32px 32px;padding:calc(var(--pad) + 32px) 0 var(--pad);margin-top:-32px}
+.sheet.white{background:var(--canvas)}
+.sheet.indigo{background:var(--surface-indigo)}
+.sheet.deep{background:var(--primary-deep);color:var(--ink-inverse-soft)}
+.sheet.wash{background:var(--primary-wash)}
+.sheet.haze{background:var(--gradient-hero)}
+.sheet.twilight{background:var(--gradient-twilight);color:var(--ink-inverse-soft)}
+.sheet.impact{background:radial-gradient(ellipse 34% 90% at 0% 50%,rgba(79,102,252,.75),rgba(79,102,252,0) 100%),radial-gradient(ellipse 34% 90% at 100% 50%,rgba(79,102,252,.75),rgba(79,102,252,0) 100%),var(--primary)}   /* Primary band with a soft Primary Bright glow on each side; white type */
+.s-gap{padding-top:120px}
+
+.s-head{display:flex;flex-direction:column;gap:8px;max-width:760px;margin-bottom:44px}
+.s-head.center{text-align:center;margin-left:auto;margin-right:auto}
+.eyebrow{font-family:var(--font-display);font-size:20px;font-weight:500;line-height:28px;color:var(--ink-muted)}
+.s-title{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:43px;color:var(--ink);text-wrap:balance}
+.s-head.on-dark .eyebrow{color:var(--primary-bright-on-dark)}
+.s-head.on-dark .s-title{color:#fff}
+.s-desc{font-size:18px;line-height:28px;color:var(--ink-muted);margin-top:4px;max-width:620px;text-wrap:balance}
+.s-head.center .s-desc{margin-left:auto;margin-right:auto}
+.s-head.on-dark .s-desc{color:var(--ink-inverse-soft)}
+#c-sherpa .s-desc{max-width:none}   /* one line on desktop */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
+.head-row .s-head{margin-bottom:0}
+.arrows{display:flex;gap:8px;flex:none}
+.lead{font-size:18px;line-height:28px;margin-top:-32px;margin-bottom:32px;max-width:560px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.center-cta{display:flex;justify-content:center;margin-top:48px}
+.btn svg{flex:none}
+
+/* ── HERO ── */
+/* banner size: desktop 2:1 (1440×720, art 2880×1440), mobile 9:16 (375×667, art 1080×1920); always 600–800px tall */
+.hero{height:clamp(600px,50vw,800px);padding:0;margin-top:0;overflow:hidden;background:#000;color:var(--ink)}
+/* no z-index here: the slides must not form their own layer, or the pattern canvas (z 1) ends up under the photos */
+.hero > .hero-slides{position:absolute;inset:0;z-index:auto}
+.hero > .tri-canvas{z-index:1}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s ease,visibility 1s}
+.slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* black fades along the top and bottom edges of the photo; the copy sits in its own white card */
+/* dark theme: a Primary gradient, Primary Deep at the left edge easing into Primary and fading to clear at the halfway point; the copy on it turns white */
+.slide::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,64,.96) 0%,rgba(31,31,109,.9) 28%,rgba(31,31,109,.5) 40%,rgba(31,31,109,0) 50%)}
+.hero .slide-copy h1,.hero .slide-copy h2{color:#fff}
+.hero .slide-copy p{color:var(--ink-inverse-soft)}
+.hero .hero-tab .bar{background:rgba(255,255,255,.3)}
+.hero .hero-tab:hover .bar{background:rgba(255,255,255,.5)}
+.hero .hero-tab.is-active .bar{background:rgba(255,255,255,.3)}
+.hero .hero-tab .bar i{background:#fff}
+.slide-copy{position:relative;z-index:2;width:100%;padding-top:64px;padding-bottom:112px}
+.slide-copy h1,.slide-copy h2{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-0.9px;line-height:41px;color:var(--ink);max-width:720px;text-wrap:balance}
+@media(min-width:1024px){   /* the copy stays in the left third of the frame, over the gray */
+  .hero .slide-copy > *{max-width:440px}
+  .hero .slide-copy p{font-size:16px;line-height:25px;margin-top:16px}
+  .hero .stat-row.hero-stats{flex-wrap:nowrap;margin-top:24px}
+  .hero .stat-row.hero-stats .stat-card.bare{padding:0 20px}
+  .hero .stat-row.hero-stats .stat-card.bare:first-child{padding-left:0}
+  .hero .hero-stats .stat-label{font-size:13px;line-height:18px;color:var(--ink-inverse-soft)}
+  .hero .hero-ctas{margin-top:28px}
+}
+.slide-copy p{font-size:18px;line-height:28px;color:var(--ink-secondary);margin-top:20px;max-width:560px;text-wrap:balance}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.slide-copy > *{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.slide.is-active .slide-copy > *{opacity:1;transform:none}
+.slide.is-active .slide-copy > :nth-child(2){transition-delay:.12s}
+.slide.is-active .slide-copy > :nth-child(3){transition-delay:.24s}
+.hero-stats{margin-top:32px}
+.hero-stats .stat-num{font-size:28px;line-height:33px;letter-spacing:-0.7px}
+.hero-stats .stat-label{font-size:14px;line-height:20px;margin-top:4px}
+.hero > .hero-ctrl{position:absolute;left:0;right:0;bottom:48px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero-tabs{display:flex;gap:20px;flex:1;max-width:760px}
+.hero-tab{flex:1;display:flex;flex-direction:column;gap:12px;text-align:left;background:none;border:0;padding:8px 0;cursor:pointer;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-muted);transition:color .2s}
+.hero-tab:hover,.hero-tab.is-active{color:var(--ink)}
+.hero-tab .bar{display:block;height:3px;border-radius:var(--r-full);background:rgba(13,15,21,.1);overflow:hidden}
+.hero-tab .bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:inherit}
+/* one compact indicator: a dot per slide, the active one stretches into a pill that fills as the slide plays */
+.hero-tabs{flex:none;gap:8px;max-width:none;align-items:center}
+.hero-tab{flex:none;width:8px;gap:0;padding:12px 0;font-size:0;transition:width .4s cubic-bezier(.22,1,.36,1)}
+.hero-tab.is-active{width:48px}
+.hero-tab .bar{height:8px;background:rgba(13,15,21,.16);transition:background .2s}
+.hero-tab:hover .bar{background:rgba(13,15,21,.3)}
+.hero-tab.is-active .bar{background:var(--primary-tint)}
+.hero-tab.is-active .bar i{animation:heroFill var(--dur,6s) linear forwards}
+.hero.paused .hero-tab.is-active .bar i{animation-play-state:paused}
+.hero.still .hero-tab.is-active .bar i{animation:none;width:100%}
+@keyframes heroFill{to{width:100%}}
+.hero-arrows{display:flex;gap:8px}
+.hero-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid var(--hairline);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.hero-btn:hover{background:#fff;border-color:var(--ink-subtle)}
+
+/* ── LOGOS ── */
+.logos-label{text-align:center;font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--ink-muted);margin-bottom:32px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee + .marquee{margin-top:24px}
+.marquee-track{display:flex;align-items:center;gap:80px;width:max-content;padding-right:80px;animation:marquee 110s linear infinite}
+.marquee-track.rev{animation-direction:reverse}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track img{height:calc(var(--h) * 1.2);width:auto;transition:filter .3s,opacity .3s}
+.marquee-track img:hover{filter:none;opacity:1}
+.sol-logos{margin-bottom:72px}
+.sol-logos .logos-title{text-align:center;margin-bottom:40px}   /* same large heading as the section titles */
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ── CARDS IN LAYOUT ── */
+.grid-3 .img-card{width:auto;height:460px}
+/* scroll rows clip everything outside their box, so they carry room for the hover lift shadow (0 12px 32px) */
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px 24px 56px;margin:-24px -24px -56px;scroll-padding:0 24px}
+.track::-webkit-scrollbar{display:none}
+.track > *{scroll-snap-align:start;flex:none}
+/* C-Sherpa: full-bleed endless row; the fade lives only in the outer gutters, so cards inside the content column are never dimmed */
+.sherpa-sheet{overflow-x:clip}
+/* rounded top too: it sits above the programmes sheet (beats the stacking set in JS), so its top corners show over the white */
+.sherpa-sheet{border-radius:32px;z-index:50!important;padding-top:var(--pad)}   /* its top is not tucked under the sheet above, so no extra 32px */
+.programs{border-radius:0;background:var(--surface-indigo)}
+.sherpa-sheet{background:var(--canvas)}
+.loop-track{--edge:max(24px,calc((100vw - 1192px) / 2));margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:var(--edge);padding-right:var(--edge);scroll-padding-left:var(--edge);
+  --fade:min(var(--edge),160px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%)}
+.sherpa-sheet .expert-card{width:calc((min(100vw - 48px,1192px) - 48px) / 3)}
+.cc-media.photo{aspect-ratio:4/3}
+.cc-media.photo::before{display:none}
+/* C-Sherpa card: full-bleed photo, name and title on a frosted plate inside the photo */
+.sherpa-sheet .expert-card{position:relative;padding:0;gap:0;border:0;background:none;overflow:hidden}
+.sherpa-sheet .expert-card .cc-media.photo{border-radius:var(--r-xl)}
+/* orange north-east arrow in the bottom-right corner, level with the name plate; it stays still on hover */
+.sherpa-sheet .expert-card .cc-go{position:absolute;right:12px;bottom:25px;z-index:2;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);color:#fff;box-shadow:0 6px 18px rgba(242,85,44,.35)}
+/* hover: the whole card zooms in a little and lifts on a drop shadow */
+.sherpa-sheet .expert-card{transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.sherpa-sheet .expert-card:hover,.sherpa-sheet .expert-card.is-hover{transform:scale(1.03);box-shadow:0 20px 40px rgba(11,11,64,.18),0 4px 10px rgba(11,11,64,.08)}
+.sherpa-sheet .expert-card .cc-body{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 76px);padding:10px 16px 12px;gap:2px;border-radius:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 6px 18px rgba(11,11,64,.14)}
+.expert-card .cc-media.photo img{object-position:center 30%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-24px 0 40px}
+.course-grid .course-card{width:auto}
+.course-grid .cc-media{height:auto;aspect-ratio:16/10}
+.course-card[hidden]{display:none}
+.cc-price s{font-size:14px;font-weight:500;color:var(--ink-muted);margin-left:6px;letter-spacing:0}
+/* testimonials: centre-focused carousel. The track runs full-bleed; the centred card is solid, its neighbours fade out towards the screen edges (100% at the focused card, 0% at the edge) */
+.sheet.quotes{overflow-x:clip}
+.t-track{--tw:880px;position:relative;scroll-snap-type:x mandatory;margin:-24px calc(50% - 50vw) -56px;padding:24px calc(50vw - var(--tw) / 2) 56px;scroll-padding:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(50% - var(--tw) / 2),#000 calc(50% + var(--tw) / 2),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 calc(50% - var(--tw) / 2),#000 calc(50% + var(--tw) / 2),transparent 100%)}
+.t-who .t-ini{display:inline-flex;align-items:center;justify-content:center;background:var(--gradient-twilight);color:#fff;font-family:var(--font-display);font-size:20px;font-weight:700}
+.t-meta{max-width:42%}
+.t-track .t-card{width:var(--tw);max-width:none;flex:none;scroll-snap-align:center;transform:scale(.94);cursor:pointer;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.t-track .t-card.is-center{opacity:1;transform:none;cursor:default;box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+@media(prefers-reduced-motion:reduce){.btn:hover,.btn.is-hover{transform:none}.t-track .t-card{transition:none}}
+/* arrows sit on the left and right edges of the focused card, vertically centred */
+.t-stage{position:relative;--tw:880px}
+.t-arrow{position:absolute;top:calc(50% - 16px);z-index:2;width:48px;height:48px;transform:translate(-50%,-50%);box-shadow:0 6px 16px rgba(13,15,21,.1)}
+.t-arrow.prev{left:calc(50% - var(--tw) / 2)}
+.t-arrow.next{left:calc(50% + var(--tw) / 2)}
+.t-arrow:disabled{opacity:0;pointer-events:none}
+.sherpa-stage{--tw:100%}   /* C-Sherpa row: the arrows sit on the edges of the content width, centred on the photos */
+.sherpa-stage .t-arrow{top:calc(50% - 16px)}
+
+/* ── IMPACT (Primary Deep) ── */
+.why-card{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card)}
+.why-card h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;color:var(--ink);letter-spacing:-.2px}
+.why-card p{font-size:16px;line-height:24px;color:var(--ink-muted)}
+
+
+/* "why TCP": centred columns, each led by a square photo */
+.why-grid{gap:40px}
+.why-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.why-icon{width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.why-svg{width:144px;height:144px;overflow:visible}
+.why-svg *{transform-box:fill-box;transform-origin:center}
+/* looping motion: slow and small so three run side by side calmly */
+.a-float{animation:aFloat 4s ease-in-out infinite}
+.a-star{animation:aTwinkle 2.4s ease-in-out infinite}
+.a-s2{animation-delay:-.8s}.a-s3{animation-delay:-1.6s}
+.a-card{animation:aFloat 3.6s ease-in-out infinite}
+.a-c2{animation-delay:-1.2s}.a-c3{animation-delay:-2.4s}
+.a-gear{animation:aSpin 6s linear infinite}
+.a-bar{transform-origin:bottom;animation:aGrow 3.2s ease-in-out infinite}
+.a-b2{animation-delay:-.6s}.a-b3{animation-delay:-1.2s}
+.a-arrow{stroke-dasharray:110;animation:aDraw 3.2s ease-in-out infinite}
+.a-head{animation:aHead 3.2s ease-in-out infinite}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@keyframes aFloat{50%{transform:translateY(-5px)}}
+@keyframes aPulse{50%{transform:scale(1.15)}}
+@keyframes aTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.22) rotate(12deg)}}
+@keyframes aGrow{0%,100%{transform:scaleY(.62)}50%{transform:scaleY(1)}}
+@keyframes aDraw{0%{stroke-dashoffset:110}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-110}}
+@keyframes aHead{0%,35%{opacity:0}45%,80%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.why-svg *{animation:none!important}.a-arrow{stroke-dashoffset:0}.a-head{opacity:1}}
+.why-item .uc-title{font-size:22px;line-height:28px;letter-spacing:-.3px;max-width:320px}
+.why-item .uc-body{max-width:340px}
+.impact.twilight .why-item .uc-title{color:#fff}
+.impact.twilight .why-item .uc-body{color:var(--ink-inverse-soft)}
+.impact.twilight .impact-row{box-shadow:0 24px 60px rgba(11,11,64,.25)}
+/* Programmes by pillar: large course card (2/3) + pillar accordion (1/3) */
+.pg-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.pg-card{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:20px;transition:opacity .25s}
+.pg-card.swap{opacity:0}
+.pg-card[hidden]{display:none}
+.pg-media{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--gradient-hero)}
+.pg-media img{width:100%;height:100%;object-fit:cover}
+.pg-body{padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.pg-title{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.53px;line-height:33px;color:var(--ink);text-wrap:balance}
+.pg-sub{font-family:var(--font-display);font-size:18px;font-weight:500;line-height:26px;color:var(--primary)}
+.pg-desc{font-size:16px;line-height:26px;color:var(--ink-muted);max-width:640px;margin-top:4px}
+.pg-facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin-top:12px;padding-top:16px;border-top:1px solid var(--hairline)}
+.pg-facts li{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pg-facts span{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.pg-facts b{font-family:var(--font-display);font-size:15px;font-weight:600;line-height:21px;color:var(--ink)}
+.pg-ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pg-acc{display:flex;flex-direction:column;gap:12px}
+.pg-item{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.pg-item.open{border-color:var(--primary-tint);box-shadow:var(--shadow-card)}
+.pg-head{width:100%;display:flex;align-items:center;gap:12px;padding:16px 16px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--font-display);color:var(--ink)}
+.pg-num{font-size:12px;font-weight:700;color:var(--primary-bright);letter-spacing:.4px;flex:none}
+.pg-name{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-name small{display:block;font-family:var(--font-body);font-size:12px;font-weight:500;line-height:18px;color:var(--ink-muted);margin-top:2px}
+.pg-head svg{flex:none;color:var(--ink-muted);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.pg-item.open .pg-head svg{transform:rotate(180deg)}
+.pg-list{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1)}
+.pg-item.open .pg-list{grid-template-rows:1fr}
+.pg-list > div{overflow:hidden;display:flex;flex-direction:column;padding:0 6px}
+.pg-item.open .pg-list > div{padding-bottom:12px}
+.pg-course{position:relative;display:block;width:100%;text-align:left;background:none;border:0;border-radius:var(--r-md);padding:9px 8px 9px 12px;cursor:pointer;font-family:var(--font-display);font-size:13px;letter-spacing:-.1px;font-weight:600;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-secondary);transition:background .2s,color .2s}
+.pg-course small{display:block;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-body);font-size:12px;font-weight:400;line-height:18px;color:var(--ink-muted);margin-top:2px}
+.pg-course:hover{background:var(--surface-indigo);color:var(--ink)}
+.pg-course.is-active{background:var(--primary-wash);color:var(--primary)}
+.pg-course.is-active::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--primary-bright)}
+/* compact: tighter type and accordion rows */
+.programs .s-head{margin-bottom:32px}
+.pg-card{display:flex;flex-direction:column;gap:20px;padding:16px}   /* photo on top with the title label, facts and buttons below */
+.pg-card .pg-media{aspect-ratio:16/9}
+.pg-label{position:absolute;left:20px;bottom:20px;max-width:calc(100% - 40px);border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 6px 18px rgba(11,11,64,.14)}   /* same frosted plate as the C-Sherpa cards */
+.pg-card .pg-body{padding:0 12px 12px;gap:0}
+.pg-title{font-size:28px;line-height:34px;letter-spacing:-0.53px;color:var(--primary)}
+.pg-sub{font-size:18px;line-height:26px;color:var(--secondary)}
+.pg-facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin-top:0;padding-top:0;border-top:0}
+.pg-ctas{margin-top:20px}
+.pg-acc{gap:8px}
+.pg-head{padding:14px 18px}
+.pg-course{padding:10px 12px 10px 14px}
+.pg-course small{display:none}   /* the subtitle already shows on the card */
+.pg-course.is-active::before{top:10px;bottom:10px}
+.pg-item.open .pg-list > div{padding-bottom:10px}
+@media(prefers-reduced-motion:reduce){.pg-card,.pg-list,.pg-head svg{transition:none}}
+
+/* Content cards (design system) in page grids: Solutions (glass on Primary Deep) and Content Hub (light) */
+.card-grid .card{width:auto}
+.card-grid .card .img{position:relative;height:auto;aspect-ratio:16/10;overflow:hidden}
+.card-grid .card .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.card-grid .card:hover .img img{transform:scale(1.06)}
+.card-grid .card h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.card-grid .card.glass h3{color:#fff}
+.card-grid .card .btn-text{margin-top:auto}
+.sol-grid .card.glass:hover{border-color:rgba(255,255,255,.4)}
+/* Solutions cards: centred text and link under the full-width photo */
+.sol-grid .card{text-align:center;align-items:center}
+.sol-grid .card .img{align-self:stretch}
+.sol-grid .card p{max-width:320px}
+.sol-grid .card h3{font-size:22px;line-height:27px;letter-spacing:-0.34px}
+/* hover: the card zooms in a little and fills with Primary; type and link turn white */
+.card-grid .card{transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .7s cubic-bezier(.22,1,.36,1),background-color .25s,border-color .25s,box-shadow .25s}
+.card-grid .card{position:relative;isolation:isolate}
+.card-grid .card::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--gradient-twilight);opacity:0;transition:opacity .35s ease}   /* gradients cannot transition, so the Twilight layer fades in instead */
+.card-grid .card.reveal.in:hover,.card-grid .card.is-hover{transform:scale(1.03);background-color:var(--primary);border-color:transparent;box-shadow:0 16px 40px rgba(31,31,109,.24)}
+.card-grid .card:hover::before,.card-grid .card.is-hover::before{opacity:1}
+.card-grid .card:hover h3,.card-grid .card.is-hover h3{color:#fff}
+.card-grid .card:hover p,.card-grid .card.is-hover p{color:var(--ink-inverse-soft)}
+.card-grid .card:hover .btn-text,.card-grid .card.is-hover .btn-text{color:#fff}
+.card-grid .card h3,.card-grid .card p{transition:color .25s}
+.sol-sheet{background:var(--canvas);overflow:hidden;color:var(--ink-secondary)}
+.sol-sheet > .wrap{position:relative;z-index:1}
+.sol-grid{align-items:stretch}
+.s-head.on-dark .s-title{color:#fff}
+/* Use-case columns (Solutions) */
+.uc-grid{gap:48px}
+.uc-grid .use-case{max-width:none}
+.uc-grid .uc-title{font-size:24px;line-height:30px;letter-spacing:-.3px}
+.uc-grid .btn-text{margin-top:auto;font-size:17px}
+/* Impact stat row: 5 cells, hairline gaps so any wrap keeps clean dividers */
+.impact .impact-row{margin-top:48px;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--hairline);border-color:var(--hairline);box-shadow:var(--shadow-card)}
+.impact-stat{background:#fff;padding:28px 24px}
+.impact-stat + .impact-stat{border-left:0}
+.impact-stat .stat-num{font-variant-numeric:tabular-nums}
+.why-grid[hidden]{display:none}
+/* bare stats on the twilight band: no card, white numbers, thin dividers */
+.impact .impact-row.bare{margin-top:0;background:none;border:0;border-radius:0;box-shadow:none;gap:0}
+.impact-row.bare .impact-stat{background:none;padding:0 24px;gap:6px;text-align:center;align-items:center}
+.impact-row.bare .impact-stat + .impact-stat{border-left:1px solid var(--hairline-inverse)}
+.impact-row.bare .uc-icon{display:none}
+.impact-row.bare .stat-num{color:#fff}
+.impact-row.bare .stat-num i{color:var(--secondary)}
+.impact-row.bare .stat-label{color:var(--ink-inverse-soft)}
+
+/* ── ENTERPRISE / BOOK ── */
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:28px;margin-top:-16px}
+.feature-list li{display:flex;gap:16px;align-items:flex-start}
+.feature-list h3{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:28px;color:var(--ink)}
+.feature-list p{font-size:16px;line-height:24px;color:var(--ink-muted);margin-top:4px}
+.framed{position:relative;border-radius:var(--r-xl);padding:12px;background:var(--gradient-hero)}
+.framed img{border-radius:var(--r-lg);width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* ── BOOK: full-width light grey sheet; the book scales up slightly on hover ── */
+.book-sheet{background:var(--canvas);overflow-x:clip}
+/* white sheets that follow another white sheet: the 32px tuck is all the top padding they need, so the gap above equals the one below (the previous sheet's bottom padding) */
+.sheet.book-sheet,.sheet.cta-sheet,#tri-thuc.sheet{padding-top:32px}
+/* Impact band runs square: no rounded corners of its own, and the book sheet above meets it with a straight edge */
+.sheet.impact,.sheet.book-sheet{border-radius:0}
+.book-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:56px 0 56px 56px;border-radius:32px;background:linear-gradient(120deg,#f8f8fa 0%,#f2f3f6 55%,#e9ebf0 100%)}   /* a gray band on the white sheet: soft gradient from light gray (left) to a slightly cooler gray (right) */
+.book-copy{position:relative;z-index:2}
+.book-particles{position:absolute;inset:0;z-index:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}   /* white particles (shadcn / Magic UI style): drift slowly, fade near the edges, lean toward the pointer */
+/* scroll trigger: the two phrases take their colour one after the other once the heading is in view */
+.book-copy .tint{transition:color .9s cubic-bezier(.22,1,.36,1)}
+.book-copy .tint-b{transition-delay:.45s}
+.book-copy.lit .tint-a{color:var(--primary)}
+.book-copy.lit .tint-b{color:var(--secondary)}
+.book-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.book-badge{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:var(--r-full);background:rgba(242,85,44,.1);font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1;text-transform:uppercase;color:var(--secondary)}
+.book-badge.sold{background:#fff;letter-spacing:0;text-transform:none;font-size:13px;font-weight:500;color:var(--ink-muted)}
+.book-badge.sold b{font-weight:700;color:var(--ink)}
+.book-price{margin-top:24px;font-family:var(--font-display);font-size:26px;font-weight:700;line-height:31px;letter-spacing:-0.69px;color:var(--primary)}
+.book-price + .hero-ctas{margin-top:24px}
+.book-copy .nowrap{white-space:nowrap}
+.book-copy h2{font-family:var(--font-display);font-size:40px;font-weight:600;letter-spacing:-1px;line-height:48px;color:var(--ink);text-wrap:balance}
+.book-lines{margin-top:12px;font-family:var(--font-display);font-size:22px;font-weight:600;line-height:30px;letter-spacing:-.3px;color:var(--ink-secondary)}   /* the two story lines sit under the heading, one per line */
+.book-art{position:relative;display:flex;align-items:center}
+.book-art img{position:relative;z-index:2;width:120%;max-width:none;height:auto;margin:-40px 0 0 -10%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.book-panel:hover .book-art img{transform:scale(1.05)}
+
+/* ── CTA BAND (design system) under the book ── */
+.cta-band{padding:72px 32px;background:var(--gradient-twilight)}   /* Indigo Twilight band */
+.cta-band p{color:#fff}
+.cta-band h2{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:43px;max-width:760px;margin:0 auto;text-wrap:balance}
+.cta-band p{max-width:560px}
+.contact .s-title .hl{color:var(--secondary)}
+/* left-aligned copy, TCP symbol on the right */
+.cta-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding:72px 80px;text-align:left}
+.cta-band h2{margin:0}
+.cta-band p{margin:14px 0 0}
+.cta-band .row{justify-content:flex-start}
+.cta-band{position:relative;overflow:hidden;isolation:isolate}
+/* aurora (shadcn-style) on the impact band: soft Primary Bright streaks drift slowly across a Primary base, strongest at the top centre */
+.sheet.impact{overflow:hidden;background:var(--primary)}
+.sheet.impact::before,.sheet.impact::after{content:"";position:absolute;inset:-40px;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(100deg,#4f66fc 10%,#6d7fff 15%,#4f66fc 20%,#7a8cff 25%,#3d52e8 30%);background-size:300% 200%;filter:blur(14px) saturate(1.7);-webkit-mask-image:radial-gradient(ellipse 70% 130% at 50% 0%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 130% at 50% 0%,#000 20%,transparent 80%);opacity:.6;animation:aurora 60s linear infinite}
+.sheet.impact::after{background-size:200% 100%;opacity:.4;mix-blend-mode:screen;animation-duration:40s;animation-direction:reverse}
+@keyframes aurora{from{background-position:50% 50%}to{background-position:350% 50%}}
+.cta-band > .cta-copy{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.sheet.impact::before,.sheet.impact::after{animation:none}}
+.cta-band .cta-copy{max-width:560px}
+.cta-band > .cta-mark{position:absolute;z-index:1;right:0;bottom:0;width:525px;aspect-ratio:718/333;overflow:visible}   /* photo anchored to the bottom-right corner, clipped by the band radius */
+/* build on scroll: the mountain rises into place, then the orange sun climbs out from behind the summit */
+.cta-mark .peak{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(48px);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+.cta-mark .sun{position:absolute;z-index:0;left:47%;top:-32%;width:32%;aspect-ratio:1;border-radius:50%;background:var(--secondary);opacity:0;transform:translateY(70%) scale(.6);transition:transform 1.1s cubic-bezier(.22,1,.36,1) .55s,opacity .5s ease .55s}
+.cta-mark.play .peak,.cta-mark.play .sun{opacity:1;transform:none}
+/* hover: the sun and the mountain scale up a little */
+.cta-mark.settled .sun{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cta-mark.settled .peak{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cta-band:hover .cta-mark.settled .sun{transform:scale(1.06)}
+.cta-mark .peak{transform-origin:100% 100%}
+.cta-band:hover .cta-mark.settled .peak{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.cta-band:hover .cta-mark.settled .sun,.cta-band:hover .cta-mark.settled .peak{transform:none}}
+
+/* ── CONTACT (Indigo Twilight) ── */
+.contact{align-items:center;justify-content:center;grid-template-columns:minmax(0,500px) minmax(0,640px);gap:48px}
+.contact .lead{color:var(--ink-inverse-soft)}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:16px}
+.contact-list li{display:flex;align-items:center;gap:14px;font-size:16px;line-height:24px;color:#fff;overflow-wrap:anywhere}
+.socials{--bg:var(--primary-deep);display:flex;gap:8px;margin-top:32px;flex-wrap:wrap}
+.socials a{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.12);border:1px solid var(--hairline-glass);transition:background .2s}
+.socials a:hover{background:rgba(255,255,255,.24)}
+.socials svg{width:16px;height:16px}
+.contact .form-card{width:100%;max-width:640px;padding:32px;color:var(--ink-secondary)}
+/* contact: social proof and compact contact chips on the left; form with a header on the right */
+/* the copy stays in view while the taller form scrolls past */
+#ket-noi{overflow:clip}   /* overflow:hidden would stop sticky; clip still crops the pattern */
+.contact-copy{position:sticky;top:112px;align-self:start}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}   /* two short fields per row keeps the form shorter */
+.contact-copy .lead{margin-bottom:28px;max-width:400px;text-wrap:balance}
+.proof p{white-space:nowrap}   /* two lines, split by the <br> */
+.proof{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r-xl);background:rgba(255,255,255,.08);border:1px solid var(--hairline-glass)}
+.avatars{display:flex;flex:none}
+.avatars img,.avatars span{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #2b35a8;background:var(--primary-tint);margin-left:-10px}
+.avatars img:first-child{margin-left:0}
+.avatars span{width:auto;min-width:40px;padding:0 10px;border-radius:var(--r-full);display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--primary);font-family:var(--font-display);font-size:11px;font-weight:700}
+.proof p{font-size:15px;line-height:22px;color:var(--ink-inverse-soft)}
+.proof b{color:#fff;font-weight:600}
+.contact-chips{display:flex;flex-wrap:wrap;gap:8px}
+.contact-chips > *{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:var(--r-full);background:rgba(255,255,255,.08);border:1px solid var(--hairline-glass);color:#fff;font-size:14px;line-height:20px;transition:background .2s}
+.contact-chips > a:hover{background:rgba(255,255,255,.18)}
+.contact-chips svg{width:16px;height:16px;flex:none;opacity:.85}
+.contact .socials{margin-top:20px}
+.form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--hairline)}
+.form-head h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;color:var(--ink);letter-spacing:-.3px}
+.form-note:empty{display:none}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:20px;color:var(--ink-secondary);cursor:pointer}
+.consent input{width:18px;height:18px;flex:none;margin-top:1px;margin-left:0;accent-color:var(--primary-bright);cursor:pointer}
+.consent input.is-error{outline:2px solid var(--danger);outline-offset:2px}
+.consent a{color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.consent a:hover{color:var(--primary-bright)}
+.form-note.ok{color:var(--primary-bright);font-weight:600}
+.form-note.err{color:var(--danger);font-weight:600}
+
+/* ── FOOTER (Primary Deep) ── */
+.footer{background:var(--primary-deep);border-radius:0;padding:96px 0 32px;color:var(--ink-inverse-soft)}
+.f-top{display:grid;grid-template-columns:1.3fr 1.2fr .8fr .8fr 1.4fr;gap:40px;padding-bottom:56px;border-bottom:1px solid var(--hairline-inverse)}
+.f-logo .logo{height:34px;width:auto;color:#fff;display:block}
+.f-brand p{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:28px;color:#fff;margin:20px 0 24px;max-width:260px}
+.f-col{display:flex;flex-direction:column;gap:12px}
+.f-head{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--primary-bright-on-dark);margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px}
+.f-col a{font-family:var(--font-display);font-size:15px;font-weight:600;line-height:22px;color:#fff;overflow-wrap:break-word;transition:color .2s}
+.f-col a:hover{color:var(--secondary)}
+.f-col .socials{margin-top:8px}
+.f-brand .socials{margin-top:0}
+.f-bottom{display:flex;align-items:center;gap:24px;padding-top:28px;font-size:14px;line-height:20px;flex-wrap:wrap}
+.f-bottom nav{display:flex;gap:24px;flex:1}
+.f-bottom nav a:hover{color:#fff}
+.f-up{background:rgba(255,255,255,.12);border-color:var(--hairline-glass);color:#fff}
+.f-up:hover{background:rgba(255,255,255,.24);border-color:#fff}
+
+/* floating contact buttons: middle of the right edge on desktop, bottom-right corner on mobile; under the nav (z 100) so the open menu covers them */
+.fab{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:10px}
+.fab-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(11,11,64,.22);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.fab-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,11,64,.28)}
+.fab-zalo{border-radius:11px}
+.fab-zalo svg{display:block;border-radius:11px}
+.fab-round{background:var(--secondary);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:15px;font-weight:600;padding:12px 20px;border-radius:var(--r-full);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:150}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── ENTRANCE ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+/* shorter banners (under 1440 wide the 2:1 height drops toward 600px): tighten the copy so it clears the slide tabs */
+@media(max-width:1439px){
+  .slide-copy h1,.slide-copy h2{font-size:36px;line-height:41px;letter-spacing:-.9px}
+  .slide-copy p{font-size:17px;line-height:26px;margin-top:16px}
+  .hero .hero-ctas{margin-top:28px}
+  .hero-stats{margin-top:24px}
+  .hero-stats .stat-num{font-size:28px;line-height:33px}
+}
+@media(max-width:1199px){
+  .impact .impact-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .impact-stat{grid-column:span 2}
+  .impact-stat:nth-child(n+4){grid-column:span 3}
+  .impact-row.bare{row-gap:32px}
+  .impact-row.bare .impact-stat:nth-child(4){border-left:0}
+  .nav-lang{display:none}
+  .nav .nav-row{margin-left:16px;margin-right:16px;padding:0 6px 0 16px}   /* the pill keeps a 16px gap from the screen edges */
+  .nav-link{padding:7px 7px;font-size:15px}
+  .nav-row{gap:8px}   /* keeps the CTA inside the bar down to 1024px */
+  .nav-logo .logo{height:26px}
+  .nav-cta{margin-left:4px}
+  .f-top{grid-template-columns:1.3fr .8fr .8fr 1.3fr;gap:32px}   /* brand on its own row, then the four link columns side by side */
+  .f-brand{grid-column:1/-1}
+  .proof{flex-direction:column;align-items:flex-start;gap:12px}   /* avatars above the line of text, so the text is not squeezed against the edge */
+  .proof p{white-space:normal}
+}
+/* burger nav below 1024: the full link row no longer fits beside the CTA */
+@media(max-width:1023px){
+  .nav .nav-row{padding:0 4px 0 16px;margin-left:12px;margin-right:12px;height:56px}
+  .nav.open .nav-row,.nav.closing .nav-row{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent;box-shadow:none}
+  .nav-logo,.nav-tools{position:relative;z-index:2}
+  .nav-burger{display:inline-flex}
+  .nav-tools{margin-left:auto}
+  .nav-cta{display:none}
+  /* full-screen white menu that opens as a circle growing out of the burger button (--mx/--my set in JS) */
+  .nav-links{position:fixed;z-index:1;inset:0;display:block;padding:0;overflow:hidden;background:#fff;clip-path:circle(0px at var(--mx, 100%) var(--my, 0px));visibility:hidden;transition:clip-path .55s cubic-bezier(.65,0,.35,1),visibility 0s .55s}
+  .nav.open .nav-links{clip-path:circle(150vmax at var(--mx, 100%) var(--my, 0px));visibility:visible;transition:clip-path .65s cubic-bezier(.65,0,.35,1)}
+  /* closing: the list fades first, then the circle shrinks back into the button; the header keeps its open look until it is done */
+  .nav-links{transition:clip-path .5s cubic-bezier(.4,0,.2,1) .08s,visibility 0s .6s}
+  .m-stack{opacity:0;transition:opacity .18s ease}
+  .nav.open .m-stack{opacity:1;transition:opacity .3s ease .12s}
+  .nav-links > :not(.m-stack){display:none!important}
+  /* the list scrolls under the header row and fades out before it reaches the logo and buttons */
+  .m-stack{display:block;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:88px 0 24px;-webkit-mask-image:linear-gradient(to bottom,transparent 64px,#000 92px);mask-image:linear-gradient(to bottom,transparent 64px,#000 92px)}
+  .m-panel{display:none;padding:4px 24px 24px}
+  .m-panel.is-current{display:block}
+  .m-panel.enter-fwd{animation:mFwd .4s cubic-bezier(.22,1,.36,1) both}
+  .m-panel.enter-back{animation:mBack .4s cubic-bezier(.22,1,.36,1) both}
+  .m-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;font-family:var(--font-display);font-size:18px;font-weight:600;line-height:24px;letter-spacing:-.2px;color:var(--ink);cursor:pointer}
+  .m-row > span{min-width:0}
+  .m-row small{display:block;font-family:var(--font-body);font-size:13px;font-weight:500;line-height:18px;letter-spacing:0;color:var(--ink-muted);margin-top:2px}
+  .m-row svg{flex:none;color:var(--ink-muted);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .m-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  /* Training / Content Hub open in place; their pillars list underneath and drill into the course list */
+  .m-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1);border-bottom:1px solid var(--hairline)}
+  .m-sub.open{grid-template-rows:1fr}
+  .m-sub > div{overflow:hidden}
+  .m-sub-in{margin:0 0 8px;padding:0}   /* plain list, flush with the other menu rows */
+  .m-row.m-pillar{font-size:15px;font-weight:500;line-height:21px;padding:11px 0;color:var(--ink)}
+  .m-sub-in > .m-row:last-child{border-bottom:0}
+  .m-row.m-leaf{font-size:15px;font-weight:500;line-height:21px;padding:12px 0}
+  .m-back{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0;padding:7px 14px 7px 8px;border:0;border-radius:var(--r-full);background:var(--surface-indigo);font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-secondary);cursor:pointer}
+  .m-title{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;letter-spacing:-.4px;color:var(--ink);margin:14px 0 4px}
+  .nav.open .m-panel.is-current > .m-list > *{animation:mIn .45s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.12s + var(--i, 0) * 30ms)}
+  .m-panel .nav-m-extra{margin-top:16px;gap:12px}
+  .m-panel .nav-m-extra .nav-link{display:flex;width:100%;padding:8px 0;border-radius:0;border-bottom:0;font-size:16px;font-weight:500;color:var(--ink-secondary)}
+  .nav-links .nav-link{font-size:20px;line-height:28px;padding:12px 4px;border-radius:0;border-bottom:1px solid var(--hairline);justify-content:space-between;width:100%}
+  .nav-link:hover{background:none}
+  .dd-panel{position:static;opacity:1;visibility:visible;transform:none;display:none;box-shadow:none;border:0;padding:8px 0 16px;grid-template-columns:1fr!important}
+  .dd.open .dd-panel{display:grid}
+  .nav-m-extra{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+  .nav-m-extra .btn{height:48px;font-size:18px}
+}
+@media(max-width:991px){
+  .sherpa-sheet .expert-card{width:calc((100vw - 72px) / 2)}
+  .pg-grid{grid-template-columns:1fr}
+  /* mobile: pillars are a normal accordion; each course is its own card whose +/- opens its details inside the card */
+  .pg-list > div{gap:8px;padding:2px 10px 0}
+  .pg-item.open .pg-list > div{padding-bottom:12px}
+  .pg-course,.pg-course:hover,.pg-course.is-active{background:#fff;color:var(--ink)}
+  .pg-course{padding:12px 44px 12px 14px;border:1px solid var(--hairline);border-radius:12px;transition:border-color .2s}
+  .pg-course::before,.pg-course::after,.pg-course.is-active::before{content:'';position:absolute;left:auto;right:16px;top:50%;bottom:auto;width:12px;height:2px;margin-top:-1px;border-radius:2px;background:var(--primary-bright);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .pg-course::after{transform:rotate(90deg)}
+  .pg-course[aria-expanded="true"]{color:var(--primary);border-color:var(--primary-tint);border-bottom-color:transparent;border-radius:12px 12px 0 0}
+  .pg-course[aria-expanded="true"]::after{transform:rotate(0)}
+  .pg-list .pg-card{margin-top:-8px;padding:0 14px 16px;background:#fff;border:1px solid var(--primary-tint);border-top:0;border-radius:0 0 12px 12px;box-shadow:none}
+  .pg-list .pg-card .pg-body{padding:12px 0 0}
+
+  .why-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .why-grid > :last-child:nth-child(odd){grid-column:auto}
+  .sol-grid{grid-template-columns:1fr}
+  .sol-grid > :last-child:nth-child(odd){grid-column:auto}
+  .sheet{--pad:64px}
+  .split{grid-template-columns:1fr;gap:48px}
+  .slide-copy h1,.slide-copy h2{font-size:32px;line-height:38px;letter-spacing:-.8px}
+  .hero-tab{font-size:13px}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-3 > :last-child:nth-child(odd){grid-column:1/-1}
+  .uc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .uc-grid > :last-child:nth-child(odd){grid-column:auto}
+  .contact .form-card{justify-self:stretch;max-width:none}
+  .contact-copy{position:static}
+  .book-panel{grid-template-columns:1fr;gap:16px}
+  .book-art{order:-1}
+  .book-art img{width:100%;margin:0}
+}
+@media(max-width:767px){
+  .pg-title{font-size:24px;line-height:30px}
+  .pg-card{padding:12px;grid-template-columns:1fr}
+  .pg-card .pg-media{aspect-ratio:16/9;height:auto;min-height:0}
+  .pg-card .pg-body{padding:4px 8px 8px}
+  .pg-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pg-name,.pg-course{white-space:normal}
+  .loop-track{--edge:16px}
+  .why-grid{grid-template-columns:1fr;gap:48px}
+  .why-icon{width:168px;height:168px}
+  .why-svg{width:120px;height:120px}
+  .uc-grid{grid-template-columns:1fr;gap:40px}
+  .impact .impact-row{grid-template-columns:1fr 1fr;margin-top:40px}
+  .impact-stat,.impact-stat:nth-child(n+4){grid-column:auto;padding:20px 16px}
+  .impact-row.bare{row-gap:32px}
+  .impact-row.bare .impact-stat,.impact-row.bare .impact-stat + .impact-stat{padding:0 12px;border-left:0}
+  .impact-stat:last-child{grid-column:1/-1}
+  .impact-stat .stat-num{font-size:34px;line-height:37px;letter-spacing:-0.85px}
+  .wrap{padding:0 16px}
+  .sheet{--pad:48px}
+  .s-gap{padding-top:72px}
+  .hero{height:clamp(600px,177.78vw,800px)}
+  .slide{align-items:flex-end}
+  .slide-copy{padding-bottom:132px}
+  .hero-stats{margin-top:20px;flex-wrap:nowrap}
+  .stat-row.hero-stats .stat-card.bare{padding:0 14px;min-width:0}
+  .stat-row.hero-stats .stat-card.bare:first-child{padding-left:0}
+  .hero-stats .stat-num{font-size:22px;line-height:25px;letter-spacing:-0.42px}
+  .hero-stats .stat-label{font-size:11px;line-height:15px}
+  .slide-copy h1,.slide-copy h2{font-size:30px;line-height:35px;letter-spacing:-0.62px}
+  .slide-copy p{font-size:16px;line-height:25px;margin-top:14px}
+  .hero-ctas{margin-top:24px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .hero > .hero-ctrl{bottom:48px;align-items:center}
+  .hero-tabs{gap:8px}
+  .hero-tab{font-size:0;gap:0;padding:12px 0}
+  .hero-btn{width:36px;height:36px}   /* small prev/next arrows on mobile */
+  .hero-btn svg{width:16px;height:16px}
+  .s-head{margin-bottom:28px}
+  .s-title{font-size:28px;line-height:33px;letter-spacing:-0.53px}
+  .eyebrow{font-size:16px;line-height:24px}
+  .s-desc{font-size:16px;line-height:25px}
+  .lead{margin-top:-16px;font-size:16px;line-height:26px}
+  .head-row{margin-bottom:36px}
+  .head-row .arrows{display:none}
+  .grid-3{grid-template-columns:1fr}
+  .grid-3 > :last-child:nth-child(odd){grid-column:auto}
+  .grid-3 .img-card{height:400px}
+  .track{padding:24px 16px 56px;margin:-24px -16px -56px;scroll-padding:0 16px;gap:16px}
+  .expert-card{width:240px}
+  .sherpa-sheet .expert-card{width:calc(100vw - 96px)}
+  .t-stage{--tw:316px}
+  .t-arrow{width:40px;height:40px}
+  .t-track{--tw:316px;padding-left:calc(50vw - var(--tw) / 2);padding-right:calc(50vw - var(--tw) / 2)}
+  .t-track .t-card{flex-direction:column;min-height:0;padding:0 20px 0 0;gap:16px}
+  .t-photo{width:auto;aspect-ratio:16/10;margin-right:-20px}
+  .t-photo .t-ini{font-size:36px}
+  .t-main{padding:0 0 12px 20px;gap:16px}
+  .t-card blockquote{font-size:18px;line-height:27px}
+  .t-who{flex-wrap:wrap;padding:16px 4px;gap:12px}
+  .t-who img,.t-who .avatar{width:48px;height:48px}
+  .t-who .t-ini{font-size:18px}
+  .t-person b{font-size:16px;line-height:22px}
+  .t-meta{flex-basis:100%;max-width:none;text-align:left}
+  .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:-12px -16px 28px;padding:0 16px;scrollbar-width:none}
+  .chips .chip{flex:none}
+  .split{gap:40px}
+  .feature-list{margin-top:0}
+  .contact .form-card{padding:20px}
+  .proof{flex-direction:column;align-items:flex-start;gap:10px}
+  .proof p{white-space:normal}
+  .contact-chips > *{font-size:13px}
+  .cta-band{padding:48px 20px;border-radius:24px;grid-template-columns:1fr;gap:28px}
+  .cta-band > .cta-mark{position:relative;right:auto;bottom:auto;width:150px;order:-1}
+  .cta-band h2{font-size:26px;line-height:31px;letter-spacing:-0.52px}
+  .cta-band p{font-size:16px;line-height:25px}
+  .cta-band .btn{flex:1 1 100%}
+  .book-copy h2{font-size:28px;line-height:35px;letter-spacing:-.6px}
+  .book-lines{font-size:18px;line-height:26px}
+  .f-top{grid-template-columns:1fr 1fr;gap:32px}
+  .f-bottom{flex-direction:column;align-items:flex-start;gap:12px}
+  .f-bottom nav{flex-wrap:wrap}
+  .f-up{position:absolute;right:16px}
+  .fab{top:auto;bottom:16px;right:12px;transform:none}
+  /* compact nav pill on phones: 48px tall, smaller icons and logo; the menu list starts and fades just below it */
+  .nav .nav-row{height:48px;margin:10px 10px 0;padding:0 2px 0 14px}
+  .nav-icon{width:36px;height:36px}
+  .nav-icon svg{width:18px;height:18px}
+  .nav-logo .logo{height:22px}
+  .m-stack{padding-top:76px;-webkit-mask-image:linear-gradient(to bottom,transparent 54px,#000 78px);mask-image:linear-gradient(to bottom,transparent 54px,#000 78px)}
+  .footer .wrap{position:relative}
+
+  /* compact mobile: less padding and spacing, smaller type, so the page scrolls less */
+  body{font-size:16px;line-height:25px}
+  .sheet{--pad:40px}
+  .s-head{margin-bottom:20px;gap:4px}
+  .head-row{margin-bottom:20px}
+  .s-title{font-size:22px;line-height:27px;letter-spacing:-0.42px}
+  .s-desc{font-size:15px;line-height:23px}
+  .lead{font-size:15px;line-height:23px}
+  .grid-3{gap:16px}
+  .hero{height:clamp(560px,160vw,720px)}
+  .slide-copy h1,.slide-copy h2{font-size:26px;line-height:31px;letter-spacing:-0.52px}
+  .slide-copy p{font-size:15px;line-height:23px;margin-top:10px}
+  .hero-ctas{margin-top:20px}
+  .btn{height:40px;padding:0 16px;font-size:16px;font-weight:600;line-height:22px}   /* every button uses the md size on mobile */
+  .sol-logos{margin-bottom:40px}
+  .logos-label{font-size:14px;margin-bottom:20px}
+  .card{padding:14px;gap:10px}
+  .card-grid .card .img{aspect-ratio:16/9}
+  .card-grid .card h3,.sol-grid .card h3{font-size:20px;line-height:26px;letter-spacing:-.3px}
+  .card p{font-size:14px;line-height:21px}
+  .pg-grid{gap:16px}
+  .pg-title{font-size:21px;line-height:27px}
+  .pg-sub{font-size:15px;line-height:21px}
+  .pg-desc{font-size:14px;line-height:21px}
+  .pg-head{padding:14px 16px}
+  .pg-ctas .btn{flex:1 1 auto}
+  .cc-title{font-size:16px;line-height:22px}
+  /* smaller name plate on phones so the longest name stays on one line beside the arrow */
+  .sherpa-sheet .expert-card .cc-body{padding:8px 12px 9px}
+  .sherpa-sheet .expert-card .cc-title{font-size:14px;line-height:19px;letter-spacing:-.1px}
+  .sherpa-sheet .expert-card .cc-role{font-size:12px;line-height:16px}
+  .sherpa-sheet .expert-card .cc-go{bottom:19px}
+  .book-copy h2{font-size:24px;line-height:31px;letter-spacing:-.5px}
+  .book-lines{font-size:16px;line-height:23px;margin-top:8px}
+  .book-panel{gap:20px}
+  .impact-row.bare{row-gap:24px}
+  .impact-row.bare .stat-num{font-size:28px;line-height:32px;letter-spacing:-0.7px}
+  .impact-stat .stat-label{font-size:13px;line-height:18px}
+  .t-card blockquote{font-size:16px;line-height:24px}
+  .t-track .t-card{padding:20px 16px 12px;gap:16px}
+  .cta-band{padding:36px 20px;gap:20px}
+  .cta-band > .cta-mark{width:110px}
+  .cta-band h2{font-size:24px;line-height:30px;letter-spacing:-.4px}
+  .cta-band p{font-size:15px;line-height:23px;margin-top:10px}
+  .cta-band .row{margin-top:20px}
+  .split{gap:28px}
+  .contact-copy .lead{margin-bottom:20px}
+  .contact .form-card{padding:16px}
+  .field-row{grid-template-columns:1fr}
+  .footer{padding:64px 0 24px}
+  .f-top{gap:24px 16px;padding-bottom:32px}
+  .f-brand p{font-size:17px;line-height:24px;margin:14px 0 16px}
+  .f-col{gap:8px}
+  .f-col a{font-size:14px;line-height:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+  .slide,.slide-bg,.slide-copy > *{transition:none!important}
+  .nav-links,.m-sub,.m-stack{transition:none!important}
+  .m-list > *,.m-panel{animation:none!important}
+}
+@keyframes mIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes mFwd{from{opacity:0;transform:translateX(28px)}}
+@keyframes mBack{from{opacity:0;transform:translateX(-28px)}}
+
+/* course card: badge stack, sale price, learner count */
+.cc-badges{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.cc-badges .badge{position:static;height:24px;padding:0 10px;gap:4px;box-shadow:0 2px 6px rgba(13,15,21,.12)}
+.badge-rec{background:var(--primary-bright);color:#fff}
+.badge-fav{background:#fff;color:var(--secondary)}
+.badge-early{background:var(--secondary);color:#fff}
+.cc-learners{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink-secondary)}
+.cc-learners svg{color:var(--primary-bright)}
+.cc-price.is-sale{color:var(--secondary)}
+.cc-price.is-sale s{color:var(--ink-subtle)}
+.pg-buy{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--hairline)}
+.pg-price{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-.3px;line-height:30px;color:var(--ink)}
+.pg-price s{margin-left:8px;font-size:15px;font-weight:500;letter-spacing:0;color:var(--ink-subtle)}
+.pg-price.is-sale{color:var(--secondary)}
+.pg-buy .pg-ctas{margin:0 0 0 auto}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="tcp-logo-h" viewBox="0 0 598.04 127.19"><defs><linearGradient id="tcph-linear-gradient" x1="-10449.32" y1="34.99" x2="-10366.42" y2="153.37" gradientTransform="translate(-10322.92) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#ebedff"/> <stop offset=".5" stop-color="#8091fd"/> <stop offset="1" stop-color="#1f1f6d"/> </linearGradient> <linearGradient id="tcph-linear-gradient-2" x1="-10431.09" y1="61.7" x2="-10376.61" y2="156.06" gradientTransform="translate(-10322.92) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#ebedff"/> <stop offset=".4" stop-color="#8091fd"/> <stop offset="1" stop-color="#1f1f6d"/> </linearGradient> <linearGradient id="tcph-linear-gradient-3" x1="-10406.92" y1="84.96" x2="-10389.66" y2="145.15" href="#tcph-linear-gradient-2"/></defs><g> <g> <path fill="currentColor" d="M154.17,49.67h31.37v8.37h-31.37v-8.37ZM165.44,49.67h8.79v41.28h-8.79v-41.28Z"/> <path fill="currentColor" d="M188.88,89.39c-2.34-1.47-4.19-3.47-5.54-5.99-1.36-2.52-2.03-5.29-2.03-8.31s.68-5.87,2.03-8.4c1.36-2.54,3.19-4.53,5.51-5.99,2.32-1.45,4.91-2.18,7.78-2.18,1.85,0,3.54.27,5.07.8,1.53.53,2.89,1.29,4.07,2.27,1.18.98,2.14,2.2,2.89,3.66v19.64c-1.14,2.16-2.73,3.82-4.78,4.98-2.04,1.16-4.46,1.74-7.25,1.74s-5.42-.74-7.75-2.21ZM202.53,82.55c1.3-.77,2.31-1.8,3.04-3.1.73-1.3,1.09-2.77,1.09-4.42s-.36-3.08-1.09-4.39c-.73-1.32-1.73-2.35-3.01-3.1-1.28-.75-2.74-1.12-4.39-1.12-1.53,0-2.96.38-4.28,1.15-1.32.77-2.35,1.81-3.1,3.13-.75,1.32-1.12,2.76-1.12,4.33s.37,3.02,1.12,4.33c.75,1.32,1.77,2.37,3.07,3.15,1.3.79,2.71,1.18,4.25,1.18,1.65,0,3.13-.38,4.42-1.15ZM207.6,81.93l-.94-.94v-21.82h8.31v22.76c0,2.08.07,3.89.21,5.43.14,1.53.36,2.73.68,3.6h-8.26v-9.02Z"/> <path fill="currentColor" d="M219.92,47.19h8.32v34.73c0,2.04.07,3.83.21,5.37.14,1.53.36,2.75.68,3.66h-9.2v-43.76Z"/> <path fill="currentColor" d="M239.62,89.5c-2.56-1.39-4.54-3.34-5.96-5.84-1.42-2.5-2.12-5.34-2.12-8.52s.71-6.04,2.12-8.58c1.42-2.54,3.36-4.52,5.84-5.96,2.48-1.43,5.23-2.15,8.26-2.15,2.87,0,5.49.67,7.87,2,2.38,1.34,4.25,3.15,5.6,5.45,1.36,2.3,2.03,4.87,2.03,7.7,0,1.22-.1,2.38-.29,3.48h-27.13v-6.31h18.58c-.04-.98-.36-1.88-.97-2.68-.61-.81-1.43-1.42-2.45-1.86-1.02-.43-2.16-.65-3.42-.65-1.65,0-3.09.36-4.3,1.09-1.22.73-2.13,1.78-2.74,3.15-.61,1.38-.91,2.97-.91,4.78,0,1.97.34,3.67,1.03,5.1.69,1.44,1.67,2.53,2.95,3.27,1.28.75,2.78,1.12,4.51,1.12s3.3-.38,4.48-1.15c1.18-.77,1.91-1.82,2.18-3.15l8.73.77c-.79,3.5-2.48,6.21-5.07,8.14-2.59,1.93-5.94,2.89-10.03,2.89-3.3,0-6.23-.7-8.79-2.09Z"/> <path fill="currentColor" d="M266.69,59.16h7.37v7.67l.94,1.42v22.7h-8.32v-31.79ZM287.92,70.1c-.59-1.12-1.39-2.01-2.39-2.65-1-.65-2.17-.97-3.51-.97-2.12,0-3.8.74-5.04,2.21-1.24,1.47-1.9,3.53-1.98,6.16l-3.72-2.42c.39-2.87,1.2-5.35,2.42-7.43,1.22-2.08,2.76-3.69,4.63-4.81,1.87-1.12,3.98-1.68,6.34-1.68,2.48,0,4.66.6,6.55,1.8,1.89,1.2,3.34,2.92,4.36,5.16,1.02,2.24,1.53,4.88,1.53,7.9v17.57h-8.32v-17.04c0-1.42-.29-2.68-.88-3.8Z"/> <path fill="currentColor" d="M298,59.16h21.7v7.08h-21.7v-7.08ZM309.12,90.01c-1.71-.94-3.03-2.32-3.95-4.13-.92-1.81-1.39-3.95-1.39-6.43v-28.42h8.37v27.66c0,1.89.42,3.24,1.27,4.07.84.83,1.98,1.24,3.39,1.24,1.1,0,2.06-.2,2.89-.59l.47,6.96c-1.34.71-2.99,1.06-4.95,1.06-2.36,0-4.39-.47-6.1-1.42Z"/> <path fill="currentColor" d="M338.19,88.86c-3.24-1.83-5.79-4.36-7.64-7.61-1.85-3.24-2.77-6.87-2.77-10.88s.92-7.7,2.77-10.94c1.85-3.24,4.39-5.79,7.64-7.64,3.24-1.85,6.91-2.77,11-2.77,3.66,0,7.03.75,10.11,2.24,3.09,1.49,5.6,3.5,7.55,6.02,1.95,2.52,3.08,5.23,3.39,8.14l-9.32.83c-.24-1.53-.9-2.97-2.01-4.3-1.1-1.34-2.5-2.41-4.19-3.21-1.69-.81-3.54-1.21-5.54-1.21-2.32,0-4.42.56-6.31,1.68-1.89,1.12-3.37,2.66-4.45,4.63-1.08,1.97-1.62,4.15-1.62,6.55s.54,4.51,1.62,6.46c1.08,1.95,2.57,3.48,4.45,4.6,1.89,1.12,3.99,1.68,6.31,1.68,2.01,0,3.86-.4,5.57-1.21,1.71-.81,3.1-1.88,4.19-3.21,1.08-1.34,1.74-2.79,1.98-4.36l9.38.83c-.35,2.95-1.5,5.68-3.45,8.2-1.95,2.52-4.46,4.52-7.55,6.02-3.09,1.49-6.46,2.24-10.11,2.24-4.09,0-7.75-.91-11-2.74Z"/> <path fill="currentColor" d="M379.82,89.42c-2.54-1.45-4.54-3.44-6.02-5.96-1.47-2.52-2.21-5.31-2.21-8.37s.74-5.92,2.21-8.43c1.47-2.52,3.48-4.5,6.02-5.96,2.54-1.45,5.36-2.18,8.46-2.18s5.99.73,8.55,2.18c2.56,1.46,4.57,3.44,6.04,5.96,1.47,2.52,2.21,5.33,2.21,8.43s-.75,5.87-2.24,8.4c-1.49,2.54-3.51,4.52-6.04,5.96-2.54,1.44-5.36,2.15-8.46,2.15s-5.99-.73-8.52-2.18ZM392.59,82.52c1.26-.75,2.25-1.78,2.98-3.1.73-1.32,1.09-2.76,1.09-4.33s-.36-3.08-1.09-4.39c-.73-1.32-1.72-2.35-2.98-3.1-1.26-.75-2.67-1.12-4.25-1.12s-2.99.37-4.25,1.12c-1.26.75-2.25,1.78-2.98,3.1-.73,1.32-1.09,2.78-1.09,4.39s.36,3.02,1.09,4.33c.73,1.32,1.72,2.35,2.98,3.1,1.26.75,2.67,1.12,4.25,1.12s2.99-.37,4.25-1.12Z"/> <path fill="currentColor" d="M408.33,59.16h7.37v7.67l.94,1.42v22.7h-8.32v-31.79ZM429.56,70.1c-.59-1.12-1.39-2.01-2.39-2.65-1-.65-2.17-.97-3.51-.97-2.12,0-3.8.74-5.04,2.21-1.24,1.47-1.9,3.53-1.98,6.16l-3.72-2.42c.39-2.87,1.2-5.35,2.42-7.43,1.22-2.08,2.76-3.69,4.63-4.81,1.87-1.12,3.98-1.68,6.34-1.68,2.48,0,4.66.6,6.55,1.8,1.89,1.2,3.34,2.92,4.36,5.16,1.02,2.24,1.53,4.88,1.53,7.9v17.57h-8.32v-17.04c0-1.42-.29-2.68-.88-3.8Z"/> <path fill="currentColor" d="M443.24,59.16h7.37v7.67l.94,1.42v22.7h-8.32v-31.79ZM464.47,70.1c-.59-1.12-1.39-2.01-2.39-2.65-1-.65-2.17-.97-3.51-.97-2.12,0-3.8.74-5.04,2.21-1.24,1.47-1.9,3.53-1.98,6.16l-3.72-2.42c.39-2.87,1.2-5.35,2.42-7.43,1.22-2.08,2.76-3.69,4.63-4.81,1.87-1.12,3.98-1.68,6.34-1.68,2.48,0,4.66.6,6.55,1.8,1.89,1.2,3.34,2.92,4.36,5.16,1.02,2.24,1.53,4.88,1.53,7.9v17.57h-8.32v-17.04c0-1.42-.29-2.68-.88-3.8Z"/> <path fill="currentColor" d="M484.58,89.5c-2.56-1.39-4.54-3.34-5.96-5.84-1.42-2.5-2.12-5.34-2.12-8.52s.71-6.04,2.12-8.58c1.42-2.54,3.36-4.52,5.84-5.96,2.48-1.43,5.23-2.15,8.26-2.15,2.87,0,5.49.67,7.87,2,2.38,1.34,4.25,3.15,5.6,5.45,1.36,2.3,2.03,4.87,2.03,7.7,0,1.22-.1,2.38-.29,3.48h-27.13v-6.31h18.58c-.04-.98-.36-1.88-.97-2.68-.61-.81-1.43-1.42-2.45-1.86-1.02-.43-2.16-.65-3.42-.65-1.65,0-3.09.36-4.3,1.09-1.22.73-2.13,1.78-2.74,3.15-.61,1.38-.91,2.97-.91,4.78,0,1.97.34,3.67,1.03,5.1.69,1.44,1.67,2.53,2.95,3.27,1.28.75,2.78,1.12,4.51,1.12s3.3-.38,4.48-1.15,1.91-1.82,2.18-3.15l8.73.77c-.79,3.5-2.48,6.21-5.07,8.14-2.59,1.93-5.94,2.89-10.03,2.89-3.3,0-6.23-.7-8.79-2.09Z"/> <path fill="currentColor" d="M518.16,89.45c-2.54-1.43-4.54-3.42-6.02-5.96-1.47-2.54-2.21-5.34-2.21-8.4s.73-5.93,2.18-8.46c1.45-2.54,3.45-4.52,5.99-5.96,2.54-1.43,5.38-2.15,8.52-2.15,3.89,0,7.24,1.02,10.05,3.07,2.81,2.04,4.59,4.97,5.34,8.79l-8.2,1.36c-.39-1.77-1.27-3.09-2.62-3.95-1.36-.86-2.88-1.3-4.57-1.3-1.53,0-2.93.38-4.19,1.15-1.26.77-2.25,1.8-2.98,3.1s-1.09,2.75-1.09,4.36.36,3.02,1.09,4.33c.73,1.32,1.72,2.35,2.98,3.1,1.26.75,2.65,1.12,4.19,1.12,1.77,0,3.32-.43,4.66-1.3,1.34-.86,2.24-2.18,2.71-3.95l8.37.71c-.47,2.75-1.51,5.06-3.13,6.93-1.61,1.87-3.53,3.26-5.75,4.19-2.22.92-4.51,1.39-6.87,1.39-3.11,0-5.93-.72-8.46-2.15Z"/> <path fill="currentColor" d="M541.6,59.16h21.7v7.08h-21.7v-7.08ZM552.72,90.01c-1.71-.94-3.03-2.32-3.95-4.13-.92-1.81-1.39-3.95-1.39-6.43v-28.42h8.37v27.66c0,1.89.42,3.24,1.27,4.07.84.83,1.98,1.24,3.39,1.24,1.1,0,2.06-.2,2.89-.59l.47,6.96c-1.34.71-2.99,1.06-4.95,1.06-2.36,0-4.39-.47-6.1-1.42Z"/> <path fill="currentColor" d="M568.97,67.54h29.07v7.84h-29.07v-7.84ZM579.58,56.92h7.84v29.07h-7.84v-29.07Z"/> </g> <path fill="url(#tcph-linear-gradient)" d="M4.86,127.19h135.34c3.73,0,6.07-4.04,4.21-7.27L76.74,2.43c-1.87-3.24-6.54-3.24-8.41,0L.65,119.91c-1.86,3.24.47,7.27,4.21,7.27Z"/> <path fill="url(#tcph-linear-gradient-2)" d="M4.71,127.19h135.65c3.23,0,4.96-3.79,2.85-6.23L76.2,43.56c-1.94-2.24-5.4-2.24-7.34,0L1.86,120.95c-2.11,2.44-.38,6.23,2.85,6.23Z"/> <circle fill="#f2552c" cx="72.53" cy="79.37" r="8.02"/> <path fill="url(#tcph-linear-gradient-3)" d="M4.41,127.19h136.24c2.25,0,3.07-2.96,1.15-4.12l-66.75-40.49c-1.55-.94-3.49-.94-5.03,0L3.26,123.06c-1.92,1.17-1.1,4.12,1.15,4.12Z"/> </g></symbol></svg>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<header class="nav scrolled" id="top">
+  <div class="wrap nav-row">
+    <a href="#top" class="nav-logo" aria-label="Talent Connect Plus - Trang chủ"><svg class="logo" viewBox="0 0 598.04 127.19" aria-hidden="true"><use href="#tcp-logo-h"/></svg></a>
+    <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
+      <div class="dd">
+        <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true">Training <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-panel mega-tabs"><div><p class="mega-label">People Management Acceleration</p><a class="mega-link" href="#chuong-trinh">First Time Manager - Level 1<small>Trở Thành Quản Lý Thực Thụ</small></a><a class="mega-link" href="#chuong-trinh">First Time Manager - Level 2<small>Trở Thành Quản Lý Thực Thụ</small></a><a class="mega-link" href="#chuong-trinh">First Time Manager - Level 3<small>Trở Thành Quản Lý Thực Thụ</small></a><a class="mega-link" href="#chuong-trinh">First Time Manager Full<small>Trọn bộ Level 1, 2 và 3</small></a><a class="mega-link" href="#chuong-trinh">Middle Manager - Leading Beyond the Team<small>Phát Triển Năng Lực Quản Lý Cấp Trung</small></a></div><div><p class="mega-label">Data &amp; AI Fluency For Growth</p><a class="mega-link" href="#chuong-trinh">Data Analytics - Level 1 Foundation<small>Mindset</small></a><a class="mega-link" href="#chuong-trinh">Data Analytics - Level 2 Toolset<small>Excel, Power Query</small></a><a class="mega-link" href="#chuong-trinh">Data Analytics - Level 3<small>Data &amp; Story Telling</small></a><a class="mega-link" href="course-detail.html">Data Analytics &amp; Story Telling<small>For Commercial &amp; MKT Leaders</small></a><a class="mega-link" href="#chuong-trinh">Data Analytics &amp; Story Telling<small>For HR Leaders</small></a><a class="mega-link" href="#chuong-trinh">AI Mastery 1: X2 Productivity With AI<small>Nhân Đôi Hiệu Suất Với AI</small></a><a class="mega-link" href="#chuong-trinh">AI Mastery 2: AI Agent &amp; Workflow<small>Biến AI Thành Nhân Sự Đắc Lực</small></a></div><div><p class="mega-label">Marketing &amp; Commercial Excellence</p><a class="mega-link" href="#chuong-trinh">Commercial Growth &amp; Revenue Engine Design<small>Thiết Kế Động Cơ Tăng Trưởng Doanh Thu</small></a><a class="mega-link" href="#chuong-trinh">Retails Leadership<small>Lãnh Đạo Ngành Bán Lẻ</small></a><a class="mega-link" href="#chuong-trinh">Sales Effectiveness Accelerator<small>Thúc Đẩy Hiệu Suất Bán Hàng</small></a><a class="mega-link" href="#chuong-trinh">Finance Intelligence for Growth<small>Tư Duy Tài Chính Cho Tăng Trưởng</small></a><a class="mega-link" href="#chuong-trinh">Product Innovation for Growth<small>Đổi Mới Sản Phẩm Cho Tăng Trưởng</small></a></div><div><p class="mega-label">Leadership Readiness for Growth</p><a class="mega-link" href="#chuong-trinh">EQ 1: Tăng Hiệu Quả Công Việc Với Trí Tuệ Cảm Xúc<small>1 ngày</small></a><a class="mega-link" href="#chuong-trinh">EQ 2: Nâng Tầm Năng Lực Lãnh Đạo Với Trí Tuệ Cảm Xúc<small>2 ngày</small></a><a class="mega-link" href="#chuong-trinh">Leadership Retreat: Bứt Phá Nội Lực Với EQ &amp; Mindfulness<small>2 ngày 1 đêm</small></a><a class="mega-link" href="#chuong-trinh">Impact Leadership Gym<small>Rèn Luyện Năng Lực Lãnh Đạo Tạo Ảnh Hưởng</small></a></div>
+        </div>
+      </div>
+      <a class="nav-link" href="consulting.html">Consulting</a>
+      <a class="nav-link" href="#giai-phap">EduPartner</a>
+      <a class="nav-link" href="#sach">Sách</a>
+      <div class="dd">
+        <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true">Content Hub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-panel mega-tabs mega-sm" data-unit="mục">
+          <div><p class="mega-label">Podcast</p><a class="mega-link" href="#tri-thuc">A Cup of Leadership</a><a class="mega-link" href="#tri-thuc">Tea from Pro</a></div>
+          <div><p class="mega-label">Events</p><a class="mega-link" href="#tri-thuc">Upcoming Events</a><a class="mega-link" href="#tri-thuc">Past Events</a></div>
+          <div><p class="mega-label">C-Sherpa Notes</p><a class="mega-link" href="#tri-thuc">C-Sherpa Checkpoint</a><a class="mega-link" href="#tri-thuc">C-Sherpa Note</a></div>
+        </div>
+      </div>
+      <a class="nav-link" href="#c-sherpa">Về chúng tôi</a>
+      <div class="nav-m-extra"><a class="nav-link" href="#">Tra cứu chứng chỉ</a><a class="btn btn-primary btn-md" href="#ket-noi">Kết nối ngay</a></div>
+    </nav>
+    <div class="nav-tools">
+      <a href="#" class="nav-lang" lang="en" aria-label="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>EN</a>
+      <button type="button" class="nav-icon" aria-label="Tìm kiếm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a href="#" class="nav-icon" id="cart" hidden aria-label="Giỏ hàng, 0 khóa học"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg><span class="cart-count" id="cart-count" hidden>0</span></a>
+      <a class="btn btn-primary btn-md nav-cta" href="#ket-noi">Kết nối ngay</a>
+      <button type="button" class="nav-icon nav-burger" id="burger" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu"><span class="i-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="i-close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="sheet hero has-pattern" data-pattern="reveal" aria-roledescription="carousel" aria-label="Giới thiệu Talent Connect Plus" id="hero">
+  <div class="hero-slides" id="hero-slides"><div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 4: Talent Connect Plus"><video class="slide-bg" muted loop playsinline preload="auto" poster="Video/hero-own-your-dinh-poster.jpg" aria-hidden="true"><source src="Video/hero-own-your-dinh-720.mp4" type="video/mp4" media="(max-width: 767px)"><source src="Video/hero-own-your-dinh-1080.mp4" type="video/mp4"></video><div class="wrap slide-copy"><h1>Kết nối trí tuệ,<br>kiến tạo tăng trưởng.</h1><p>Talent Connect Plus kết nối trí tuệ lãnh đạo, tích hợp đào tạo và tư vấn phát triển năng lực, kiến tạo tăng trưởng bền vững.</p><div class="stat-row hero-stats"><div class="stat-card bare on-dark"><div class="stat-num">50<em>+</em></div><div class="stat-label">Doanh nghiệp đồng hành</div></div><div class="stat-card bare on-dark"><div class="stat-num">30<em>+</em></div><div class="stat-label">Chương trình đã triển khai</div></div><div class="stat-card bare on-dark"><div class="stat-num">1.200<em>+</em></div><div class="stat-label">Học viên</div></div></div><div class="hero-ctas"><a href="#giai-phap" class="btn btn-primary">Tham khảo giải pháp</a><a href="#ket-noi" class="btn btn-secondary">Kết nối cùng TCP</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4: Training" aria-hidden="true" inert><img class="slide-bg" src="https://talentconnectplus.edu.vn/wp-content/uploads/2025/12/home__02-02.jpg" alt="Học viên trong một buổi đào tạo của Talent Connect Plus" loading="lazy"><div class="wrap slide-copy"><h2>Training</h2><p>Các chương trình tinh hoa dành cho mọi cấp độ quản lý nhằm bồi đắp năng lực vững vàng và định hình tầm vóc lãnh đạo.</p><div class="hero-ctas"><a href="training.html" class="btn btn-primary">Khám phá chương trình</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4: Consulting" aria-hidden="true" inert><img class="slide-bg" src="https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03057-scaled.jpg" alt="Chuyên gia Talent Connect Plus làm việc cùng doanh nghiệp" loading="lazy"><div class="wrap slide-copy"><h2>Consulting</h2><p>Không mơ hồ về bản sắc. Không kiệt sức khi tăng trưởng. Hệ điều hành toàn diện giúp doanh nghiệp bạn chuyển hóa chuyên môn thành tài sản thực sự.</p><div class="hero-ctas"><a href="consulting.html" class="btn btn-primary">Khám phá giải pháp</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4: EduPartner" aria-hidden="true" inert><img class="slide-bg" src="https://talentconnectplus.edu.vn/wp-content/uploads/2025/08/hinh4.webp" alt="Sự kiện The C-Sherpa Summit của Talent Connect Plus" loading="lazy"><div class="wrap slide-copy"><h2>EduPartner</h2><p>Đối tác chiến lược toàn diện. Tích hợp từ giải pháp định vị, vận hành tuyển sinh đến chuẩn hóa năng lực thực tiễn cho thế hệ kế thừa.</p><div class="hero-ctas"><a href="#ket-noi" class="btn btn-primary">Khám phá giải pháp</a></div></div></div></div>
+  <div class="wrap hero-ctrl">
+    <div class="hero-tabs" role="tablist" aria-label="Chọn slide"><button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-go="0" style="--dur:14s" aria-label="Talent Connect Plus"><span class="bar"><i></i></span></button><button type="button" class="hero-tab" role="tab" aria-selected="false" data-go="1" aria-label="Training"><span class="bar"><i></i></span></button><button type="button" class="hero-tab" role="tab" aria-selected="false" data-go="2" aria-label="Consulting"><span class="bar"><i></i></span></button><button type="button" class="hero-tab" role="tab" aria-selected="false" data-go="3" aria-label="EduPartner"><span class="bar"><i></i></span></button></div>
+    <div class="hero-arrows"><button type="button" class="hero-btn" data-step="-1" aria-label="Slide trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="hero-btn" data-step="1" aria-label="Slide tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+
+<section class="sheet sol-sheet" id="giai-phap">
+  <div class="wrap">
+    <div class="sol-logos">
+    <h2 class="s-title logos-title reveal">50+ doanh nghiệp hàng đầu tin chọn</h2>
+    <div class="marquee reveal"><div class="marquee-track"><img src="Partners/_web/dai-ichi-life.png" alt="Dai-ichi Life" style="--h:32px" loading="lazy"><img src="Partners/_web/hsbc.png" alt="HSBC" style="--h:30px" loading="lazy"><img src="Partners/_web/shinhan-future-lab.png" alt="Shinhan Future&#x27;s Lab" style="--h:22px" loading="lazy"><img src="Partners/_web/vietinbank.png" alt="VietinBank" style="--h:30px" loading="lazy"><img src="Partners/_web/cocoon.png" alt="Cocoon" style="--h:34px" loading="lazy"><img src="Partners/_web/insider.png" alt="Insider" style="--h:39px" loading="lazy"><img src="Partners/_web/novo-nordisk.png" alt="Novo Nordisk" style="--h:49px" loading="lazy"><img src="Partners/_web/securitas.png" alt="Securitas" style="--h:42px" loading="lazy"><img src="Partners/_web/viet-uc.png" alt="Việt Úc Seafood" style="--h:54px" loading="lazy"><img src="Partners/_web/motives.png" alt="Motives" style="--h:45px" loading="lazy"><img src="Partners/_web/vieclam24h.png" alt="Việc Làm 24h" style="--h:47px" loading="lazy"><img src="Partners/_web/kenvue.png" alt="Kenvue" style="--h:28px" loading="lazy"><img src="Partners/_web/nestle.png" alt="Nestlé" style="--h:54px" loading="lazy"><img src="Partners/_web/pharmacity.png" alt="Pharmacity" style="--h:26px" loading="lazy"><img src="Partners/_web/svr.png" alt="SVR" style="--h:41px" loading="lazy"><img src="Partners/_web/fpt.png" alt="FPT" style="--h:45px" loading="lazy"><img src="Partners/_web/zalopay.png" alt="ZaloPay" style="--h:52px" loading="lazy"><img src="Partners/_web/fwd.png" alt="FWD Insurance" style="--h:41px" loading="lazy"><img src="Partners/_web/prudential.png" alt="Prudential" style="--h:50px" loading="lazy"><img src="Partners/_web/hdbank.png" alt="HDBank" style="--h:35px" loading="lazy"><img src="Partners/_web/bambuup.png" alt="BambuUP" style="--h:49px" loading="lazy"><img src="Partners/_web/entobel.png" alt="Entobel" style="--h:27px" loading="lazy"><img src="Partners/_web/duy-tan.png" alt="Nhựa Duy Tân" style="--h:31px" loading="lazy"><img src="Partners/_web/onpoint.png" alt="OnPoint" style="--h:32px" loading="lazy"><img src="Partners/_web/sinh-nam.png" alt="Sinh Nam" style="--h:51px" loading="lazy"><img src="Partners/_web/vietravel.png" alt="Vietravel" style="--h:31px" loading="lazy"><img src="Partners/_web/tierra.png" alt="Tierra" style="--h:51px" loading="lazy"><img src="Partners/_web/central-retail.png" alt="Central Retail" style="--h:54px" loading="lazy"><img src="Partners/_web/kido.png" alt="KIDO Group" style="--h:54px" loading="lazy"><img src="Partners/_web/decathlon.png" alt="Decathlon" style="--h:29px" loading="lazy"><img src="Partners/_web/suntory.png" alt="Suntory" style="--h:22px" loading="lazy"><img src="Partners/_web/bosch.png" alt="Bosch" style="--h:28px" loading="lazy"><img src="Partners/_web/vnpay.png" alt="VNPAY" style="--h:32px" loading="lazy"><img src="Partners/_web/shopee-express.svg" alt="Shopee Express" style="--h:23px" loading="lazy"><img src="Partners/_web/dai-ichi-life.png" alt="" aria-hidden="true" style="--h:32px" loading="lazy"><img src="Partners/_web/hsbc.png" alt="" aria-hidden="true" style="--h:30px" loading="lazy"><img src="Partners/_web/shinhan-future-lab.png" alt="" aria-hidden="true" style="--h:22px" loading="lazy"><img src="Partners/_web/vietinbank.png" alt="" aria-hidden="true" style="--h:30px" loading="lazy"><img src="Partners/_web/cocoon.png" alt="" aria-hidden="true" style="--h:34px" loading="lazy"><img src="Partners/_web/insider.png" alt="" aria-hidden="true" style="--h:39px" loading="lazy"><img src="Partners/_web/novo-nordisk.png" alt="" aria-hidden="true" style="--h:49px" loading="lazy"><img src="Partners/_web/securitas.png" alt="" aria-hidden="true" style="--h:42px" loading="lazy"><img src="Partners/_web/viet-uc.png" alt="" aria-hidden="true" style="--h:54px" loading="lazy"><img src="Partners/_web/motives.png" alt="" aria-hidden="true" style="--h:45px" loading="lazy"><img src="Partners/_web/vieclam24h.png" alt="" aria-hidden="true" style="--h:47px" loading="lazy"><img src="Partners/_web/kenvue.png" alt="" aria-hidden="true" style="--h:28px" loading="lazy"><img src="Partners/_web/nestle.png" alt="" aria-hidden="true" style="--h:54px" loading="lazy"><img src="Partners/_web/pharmacity.png" alt="" aria-hidden="true" style="--h:26px" loading="lazy"><img src="Partners/_web/svr.png" alt="" aria-hidden="true" style="--h:41px" loading="lazy"><img src="Partners/_web/fpt.png" alt="" aria-hidden="true" style="--h:45px" loading="lazy"><img src="Partners/_web/zalopay.png" alt="" aria-hidden="true" style="--h:52px" loading="lazy"><img src="Partners/_web/fwd.png" alt="" aria-hidden="true" style="--h:41px" loading="lazy"><img src="Partners/_web/prudential.png" alt="" aria-hidden="true" style="--h:50px" loading="lazy"><img src="Partners/_web/hdbank.png" alt="" aria-hidden="true" style="--h:35px" loading="lazy"><img src="Partners/_web/bambuup.png" alt="" aria-hidden="true" style="--h:49px" loading="lazy"><img src="Partners/_web/entobel.png" alt="" aria-hidden="true" style="--h:27px" loading="lazy"><img src="Partners/_web/duy-tan.png" alt="" aria-hidden="true" style="--h:31px" loading="lazy"><img src="Partners/_web/onpoint.png" alt="" aria-hidden="true" style="--h:32px" loading="lazy"><img src="Partners/_web/sinh-nam.png" alt="" aria-hidden="true" style="--h:51px" loading="lazy"><img src="Partners/_web/vietravel.png" alt="" aria-hidden="true" style="--h:31px" loading="lazy"><img src="Partners/_web/tierra.png" alt="" aria-hidden="true" style="--h:51px" loading="lazy"><img src="Partners/_web/central-retail.png" alt="" aria-hidden="true" style="--h:54px" loading="lazy"><img src="Partners/_web/kido.png" alt="" aria-hidden="true" style="--h:54px" loading="lazy"><img src="Partners/_web/decathlon.png" alt="" aria-hidden="true" style="--h:29px" loading="lazy"><img src="Partners/_web/suntory.png" alt="" aria-hidden="true" style="--h:22px" loading="lazy"><img src="Partners/_web/bosch.png" alt="" aria-hidden="true" style="--h:28px" loading="lazy"><img src="Partners/_web/vnpay.png" alt="" aria-hidden="true" style="--h:32px" loading="lazy"><img src="Partners/_web/shopee-express.svg" alt="" aria-hidden="true" style="--h:23px" loading="lazy"></div></div>
+    </div>
+    <div class="s-head center"><h2 class="s-title">Các giải pháp đồng hành</h2><p class="s-desc">Cùng bạn kiến tạo tăng trưởng bền vững</p></div>
+    <div class="grid-3 card-grid sol-grid"><article class="card reveal"><div class="img"><img src="https://talentconnectplus.edu.vn/wp-content/uploads/2025/12/home__02-02.jpg" alt="" loading="lazy"></div><h3>Training</h3><p>Các chương trình tinh hoa dành cho mọi cấp độ quản lý nhằm bồi đắp năng lực vững vàng và định hình tầm vóc lãnh đạo.</p><a class="btn-text" href="#chuong-trinh">Khám phá chương trình <span class="arr" aria-hidden="true">→</span></a></article><article class="card reveal"><div class="img"><img src="https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03057-scaled.jpg" alt="" loading="lazy"></div><h3>Consulting</h3><p>Không mơ hồ về bản sắc. Không kiệt sức khi tăng trưởng. Hệ điều hành toàn diện giúp doanh nghiệp bạn chuyển hóa chuyên môn thành tài sản thực sự.</p><a class="btn-text" href="consulting.html">Khám phá giải pháp <span class="arr" aria-hidden="true">→</span></a></article><article class="card reveal"><div class="img"><img src="https://talentconnectplus.edu.vn/wp-content/uploads/2025/08/hinh4.webp" alt="" loading="lazy"></div><h3>EduPartner</h3><p>Đối tác chiến lược toàn diện. Tích hợp từ giải pháp định vị, vận hành tuyển sinh đến chuẩn hóa năng lực thực tiễn cho thế hệ kế thừa.</p><a class="btn-text" href="#ket-noi">Khám phá giải pháp <span class="arr" aria-hidden="true">→</span></a></article></div>
+  </div>
+</section>
+
+
+<section class="sheet programs" id="chuong-trinh">
+  <div class="wrap">
+    <div class="s-head center"><h2 class="s-title">Chương trình đào tạo thiết kế chuyên biệt</h2><p class="s-desc">Được tin chọn bởi các doanh nghiệp dẫn đầu thị trường</p></div>
+    <div class="pg-grid reveal">
+      <article class="pg-card" id="pg-card" aria-live="polite"><div class="pg-media"><img src="https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04615-1536x1024.jpg" alt="" loading="lazy"><div class="pg-label"><h3 class="pg-title">First Time Manager - Level 1</h3><p class="pg-sub">Trở Thành Quản Lý Thực Thụ</p></div></div><div class="pg-body"><ul class="pg-facts"><li><span>Trainer</span><b>Phùng Thị Bích Ngọc</b></li><li><span>Hình thức</span><b>LIVE qua IQ+</b></li><li><span>Thời gian</span><b>4 buổi</b></li><li><span>NPS</span><b>85%</b></li></ul><div class="pg-ctas"><a href="#ket-noi" class="btn btn-primary btn-md">Tư vấn chương trình</a><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a></div></div></article>
+      <div class="pg-acc"><div class="pg-item open"><button type="button" class="pg-head" aria-expanded="true" aria-controls="pg-list-0"><span class="pg-num">01</span><span class="pg-name">People Management Acceleration<small>5 khóa học</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-list" id="pg-list-0"><div><button type="button" class="pg-course is-active" data-p="0" data-c="0" title="First Time Manager - Level 1" aria-pressed="true">First Time Manager - Level 1<small>Trở Thành Quản Lý Thực Thụ</small></button><button type="button" class="pg-course" data-p="0" data-c="1" title="First Time Manager - Level 2" aria-pressed="false">First Time Manager - Level 2<small>Trở Thành Quản Lý Thực Thụ</small></button><button type="button" class="pg-course" data-p="0" data-c="2" title="First Time Manager - Level 3" aria-pressed="false">First Time Manager - Level 3<small>Trở Thành Quản Lý Thực Thụ</small></button><button type="button" class="pg-course" data-p="0" data-c="3" title="First Time Manager Full" aria-pressed="false">First Time Manager Full<small>Trọn bộ Level 1, 2 và 3</small></button><button type="button" class="pg-course" data-p="0" data-c="4" title="Middle Manager - Leading Beyond the Team" aria-pressed="false">Middle Manager - Leading Beyond the Team<small>Phát Triển Năng Lực Quản Lý Cấp Trung</small></button></div></div></div><div class="pg-item"><button type="button" class="pg-head" aria-expanded="false" aria-controls="pg-list-1"><span class="pg-num">02</span><span class="pg-name">Data &amp; AI Fluency For Growth<small>7 khóa học</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-list" id="pg-list-1"><div><button type="button" class="pg-course" data-p="1" data-c="0" title="Data Analytics - Level 1 Foundation" aria-pressed="false">Data Analytics - Level 1 Foundation<small>Mindset</small></button><button type="button" class="pg-course" data-p="1" data-c="1" title="Data Analytics - Level 2 Toolset" aria-pressed="false">Data Analytics - Level 2 Toolset<small>Excel, Power Query</small></button><button type="button" class="pg-course" data-p="1" data-c="2" title="Data Analytics - Level 3" aria-pressed="false">Data Analytics - Level 3<small>Data &amp; Story Telling</small></button><button type="button" class="pg-course" data-p="1" data-c="3" title="Data Analytics &amp; Story Telling" aria-pressed="false">Data Analytics &amp; Story Telling<small>For Commercial &amp; MKT Leaders</small></button><button type="button" class="pg-course" data-p="1" data-c="4" title="Data Analytics &amp; Story Telling" aria-pressed="false">Data Analytics &amp; Story Telling<small>For HR Leaders</small></button><button type="button" class="pg-course" data-p="1" data-c="5" title="AI Mastery 1: X2 Productivity With AI" aria-pressed="false">AI Mastery 1: X2 Productivity With AI<small>Nhân Đôi Hiệu Suất Với AI</small></button><button type="button" class="pg-course" data-p="1" data-c="6" title="AI Mastery 2: AI Agent &amp; Workflow" aria-pressed="false">AI Mastery 2: AI Agent &amp; Workflow<small>Biến AI Thành Nhân Sự Đắc Lực</small></button></div></div></div><div class="pg-item"><button type="button" class="pg-head" aria-expanded="false" aria-controls="pg-list-2"><span class="pg-num">03</span><span class="pg-name">Marketing &amp; Commercial Excellence<small>5 khóa học</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-list" id="pg-list-2"><div><button type="button" class="pg-course" data-p="2" data-c="0" title="Commercial Growth &amp; Revenue Engine Design" aria-pressed="false">Commercial Growth &amp; Revenue Engine Design<small>Thiết Kế Động Cơ Tăng Trưởng Doanh Thu</small></button><button type="button" class="pg-course" data-p="2" data-c="1" title="Retails Leadership" aria-pressed="false">Retails Leadership<small>Lãnh Đạo Ngành Bán Lẻ</small></button><button type="button" class="pg-course" data-p="2" data-c="2" title="Sales Effectiveness Accelerator" aria-pressed="false">Sales Effectiveness Accelerator<small>Thúc Đẩy Hiệu Suất Bán Hàng</small></button><button type="button" class="pg-course" data-p="2" data-c="3" title="Finance Intelligence for Growth" aria-pressed="false">Finance Intelligence for Growth<small>Tư Duy Tài Chính Cho Tăng Trưởng</small></button><button type="button" class="pg-course" data-p="2" data-c="4" title="Product Innovation for Growth" aria-pressed="false">Product Innovation for Growth<small>Đổi Mới Sản Phẩm Cho Tăng Trưởng</small></button></div></div></div><div class="pg-item"><button type="button" class="pg-head" aria-expanded="false" aria-controls="pg-list-3"><span class="pg-num">04</span><span class="pg-name">Leadership Readiness for Growth<small>4 khóa học</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-list" id="pg-list-3"><div><button type="button" class="pg-course" data-p="3" data-c="0" title="EQ 1: Tăng Hiệu Quả Công Việc Với Trí Tuệ Cảm Xúc" aria-pressed="false">EQ 1: Tăng Hiệu Quả Công Việc Với Trí Tuệ Cảm Xúc<small>1 ngày</small></button><button type="button" class="pg-course" data-p="3" data-c="1" title="EQ 2: Nâng Tầm Năng Lực Lãnh Đạo Với Trí Tuệ Cảm Xúc" aria-pressed="false">EQ 2: Nâng Tầm Năng Lực Lãnh Đạo Với Trí Tuệ Cảm Xúc<small>2 ngày</small></button><button type="button" class="pg-course" data-p="3" data-c="2" title="Leadership Retreat: Bứt Phá Nội Lực Với EQ &amp; Mindfulness" aria-pressed="false">Leadership Retreat: Bứt Phá Nội Lực Với EQ &amp; Mindfulness<small>2 ngày 1 đêm</small></button><button type="button" class="pg-course" data-p="3" data-c="3" title="Impact Leadership Gym" aria-pressed="false">Impact Leadership Gym<small>Rèn Luyện Năng Lực Lãnh Đạo Tạo Ảnh Hưởng</small></button></div></div></div></div>
+    </div>
+  </div>
+  <script type="application/json" id="pg-data">[{"pillar": "People Management Acceleration", "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04615-1536x1024.jpg", "courses": [{"name": "First Time Manager - Level 1", "sub": "Trở Thành Quản Lý Thực Thụ", "trainer": "Phùng Thị Bích Ngọc", "who": "Chuyên viên và quản lý mới từ 3–12 tháng", "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.", "logi": ["LIVE qua IQ+", "4 buổi"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04615-1536x1024.jpg", "nps": "85%", "badges": ["rec"], "learners": "120+", "price": 3900000}, {"name": "First Time Manager - Level 2", "sub": "Trở Thành Quản Lý Thực Thụ", "trainer": "Phùng Thị Bích Ngọc", "who": "Chuyên viên và quản lý mới từ 3–12 tháng", "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/z7510817819747_170dfa2f00258e399e79ed15879c39d9-1536x1024.jpg", "badges": ["early"], "learners": "180+", "price": 4500000}, {"name": "First Time Manager - Level 3", "sub": "Trở Thành Quản Lý Thực Thụ", "trainer": "Phùng Thị Bích Ngọc", "who": "Chuyên viên và quản lý mới từ 3–12 tháng", "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04604-1536x1024.jpg", "badges": ["fav"], "learners": "240+", "price": 5900000}, {"name": "First Time Manager Full", "sub": "Trọn bộ Level 1, 2 và 3", "trainer": "Phùng Thị Bích Ngọc", "who": "Chuyên viên và quản lý mới từ 3–12 tháng", "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.", "logi": ["Trực tiếp (Offline)", "6 buổi · 48 giờ", "20–30 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_08152-1536x1024.jpg", "badges": [], "learners": "95+", "price": 7900000}, {"name": "Middle Manager - Leading Beyond the Team", "sub": "Phát Triển Năng Lực Quản Lý Cấp Trung", "trainer": "", "who": "Quản lý cấp trung muốn làm việc hài hòa và hiệu quả với cấp trên và cấp dưới", "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04651-1536x1024.jpg", "badges": ["rec", "early"], "learners": "310+", "price": 11700000}]}, {"pillar": "Data &amp; AI Fluency For Growth", "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02674-1536x1024.jpg", "courses": [{"name": "Data Analytics - Level 1 Foundation", "sub": "Mindset", "trainer": "Lưu Đức Lộc", "who": "", "desc": "Có rất nhiều dữ liệu nhưng chưa quen tìm đúng dữ liệu để xử lý vấn đề? Khóa học xây dựng tư duy dùng dữ liệu trong công việc hằng ngày.", "logi": ["Offline / Online", "4 buổi · 12 giờ", "15–25 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02674-1536x1024.jpg", "badges": [], "learners": "150+", "price": 3900000}, {"name": "Data Analytics - Level 2 Toolset", "sub": "Excel, Power Query", "trainer": "Lưu Đức Lộc", "who": "", "desc": "Biết dùng số liệu nào rồi, tiếp theo là phân tích chúng: làm chủ công cụ hỗ trợ phân tích dữ liệu.", "logi": ["Offline / Online", "4 buổi · 12 giờ", "15–25 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03147-1536x1024.jpg", "badges": ["rec"], "learners": "75+", "price": 4500000}, {"name": "Data Analytics - Level 3", "sub": "Data &amp; Story Telling", "trainer": "Trần Hùng Thiện", "who": "", "desc": "Đã có bảng phân tích và dashboard, tiếp theo là kể câu chuyện dữ liệu để đưa ra quyết định và giải quyết vấn đề.", "logi": ["Offline / Online", "4 buổi · 12 giờ", "15–25 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02717-1536x1024.jpg", "badges": ["early"], "learners": "200+", "price": 5900000}, {"name": "Data Analytics &amp; Story Telling", "sub": "For Commercial &amp; MKT Leaders", "trainer": "Trần Hùng Thiện", "who": "", "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.", "logi": ["Offline / Online", "4 buổi · 12 giờ", "15–25 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02758-1536x1024.jpg", "link": "course-detail.html", "badges": ["fav"], "learners": "260+", "price": 7900000}, {"name": "Data Analytics &amp; Story Telling", "sub": "For HR Leaders", "trainer": "Trần Hùng Thiện", "who": "", "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.", "logi": ["Offline / Online", "4 buổi · 12 giờ", "15–25 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02682-1536x1024.jpg", "badges": [], "learners": "130+", "price": 11700000}, {"name": "AI Mastery 1: X2 Productivity With AI", "sub": "Nhân Đôi Hiệu Suất Với AI", "trainer": "Lù Duy Nguyên", "who": "", "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.", "logi": ["Offline / Online", "4 buổi · 12 giờ", "15–25 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03217-scaled.jpg", "badges": ["rec", "early"], "learners": "90+", "price": 3900000}, {"name": "AI Mastery 2: AI Agent &amp; Workflow", "sub": "Biến AI Thành Nhân Sự Đắc Lực", "trainer": "Nguyễn Bảo Nguyên", "who": "", "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.", "logi": ["Offline / Online", "4 buổi · 12 giờ", "15–25 học viên"], "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02831-scaled.jpg", "badges": [], "learners": "170+", "price": 4500000}]}, {"pillar": "Marketing &amp; Commercial Excellence", "img": "Courses/_web/marketing.jpg", "courses": [{"name": "Commercial Growth &amp; Revenue Engine Design", "sub": "Thiết Kế Động Cơ Tăng Trưởng Doanh Thu", "trainer": "", "who": "", "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "badges": ["rec"], "learners": "220+", "price": 5900000}, {"name": "Retails Leadership", "sub": "Lãnh Đạo Ngành Bán Lẻ", "trainer": "", "who": "", "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "badges": ["early"], "learners": "60+", "price": 7900000}, {"name": "Sales Effectiveness Accelerator", "sub": "Thúc Đẩy Hiệu Suất Bán Hàng", "trainer": "Phùng Thanh Sơn", "who": "", "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "badges": ["fav"], "learners": "140+", "price": 11700000}, {"name": "Finance Intelligence for Growth", "sub": "Tư Duy Tài Chính Cho Tăng Trưởng", "trainer": "", "who": "", "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "badges": [], "learners": "280+", "price": 3900000}, {"name": "Product Innovation for Growth", "sub": "Đổi Mới Sản Phẩm Cho Tăng Trưởng", "trainer": "", "who": "", "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "badges": ["rec", "early"], "learners": "110+", "price": 4500000}]}, {"pillar": "Leadership Readiness for Growth", "img": "Courses/_web/leadership.jpg", "courses": [{"name": "EQ 1: Tăng Hiệu Quả Công Việc Với Trí Tuệ Cảm Xúc", "sub": "1 ngày", "trainer": "Trần Vạn Thọ", "who": "", "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.", "logi": ["Trực tiếp (Offline)", "1 ngày · 8 giờ", "20–30 học viên"], "badges": [], "learners": "190+", "price": 5900000}, {"name": "EQ 2: Nâng Tầm Năng Lực Lãnh Đạo Với Trí Tuệ Cảm Xúc", "sub": "2 ngày", "trainer": "Trần Vạn Thọ", "who": "", "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.", "logi": ["Trực tiếp (Offline)", "2 ngày · 16 giờ", "20–30 học viên"], "badges": ["rec"], "learners": "85+", "price": 7900000}, {"name": "Leadership Retreat: Bứt Phá Nội Lực Với EQ &amp; Mindfulness", "sub": "2 ngày 1 đêm", "trainer": "Trần Hữu Đức", "who": "", "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.", "logi": ["Retreat lưu trú", "2 ngày 1 đêm", "15–25 học viên"], "badges": ["early"], "learners": "230+", "price": 11700000}, {"name": "Impact Leadership Gym", "sub": "Rèn Luyện Năng Lực Lãnh Đạo Tạo Ảnh Hưởng", "trainer": "", "who": "", "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.", "logi": ["Trực tiếp (Offline)", "2 buổi · 16 giờ", "20–30 học viên"], "badges": ["fav"], "learners": "160+", "price": 3900000}]}]</script>
+</section>
+
+<section class="sheet sherpa-sheet" id="c-sherpa">
+  <div class="wrap">
+    <div class="reveal"><div class="s-head center"><h2 class="s-title">Kết nối các C-Sherpa</h2><p class="s-desc">Những nhà lãnh đạo dày dạn kinh nghiệm, sẵn sàng trao truyền “mật mã” thành công</p></div></div>
+    <div class="t-stage sherpa-stage reveal">
+      <div class="track loop-track" id="sherpa-track"><article class="expert-card"><div class="cc-media photo"><img src="C-Sherpa/_web/le-huynh-phuong-thuc.jpg" alt="TS. Lê Huỳnh Phương Thục" loading="lazy"></div><span class="cc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="cc-body"><h3 class="cc-title">TS. Lê Huỳnh Phương Thục</h3><p class="cc-role">Founder &amp; CEO</p></div></article><article class="expert-card"><div class="cc-media photo"><img src="C-Sherpa/_web/tran-hung-thien.jpg" alt="Trần Hùng Thiện" loading="lazy"></div><span class="cc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="cc-body"><h3 class="cc-title">Trần Hùng Thiện</h3><p class="cc-role">Trainer</p></div></article><article class="expert-card"><div class="cc-media photo"><img src="C-Sherpa/_web/vu-trong-nghia.jpg" alt="Vũ Trọng Nghĩa" loading="lazy"></div><span class="cc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="cc-body"><h3 class="cc-title">Vũ Trọng Nghĩa</h3><p class="cc-role">C-Sherpa</p></div></article><article class="expert-card"><div class="cc-media photo"><img src="C-Sherpa/_web/vu-anh-thu.jpg" alt="Vũ Anh Thư" loading="lazy"></div><span class="cc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="cc-body"><h3 class="cc-title">Vũ Anh Thư</h3><p class="cc-role">C-Sherpa</p></div></article><article class="expert-card"><div class="cc-media photo"><img src="C-Sherpa/_web/tang-gia-hai-lam.jpg" alt="Tăng Gia Hải Lam" loading="lazy"></div><span class="cc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="cc-body"><h3 class="cc-title">Tăng Gia Hải Lam</h3><p class="cc-role">C-Sherpa</p></div></article><article class="expert-card"><div class="cc-media photo"><img src="C-Sherpa/_web/do-tuan-hai.jpg" alt="Đỗ Tuấn Hải" loading="lazy"></div><span class="cc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="cc-body"><h3 class="cc-title">Đỗ Tuấn Hải</h3><p class="cc-role">C-Sherpa</p></div></article></div>
+      <button type="button" class="icon-btn t-arrow prev" data-scroll="sherpa-track" data-dir="-1" aria-label="C-Sherpa trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="icon-btn t-arrow next" data-scroll="sherpa-track" data-dir="1" aria-label="C-Sherpa tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sheet book-sheet" id="sach">
+  <div class="wrap">
+    <div class="book-panel">
+      <canvas class="book-particles" aria-hidden="true"></canvas>
+      <div class="book-copy reveal">
+        <div class="book-badges"><span class="book-badge">Ấn bản từ TCP</span><span class="book-badge sold"><b>200+</b> lượt mua</span></div>
+        <h2>Đối thoại độc quyền với <span class="nowrap">52 C-Sherpa</span></h2>
+        <p class="book-lines"><span class="tint tint-a">Những vết sẹo chưa từng được kể,</span><br><span class="tint tint-b">những lần kiến tạo đỉnh cao mới.</span></p>
+        <div class="hero-ctas"><a href="#" class="btn btn-primary">Khám phá ngay</a></div>
+      </div>
+      <div class="book-art reveal" aria-hidden="false">
+        <img src="Sach-Dinh-CTA.png" alt="Sách Đỉnh - bìa và trang lời mở đầu" width="1440" height="807" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet white" id="khoa-hoc" hidden>
+  <div class="wrap">
+    <div class="s-head center"><h2 class="s-title">Khóa học nổi bật</h2></div>
+    <div class="chips reveal" role="group" aria-label="Lọc theo trụ cột">
+      <button type="button" class="chip is-selected" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" class="chip" data-filter="people" aria-pressed="false">People Management</button>
+      <button type="button" class="chip" data-filter="data" aria-pressed="false">Data &amp; AI Fluency</button>
+      <button type="button" class="chip" data-filter="lead" aria-pressed="false">Leadership Readiness</button>
+    </div>
+    <div class="grid-3 course-grid"><article class="course-card reveal" data-pillar="data"><div class="cc-media"><div class="cc-badges"><span class="badge badge-accent">Best seller</span><span class="badge badge-rec"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>Recommended</span></div><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><div class="cc-body"><p class="overline">Data Analysis</p><h3 class="cc-title">Từ Đọc Hiểu Dữ Liệu Đến Dẫn Dắt Cuộc Chơi Chiến Lược</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Trần Hùng Thiện</b></span></p><p class="cc-meta"><span class="cc-learners"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.6 1v-1c0-1.9-.8-3.6-2.1-4.9 3.6.2 6.5 2.3 6.5 4.9v1z"/></svg>150+ học viên</span><span>Phân tích dữ liệu</span><span>Số lượng: 37</span></p><p class="cc-price">2.100.000₫</p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" data-add-cart aria-label="Thêm vào giỏ hàng: Từ Đọc Hiểu Dữ Liệu Đến Dẫn Dắt Cuộc Chơi Chiến Lược"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article><article class="course-card reveal" data-pillar="people"><div class="cc-media"><div class="cc-badges"><span class="badge badge-early">Early bird -15%</span></div><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><div class="cc-body"><p class="overline">People Management</p><h3 class="cc-title">Trở Thành Quản Lý Thực Thụ</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Phùng Thị Bích Ngọc</b></span></p><p class="cc-meta"><span class="cc-learners"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.6 1v-1c0-1.9-.8-3.6-2.1-4.9 3.6.2 6.5 2.3 6.5 4.9v1z"/></svg>220+ học viên</span><span>First Time Manager</span><span>Quản lý mới 3–12 tháng</span></p><p class="cc-price is-sale">9.945.000₫ <s>11.700.000₫</s></p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" data-add-cart aria-label="Thêm vào giỏ hàng: Trở Thành Quản Lý Thực Thụ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article><article class="course-card reveal" data-pillar="data"><div class="cc-media"><div class="cc-badges"><span class="badge badge-fav"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.1 0 3.6 1.1 4.4 2.5.8-1.4 2.3-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>Yêu thích</span></div><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><div class="cc-body"><p class="overline">Data Analysis</p><h3 class="cc-title">Thông Thạo Dữ Liệu Cho Người Không Chuyên</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Lưu Đức Lộc</b></span></p><p class="cc-meta"><span class="cc-learners"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.6 1v-1c0-1.9-.8-3.6-2.1-4.9 3.6.2 6.5 2.3 6.5 4.9v1z"/></svg>90+ học viên</span><span>Số lượng: 25</span></p><p class="cc-price">3.900.000₫</p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" data-add-cart aria-label="Thêm vào giỏ hàng: Thông Thạo Dữ Liệu Cho Người Không Chuyên"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article><article class="course-card reveal" data-pillar="lead"><div class="cc-media"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><div class="cc-body"><p class="overline">Leadership Readiness</p><h3 class="cc-title">Nâng Cấp Năng Lực Lãnh Đạo Với Trí Tuệ Cảm Xúc</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Trần Vạn Thọ</b></span></p><p class="cc-meta"><span class="cc-learners"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.6 1v-1c0-1.9-.8-3.6-2.1-4.9 3.6.2 6.5 2.3 6.5 4.9v1z"/></svg>320+ học viên</span><span>Trí tuệ cảm xúc</span><span>Số lượng: 30</span></p><p class="cc-price">7.900.000₫</p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" data-add-cart aria-label="Thêm vào giỏ hàng: Nâng Cấp Năng Lực Lãnh Đạo Với Trí Tuệ Cảm Xúc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article><article class="course-card reveal" data-pillar="data"><div class="cc-media"><div class="cc-badges"><span class="badge badge-rec"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>Recommended</span><span class="badge badge-early">Early bird -15%</span></div><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><div class="cc-body"><p class="overline">Data &amp; AI</p><h3 class="cc-title">HR Analytics Cho Lãnh Đạo Nhân Sự</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Trần Hùng Thiện</b></span></p><p class="cc-meta"><span class="cc-learners"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.6 1v-1c0-1.9-.8-3.6-2.1-4.9 3.6.2 6.5 2.3 6.5 4.9v1z"/></svg>180+ học viên</span><span>Quản trị nhân sự</span><span>Số lượng: 35</span></p><p class="cc-price is-sale">424.000₫ <s>499.000₫</s></p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" data-add-cart aria-label="Thêm vào giỏ hàng: HR Analytics Cho Lãnh Đạo Nhân Sự"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article><article class="course-card reveal" data-pillar="lead"><div class="cc-media"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><div class="cc-body"><p class="overline">Leadership Readiness</p><h3 class="cc-title">Phong Cách Làm Việc Tỉnh Thức</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Lương Ngọc Tiên</b></span></p><p class="cc-meta"><span class="cc-learners"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.6 1v-1c0-1.9-.8-3.6-2.1-4.9 3.6.2 6.5 2.3 6.5 4.9v1z"/></svg>75+ học viên</span><span>Mindfulness</span><span>Số lượng: 28</span></p><p class="cc-price">1.900.000₫</p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" data-add-cart aria-label="Thêm vào giỏ hàng: Phong Cách Làm Việc Tỉnh Thức"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article></div>
+    <div class="center-cta reveal"><a href="#" class="btn btn-outline btn-md">Xem tất cả khóa học <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sheet twilight impact">
+  <div class="wrap">
+    <div class="s-head center on-dark"><h2 class="s-title">Dấu ấn Talent Connect Plus</h2></div>
+    <div class="grid-3 why-grid" hidden><div class="why-item reveal"><div class="why-icon"><svg class="why-svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rise1" gradientUnits="userSpaceOnUse" x1="104" y1="8" x2="16" y2="116"><stop offset="0" stop-color="#4f66fc"/><stop offset=".4" stop-color="#8091fd"/><stop offset="1" stop-color="#eef3ff"/></linearGradient></defs>
+    <g class="a-float"><circle cx="60" cy="50" r="17" fill="url(#rise1)"/>
+    <path d="M28 106c0-22 14-34 32-34s32 12 32 34z" fill="url(#rise1)"/></g>
+    <path class="a-star a-s1" d="M32.00 18.50 L33.98 23.27 L39.13 23.68 L35.21 27.04 L36.41 32.07 L32.00 29.38 L27.59 32.07 L28.79 27.04 L24.87 23.68 L30.02 23.27Z" fill="#f2552c"/><path class="a-star a-s2" d="M60.00 2.50 L62.51 8.54 L69.04 9.06 L64.07 13.32 L65.58 19.69 L60.00 16.27 L54.42 19.69 L55.93 13.32 L50.96 9.06 L57.49 8.54Z" fill="#f2552c"/><path class="a-star a-s3" d="M88.00 18.50 L89.98 23.27 L95.13 23.68 L91.21 27.04 L92.41 32.07 L88.00 29.38 L83.59 32.07 L84.79 27.04 L80.87 23.68 L86.02 23.27Z" fill="#f2552c"/>
+  </svg></div><h3 class="uc-title">Chuyên gia là những nhà lãnh đạo kỳ cựu</h3><p class="uc-body">100% C-Sherpa là các CEO, giám đốc và cố vấn đã trực tiếp dẫn dắt doanh nghiệp tăng trưởng.</p></div><div class="why-item reveal"><div class="why-icon"><svg class="why-svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rise2" gradientUnits="userSpaceOnUse" x1="104" y1="8" x2="16" y2="116"><stop offset="0" stop-color="#4f66fc"/><stop offset=".4" stop-color="#8091fd"/><stop offset="1" stop-color="#eef3ff"/></linearGradient></defs>
+    <rect class="a-card a-c3" x="34" y="20" width="66" height="44" rx="9" fill="url(#rise2)" opacity=".45"/>
+    <rect class="a-card a-c2" x="26" y="36" width="66" height="44" rx="9" fill="url(#rise2)" opacity=".7"/>
+    <g class="a-card a-c1"><rect x="18" y="52" width="66" height="44" rx="9" fill="url(#rise2)"/>
+    <rect x="28" y="64" width="34" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="28" y="75" width="46" height="5" rx="2.5" fill="#fff" opacity=".6"/></g>
+    <path class="a-gear" d="M105.22 85.49 L108.87 86.06 L108.87 89.94 L105.22 90.51 L103.71 94.16 L105.89 97.14 L103.14 99.89 L100.16 97.71 L96.51 99.22 L95.94 102.87 L92.06 102.87 L91.49 99.22 L87.84 97.71 L84.86 99.89 L82.11 97.14 L84.29 94.16 L82.78 90.51 L79.13 89.94 L79.13 86.06 L82.78 85.49 L84.29 81.84 L82.11 78.86 L84.86 76.11 L87.84 78.29 L91.49 76.78 L92.06 73.13 L95.94 73.13 L96.51 76.78 L100.16 78.29 L103.14 76.11 L105.89 78.86 L103.71 81.84Z M99 88a5 5 0 1 0-10 0a5 5 0 1 0 10 0Z" fill="#f2552c" fill-rule="evenodd"/>
+  </svg></div><h3 class="uc-title">Nội dung thiết kế từ kinh nghiệm thực tiễn</h3><p class="uc-body">100% chương trình được xây dựng từ bài toán thật của doanh nghiệp Việt Nam, không phải lý thuyết sách vở.</p></div><div class="why-item reveal"><div class="why-icon"><svg class="why-svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rise3" gradientUnits="userSpaceOnUse" x1="104" y1="8" x2="16" y2="116"><stop offset="0" stop-color="#4f66fc"/><stop offset=".4" stop-color="#8091fd"/><stop offset="1" stop-color="#eef3ff"/></linearGradient></defs>
+    <rect x="16" y="102" width="88" height="4" rx="2" fill="url(#rise3)" opacity=".5"/>
+    <rect class="a-bar a-b1" x="24" y="72" width="18" height="28" rx="5" fill="url(#rise3)"/>
+    <rect class="a-bar a-b2" x="51" y="54" width="18" height="46" rx="5" fill="url(#rise3)"/>
+    <rect class="a-bar a-b3" x="78" y="34" width="18" height="66" rx="5" fill="url(#rise3)"/>
+    <path class="a-arrow" d="M20 66 46 46l14 10 38-34" fill="none" stroke="#f2552c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="a-head" d="M86 20h14v14" fill="none" stroke="#f2552c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></div><h3 class="uc-title">Ứng dụng trực tiếp vào công việc</h3><p class="uc-body">100% kiến thức có thể mang về áp dụng ngay, với 6+ nhóm yếu tố hỗ trợ phát triển năng lực lãnh đạo.</p></div></div>
+    <div class="impact-row bare reveal"><div class="impact-stat"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"/></svg></span><div class="stat-num"><span class="num" data-count="50">50</span><i>+</i></div><div class="stat-label">Doanh nghiệp đồng hành</div></div><div class="impact-stat"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div class="stat-num"><span class="num" data-count="30">30</span><i>+</i></div><div class="stat-label">Chương trình đã triển khai</div></div><div class="impact-stat"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><div class="stat-num"><span class="num" data-count="1200">1.200</span><i>+</i></div><div class="stat-label">Học viên</div></div><div class="impact-stat"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><div class="stat-num"><span class="num" data-count="6">6</span><i>+</i></div><div class="stat-label">Nhóm yếu tố phát triển năng lực lãnh đạo</div></div><div class="impact-stat"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="stat-num"><span class="num" data-count="30">30</span><i>+</i></div><div class="stat-label">Giải pháp hướng đến ROI</div></div></div>
+  </div>
+</section>
+
+<section class="sheet white quotes">
+  <div class="wrap">
+    <div class="reveal"><div class="s-head center"><h2 class="s-title">Khách hàng chia sẻ</h2></div></div>
+    <div class="t-stage reveal">
+      <div class="track t-track" id="quote-track"><figure class="t-card"><div class="t-photo"><img src="Testimonials/_web/que-hoa.jpg" alt="" loading="lazy"></div><div class="t-main"><blockquote>Anh Thọ không chỉ chia sẻ về kỹ thuật, mà còn chia sẻ trải nghiệm của cá nhân anh, từ đó, anh cũng khuyến khích học viên chia sẻ trải nghiệm của bản thân, tạo ra một môi trường an toàn mà mọi người có thể chia sẻ và học hỏi lẫn nhau.</blockquote><figcaption class="t-who"><div class="t-person"><b>Chị Nguyễn Thị Quế Hoa</b><span>Học viên</span></div><div class="t-meta"><b>First Time Manager</b></div></figcaption></div></figure><figure class="t-card"><div class="t-photo"><img src="Testimonials/_web/quynh-trang.jpg" alt="" loading="lazy"></div><div class="t-main"><blockquote>Ở hiện tại, thời điểm mà các quyết định đưa ra đều dựa trên số liệu, khi “Numbers talk”, việc tham gia khóa học là điều cần thiết để giúp bản thân có thể đưa ra quyết định dựa trên số liệu thay vì cảm tính.</blockquote><figcaption class="t-who"><div class="t-person"><b>Chị Cao Thị Quỳnh Trang</b><span>Senior HR Executive - Lixil Việt Nam</span></div><div class="t-meta"><b>HR Analytics Cho Lãnh Đạo Nhân Sự</b></div></figcaption></div></figure><figure class="t-card"><div class="t-photo"><img src="Testimonials/_web/lisa.jpg" alt="" loading="lazy"></div><div class="t-main"><blockquote>Sau buổi học, mình nhận ra rằng Mindfulness không còn là một kỹ năng, phương pháp mà đối với mình Mindfulness là một lối sống mà mình chọn.</blockquote><figcaption class="t-who"><div class="t-person"><b>Chị Lisa Thanh Nguyễn</b><span>Co-founder One Station</span></div><div class="t-meta"><b>Phong Cách Làm Việc Tỉnh Thức</b></div></figcaption></div></figure><figure class="t-card"><div class="t-photo"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Ftestimonial-nguyen.png&w=640&q=75" alt="" loading="lazy"></div><div class="t-main"><blockquote>Sau khóa học, anh không còn sợ bảng data dài hàng trăm, hàng nghìn trang nữa, mà tập trung nhìn vào keypoint, tìm ra hướng phân tích phù hợp, cũng như visualize để giao tiếp bằng dữ liệu một cách hiệu quả, logic.</blockquote><figcaption class="t-who"><div class="t-person"><b>Anh Nguyên</b><span>CEO</span></div><div class="t-meta"><b>Thông Thạo Dữ Liệu Cho Người Không Chuyên</b></div></figcaption></div></figure><figure class="t-card"><div class="t-photo"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Ftestimonial-phong.png&w=640&q=75" alt="" loading="lazy"></div><div class="t-main"><blockquote>Điều mình thích nhất là cách chị Ngọc truyền động lực để học viên hiểu và yêu vai trò quản lý của mình hơn. Khi nhìn mọi thứ rõ ràng và có hệ thống, tự nhiên áp lực trong công việc giảm đi rất nhiều.</blockquote><figcaption class="t-who"><div class="t-person"><b>Anh Phong</b><span>Brand Manager</span></div><div class="t-meta"><b>First Time Manager</b></div></figcaption></div></figure><figure class="t-card"><div class="t-photo"><span class="t-ini" aria-hidden="true">H</span></div><div class="t-main"><blockquote>Chương trình giúp tôi biết cách dừng lại, quan sát và đưa ra quyết định bình tĩnh hơn, đặc biệt trong những giai đoạn công việc nhiều áp lực.</blockquote><figcaption class="t-who"><div class="t-person"><b>Chị Lê Thu Hà</b><span>Học viên</span></div><div class="t-meta"><b>Mindful Leadership</b></div></figcaption></div></figure></div>
+      <button type="button" class="icon-btn t-arrow prev" data-scroll="quote-track" data-dir="-1" aria-label="Chia sẻ trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="icon-btn t-arrow next" data-scroll="quote-track" data-dir="1" aria-label="Chia sẻ tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sheet white cta-sheet">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div class="cta-copy">
+        <h2>Bạn đã sẵn sàng<br>nâng tầm năng lực tổ chức?</h2>
+        <p>Talent Connect Plus sẵn sàng đồng hành cùng doanh nghiệp<br>lựa chọn giải pháp tối ưu nhất.</p>
+        <div class="row"><a class="btn btn-inv-secondary" href="#ket-noi">Kết nối ngay</a></div>
+      </div>
+      <div class="cta-mark" aria-hidden="true"><span class="sun"></span><img class="peak" src="Images/_web/cta-mountain.png" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet white" id="tri-thuc">
+  <div class="wrap">
+    <div class="s-head center"><h2 class="s-title">Content Hub</h2></div>
+    <div class="grid-3 card-grid"><article class="card reveal"><div class="img"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1000&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><h3>Podcast</h3><p>Những cuộc trò chuyện thẳng thắn cùng 52 CEO và các chuyên gia về hành trình lãnh đạo, được đúc kết từ thực chiến.</p><a class="btn-text" href="#">Khám phá ngay <span class="arr" aria-hidden="true">→</span></a></article><article class="card reveal"><div class="img"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><h3>Event</h3><p>Workshop, talkshow và các buổi gặp gỡ dành cho cộng đồng lãnh đạo và học viên Talent Connect Plus.</p><a class="btn-text" href="#">Khám phá ngay <span class="arr" aria-hidden="true">→</span></a></article><article class="card reveal"><div class="img"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1000&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><h3>C-Sherpa Notes</h3><p>Bài viết chuyên sâu và ghi chép từ các buổi gặp gỡ hàng quý, mang đến góc nhìn sâu sắc về những kỹ năng thiết yếu.</p><a class="btn-text" href="#">Khám phá ngay <span class="arr" aria-hidden="true">→</span></a></article></div>
+  </div>
+</section>
+
+<section class="sheet twilight has-pattern" data-pattern="on-dark" id="ket-noi">
+  <div class="wrap split contact">
+    <div class="reveal contact-copy">
+      <div class="s-head on-dark"><h2 class="s-title">Kết nối cùng<br><span class="hl">Talent Connect Plus</span></h2></div>
+      <p class="lead">Để lại thông tin, chúng tôi sẽ liên&nbsp;hệ bạn trong thời gian sớm&nbsp;nhất.</p>
+      <div class="proof">
+        <div class="avatars"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-que-hoa.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-quynh-trang.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-lisa.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Ftestimonial-nguyen.png&w=96&q=75" alt="" loading="lazy"><span>+1.200</span></div>
+        <p><b>1.200+ học viên</b> và <b>50+ doanh nghiệp</b><br>đã đồng hành cùng chúng tôi</p>
+      </div>
+    </div>
+    <form class="form-card reveal" id="lead-form" novalidate>
+      <div class="form-head"><h3>Gửi yêu cầu tư vấn</h3></div>
+      <div class="field"><label class="field-label" for="f-name">Họ và tên <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="f-name" name="name" placeholder="Nhập họ và tên" autocomplete="name" required></div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="f-phone">Số điện thoại <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="f-phone" name="phone" type="tel" placeholder="Nhập số điện thoại" autocomplete="tel" required></div>
+        <div class="field"><label class="field-label" for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="f-email" name="email" type="email" placeholder="Nhập email" autocomplete="email" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="f-title">Chức danh</label><input class="text-field" id="f-title" placeholder="Nhập chức danh" autocomplete="organization-title"></div>
+        <div class="field"><label class="field-label" for="f-company">Công ty</label><input class="text-field" id="f-company" placeholder="Nhập tên công ty" autocomplete="organization"></div>
+      </div>
+      <div class="field"><label class="field-label" for="f-industry">Lĩnh vực</label><select class="text-field select" id="f-industry"><option value="">Chọn lĩnh vực</option>
+          <option>Ngân hàng &amp; Dịch vụ tài chính</option>
+          <option>Hàng tiêu dùng &amp; Bán lẻ</option>
+          <option>Công nghệ sinh học (Nông nghiệp/ Dược phẩm)</option>
+          <option>Công nghệ thông tin &amp; Truyền thông</option>
+          <option>Cơ khí &amp; Điện</option>
+          <option>Dầu khí / Năng lượng tái tạo</option>
+          <option>Vận tải &amp; Chuỗi cung ứng</option>
+          <option>Chăm sóc khách hàng</option>
+          <option>Bất động sản &amp; Xây dựng</option>
+          <option>Dệt may / Giày da</option>
+          <option>Khác</option></select></div>
+      <div class="field"><label class="field-label" for="f-needs">Hãy giúp chúng tôi hiểu hơn về nhu cầu của bạn</label><textarea class="text-field" id="f-needs" name="needs" rows="4" placeholder="Ví dụ: Tôi quan tâm đến chương trình đào tạo cho đội ngũ quản lý cấp trung…"></textarea></div>
+      <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span>Tôi đồng ý với các <a href="#">điều khoản dịch vụ</a> và <a href="#">chính sách riêng tư</a> của Talent Connect Plus</span></label>
+      <button type="submit" class="btn btn-primary">Gửi thông tin</button>
+      <p class="form-note" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="sheet footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand"><a href="#top" class="f-logo" aria-label="Talent Connect Plus - Trang chủ"><svg class="logo" viewBox="0 0 598.04 127.19" aria-hidden="true"><use href="#tcp-logo-h"/></svg></a>
+        <p>Kết nối trí tuệ,<br>Kiến tạo tăng trưởng.</p>
+        <div class="socials"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21z"/></svg></a><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.6 9.2h3v10.3h-3zM6.1 4.5a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5zM9.9 9.2h2.9v1.4h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.8h-3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-3z"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.6a2.5 2.5 0 0 0-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.4 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.4zM10 15.1V8.9l5.3 3.1z"/></svg></a><a href="#" aria-label="Spotify"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path fill="none" style="stroke:var(--bg)" stroke-width="1.7" stroke-linecap="round" d="M7 9.4c3.4-1 7.3-.7 10.2.9M7.6 12.4c2.8-.8 5.9-.5 8.3.8M8.2 15.2c2.2-.6 4.5-.4 6.4.6"/></svg></a></div></div>
+      <nav class="f-col" aria-label="Chương trình"><p class="f-head">Chương trình</p><a href="#">People Management Acceleration</a><a href="#">Data &amp; AI Fluency For Growth</a><a href="#">Marketing &amp; Commercial Excellence</a><a href="#">Leadership Readiness for Growth</a></nav>
+      <nav class="f-col" aria-label="Giải pháp"><p class="f-head">Giải pháp</p><a href="consulting.html">Consulting</a><a href="#giai-phap">EduPartner</a><a href="#sach">Sách Đỉnh</a></nav>
+      <nav class="f-col" aria-label="Content Hub"><p class="f-head">Content Hub</p><a href="#tri-thuc">Podcast</a><a href="#tri-thuc">Event</a><a href="#tri-thuc">C-Sherpa Notes</a></nav>
+      <div class="f-col"><p class="f-head">Liên hệ</p><a href="tel:0968043078">0968 043 078</a><a href="mailto:support@talentconnectplus.edu.vn">support@talentconnectplus.edu.vn</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Bản quyền thuộc về Talent Connect Plus</span>
+      <nav aria-label="Pháp lý"><a href="#">Điều khoản &amp; Sử dụng</a><a href="#">Chính sách bảo mật</a></nav>
+      <a href="#top" class="icon-btn f-up" aria-label="Lên đầu trang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating contact: Zalo, call, and a jump to the lead form -->
+<div class="fab" aria-label="Liên hệ nhanh">
+  <a class="fab-btn fab-zalo" href="https://zalo.me/0968043078" target="_blank" rel="noopener" aria-label="Chat qua Zalo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0068ff"/><path d="M20 8.5c-7.5 0-13.5 5-13.5 11.2 0 3.4 1.8 6.4 4.6 8.5l-1 4.3 4.6-2.4c1.6.5 3.4.8 5.3.8 7.5 0 13.5-5 13.5-11.2S27.5 8.5 20 8.5z" fill="#fff"/><text x="20" y="23.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#0068ff">Zalo</text></svg></a>
+  <a class="fab-btn fab-round" href="tel:0968043078" aria-label="Gọi 0968 043 078"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3a6 6 0 0 1 6 6M15 7a2 2 0 0 1 2 2"/></svg></a>
+  <a class="fab-btn fab-round" href="#ket-noi" aria-label="Gửi yêu cầu tư vấn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 8 16l1.2-4z"/></svg></a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  function triPattern(host, { size = 28, rgb = '79,102,252', base = 0.02, peak = 0.3, radius = 120, attack = 0.35, release = 0.03 } = {}) {
+    const cv = document.createElement('canvas'); cv.className = 'tri-canvas'; cv.setAttribute('aria-hidden', 'true'); host.prepend(cv);
+    const ctx = cv.getContext('2d'), h3 = size * Math.sqrt(3) / 2, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tris = [], mx = -1e4, my = -1e4, raf = 0;
+    function build() {
+      const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      tris = [];
+      for (let r = 0; r * h3 < h; r++) for (let x = -size + (r % 2) * size / 2; x < w; x += size)
+        tris.push({ x, y: r * h3, cx: x + size / 2, cy: r * h3 + h3 * 2 / 3, a: base });
+      draw();
+    }
+    function draw() {
+      raf = 0; let moving = false;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (const t of tris) {
+        const k = Math.max(0, 1 - Math.hypot(t.cx - mx, t.cy - my) / radius), target = base + (peak - base) * k * k;
+        t.a += still ? target - t.a : (target - t.a) * (target > t.a ? attack : release);
+        if (Math.abs(target - t.a) > 0.002) moving = true; else t.a = target;
+        ctx.fillStyle = `rgba(${rgb},${t.a.toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(t.x, t.y + h3); ctx.lineTo(t.x + size / 2, t.y); ctx.lineTo(t.x + size, t.y + h3); ctx.closePath(); ctx.fill();
+      }
+      if (moving) raf = requestAnimationFrame(draw);
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; kick(); });
+    host.addEventListener('pointerleave', () => { mx = my = -1e4; kick(); });
+    new ResizeObserver(build).observe(host);
+  }
+  const PATTERNS = {
+    reveal: { rgb: '128,145,253', base: 0, peak: 0.12 },   // hero: a faint glow under the cursor
+    deep: { peak: 0.45 },
+    light: {},
+    'on-dark': { rgb: '128,145,253' }
+  };
+  document.querySelectorAll('[data-pattern]').forEach(el => triPattern(el, PATTERNS[el.dataset.pattern] || {}));
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Stacked sheets: each section sits above the next so its rounded bottom overlaps it
+  const sheets = [...document.querySelectorAll('.sheet:not([hidden])')];
+  sheets.forEach((s, i) => { s.style.zIndex = sheets.length - i; });
+
+  // Header: always the frosted white pill (no transparent state at the top of the page)
+  const nav = document.querySelector('.nav');
+  nav.classList.add('scrolled');
+
+  // Dropdowns: open on hover (desktop mouse) and on click; a short delay on leave lets the pointer cross the gap into the panel
+  // Training mega menu: build the pillar tabs from the pillar columns; hover, focus or click a tab to show its courses
+  document.querySelectorAll('.mega-tabs').forEach(panel => {
+    const panes = [...panel.children], tabs = document.createElement('div');
+    tabs.className = 'mt-tabs'; tabs.setAttribute('role', 'tablist');
+    const pick = i => panes.forEach((p, k) => { p.classList.toggle('is-active', k === i); tabs.children[k].classList.toggle('is-active', k === i); tabs.children[k].setAttribute('aria-selected', k === i); });
+    panes.forEach((p, i) => {
+      p.classList.add('mt-pane');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mt-tab'; b.setAttribute('role', 'tab');
+      b.innerHTML = `<span>${p.querySelector('.mega-label').textContent}<small>${p.querySelectorAll('.mega-link').length} ${panel.dataset.unit || 'khóa học'}</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+      ['mouseenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => pick(i)));
+      tabs.appendChild(b);
+    });
+    panel.prepend(tabs); pick(0);
+    if (!panel.dataset.unit) {   // Training: a link to the full catalogue under the pillar tabs
+      const all = document.createElement('a'); all.className = 'mt-all btn-text'; all.href = 'training.html';
+      all.innerHTML = 'Xem tất cả chương trình <span class="arr" aria-hidden="true">→</span>'; tabs.appendChild(all);
+    }
+  });
+  document.querySelectorAll('.dd').forEach(dd => {
+    const btn = dd.querySelector('button');
+    const set = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    const desktop = () => matchMedia('(min-width: 1024px)').matches;
+    let leaveT;
+    dd.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || !desktop()) return;
+      clearTimeout(leaveT);
+      document.querySelectorAll('.dd.open').forEach(o => o !== dd && (o.classList.remove('open'), o.querySelector('button').setAttribute('aria-expanded', 'false')));
+      set(true);
+    });
+    dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && desktop()) leaveT = setTimeout(() => set(false), 180); });
+    btn.addEventListener('click', () => {
+      const open = !dd.classList.contains('open');
+      document.querySelectorAll('.dd.open').forEach(o => o !== dd && (o.classList.remove('open'), o.querySelector('button').setAttribute('aria-expanded', 'false')));
+      set(open);
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(o => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); }); });
+
+  // Mobile drawer
+  const burger = document.getElementById('burger');
+  let closingT;
+  const setMenu = open => {
+    if (!open && nav.classList.contains('open')) { nav.classList.add('closing'); clearTimeout(closingT); closingT = setTimeout(() => nav.classList.remove('closing'), 620); }   // keep the header in its open look while the circle shrinks
+    if (open) nav.classList.remove('closing');
+    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu'); document.body.style.overflow = open ? 'hidden' : ''; };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+  // Mobile menu: Training / Content Hub open in place to show their pillars; a pillar drills into its course list with a back button
+  const navLinks = document.getElementById('nav-links');
+  const svg = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const icoNext = svg('m9 6 6 6-6 6'), icoDown = svg('m6 9 6 6 6-6'), icoBack = svg('M15 6l-6 6 6 6');
+  const mStack = document.createElement('div'); mStack.className = 'm-stack';
+  const panels = [];
+  let mCur = 0;
+  const mShow = (to, dir) => {
+    panels.forEach((p, i) => { const on = i === to; p.classList.toggle('is-current', on); p.classList.remove('enter-fwd', 'enter-back'); p.inert = !on; });
+    if (dir) { void panels[to].offsetWidth; panels[to].classList.add(dir); }
+    mStack.scrollTop = 0; mCur = to;
+  };
+  const mPanel = (title, back) => {
+    const p = document.createElement('div'); p.className = 'm-panel';
+    if (back) {
+      p.innerHTML = `<button type="button" class="m-back">${icoBack}Menu</button><p class="m-title">${title}</p>`;
+      p.querySelector('.m-back').addEventListener('click', () => mShow(0, 'enter-back'));
+    }
+    const list = document.createElement('div'); list.className = 'm-list'; p.appendChild(list);
+    mStack.appendChild(p); panels.push(p); return list;
+  };
+  const mainList = mPanel('Menu', false);
+  [...navLinks.children].forEach(ch => {
+    if (ch.classList.contains('dd')) {
+      const label = ch.querySelector('.nav-link').firstChild.textContent.trim(), unit = ch.querySelector('.dd-panel').dataset.unit || 'khóa học';
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'm-row m-toggle'; t.setAttribute('aria-expanded', 'false');
+      t.innerHTML = `<span>${label}</span>${icoDown}`;
+      const sub = document.createElement('div'); sub.className = 'm-sub'; sub.innerHTML = '<div><div class="m-sub-in"></div></div>';
+      const inner = sub.querySelector('.m-sub-in');
+      t.addEventListener('click', () => { const open = !sub.classList.contains('open'); sub.classList.toggle('open', open); t.setAttribute('aria-expanded', open); t.style.borderBottomColor = open ? 'transparent' : ''; });
+      ch.querySelectorAll('.dd-panel > div:not(.mt-tabs)').forEach(col => {
+        const name = col.querySelector('.mega-label').textContent, links = [...col.querySelectorAll('.mega-link')];
+        const leafList = mPanel(name, true), leaf = panels.length - 1;
+        links.forEach(a => { const c = a.cloneNode(true); c.className = 'm-row m-leaf'; c.innerHTML = `<span>${a.innerHTML}</span>`; leafList.appendChild(c); });
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'm-row m-pillar';
+        b.innerHTML = `<span>${name}<small>${links.length} ${unit}</small></span>${icoNext}`;
+        b.addEventListener('click', () => mShow(leaf, 'enter-fwd')); inner.appendChild(b);
+      });
+      mainList.append(t, sub);
+    } else if (ch.matches('a.nav-link')) {
+      const c = ch.cloneNode(true); c.className = 'm-row'; c.innerHTML = `<span>${ch.textContent}</span>`; mainList.appendChild(c);
+    } else if (ch.classList.contains('nav-m-extra')) panels[0].appendChild(ch.cloneNode(true));
+  });
+  panels.forEach(p => [...p.querySelectorAll(':scope > .m-list > *')].forEach((r, i) => r.style.setProperty('--i', i)));
+  navLinks.appendChild(mStack);
+  mShow(0);
+  const mReset = () => setTimeout(() => {   // once the card has folded back into the pill: top level, dropdowns closed
+    if (nav.classList.contains('open')) return;
+    mShow(0); mStack.querySelectorAll('.m-sub.open').forEach(s => s.classList.remove('open'));
+    mStack.querySelectorAll('.m-toggle').forEach(t => { t.setAttribute('aria-expanded', 'false'); t.style.borderBottomColor = ''; });
+  }, 520);
+  burger.addEventListener('click', mReset);
+  const mOrigin = () => { const r = burger.getBoundingClientRect(); navLinks.style.setProperty('--mx', `${r.left + r.width / 2}px`); navLinks.style.setProperty('--my', `${r.top + r.height / 2}px`); };
+  mOrigin(); addEventListener('resize', mOrigin);
+  mStack.addEventListener('click', e => { if (e.target.closest('a')) mReset(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') mReset(); });
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); document.querySelectorAll('.dd.open').forEach(o => o.classList.remove('open')); } });
+  matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenu(false));   // leaving the burger layout closes the menu
+
+  // Hero slider: progress bars drive autoplay (each bar's animationend advances the slide)
+  const hero = document.getElementById('hero');
+  const slides = [...hero.querySelectorAll('.slide')], tabs = [...hero.querySelectorAll('.hero-tab')];
+  let cur = 0, userPaused = false;
+  hero.style.setProperty('--dur', '5s');
+  if (still) hero.classList.add('still');
+  // slide 1 plays the "Own your Đỉnh" clip (1:29–1:43); its tab runs 14s so the whole clip shows once
+  const vids = slides.map(s => s.querySelector('video.slide-bg'));
+  const syncVideo = () => vids.forEach((v, i) => { if (!v) return; if (i === cur && !still && !hero.classList.contains('paused')) v.play().catch(() => {}); else v.pause(); });
+  const go = n => {
+    cur = (n + slides.length) % slides.length;
+    if (vids[cur]) vids[cur].currentTime = 0;
+    slides.forEach((s, i) => { const on = i === cur; s.classList.toggle('is-active', on); s.toggleAttribute('inert', !on); s.setAttribute('aria-hidden', !on); });
+    tabs.forEach((t, i) => { const on = i === cur; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
+    const bar = tabs[cur].querySelector('.bar i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    syncVideo();
+  };
+  tabs.forEach(t => {
+    t.addEventListener('click', () => go(+t.dataset.go));
+    t.querySelector('.bar i').addEventListener('animationend', () => go(cur + 1));
+  });
+  hero.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.step)));
+  const syncPause = () => { const a = document.activeElement, p = userPaused || (hero.contains(a) && a.matches(':focus-visible')); hero.classList.toggle('paused', p || still); syncVideo(); };
+  ['focusin', 'focusout'].forEach(ev => hero.addEventListener(ev, () => setTimeout(syncPause)));
+  if (still) { hero.classList.add('paused'); userPaused = true; }
+  syncVideo();
+  // swipe on touch
+  let x0 = null;
+  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+  hero.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+
+  // Testimonials: centre-focused and endless. The 6 cards are cloned before and after; the card nearest the centre is focused;
+  // once scrolling settles on a clone, the row jumps one set width so the matching real card sits in the same spot (no visible change)
+  const qt = document.getElementById('quote-track'), qOrig = [...qt.children], qn = qOrig.length;
+  const qClone = c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); return k; };
+  qOrig.forEach(c => qt.appendChild(qClone(c)));
+  qOrig.slice().reverse().forEach(c => qt.insertBefore(qClone(c), qt.firstChild));
+  const qc = [...qt.children];                       // clones + real + clones
+  const centreOn = (c, smooth) => qt.scrollTo({ left: c.offsetLeft - (qt.clientWidth - c.offsetWidth) / 2, behavior: smooth && !still ? 'smooth' : 'auto' });
+  const centreIdx = () => {
+    const mid = qt.getBoundingClientRect().left + qt.clientWidth / 2;
+    let bi = 0, bd = Infinity;
+    qc.forEach((c, i) => { const r = c.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid); if (dd < bd) { bd = dd; bi = i; } });
+    return bi;
+  };
+  const markCentre = () => { const bi = centreIdx(); qc.forEach((c, i) => c.classList.toggle('is-center', i === bi)); };
+  const qWrap = () => {
+    const bi = centreIdx(); if (bi >= qn && bi < 2 * qn) return;
+    const setW = qc[qn].offsetLeft - qc[0].offsetLeft;
+    qt.style.scrollSnapType = 'none'; qt.scrollLeft += bi < qn ? setW : -setW; qt.style.scrollSnapType = '';
+    markCentre();
+  };
+  let qTick = false, qSettle;
+  qt.addEventListener('scroll', () => {
+    if (!qTick) { qTick = true; requestAnimationFrame(() => { qTick = false; markCentre(); }); }
+    clearTimeout(qSettle); qSettle = setTimeout(qWrap, 160);
+  }, { passive: true });
+  qc.forEach(c => c.addEventListener('click', () => { if (!c.classList.contains('is-center')) centreOn(c, true); }));
+  addEventListener('resize', () => centreOn(qt.querySelector('.is-center') || qc[qn], false));
+  centreOn(qc[qn + Math.floor(qn / 2)], false); markCentre();
+
+  // C-Sherpa: endless loop. The card set is cloned before and after; when the row settles inside a clone set it jumps back by one set width, invisibly
+  const st = document.getElementById('sherpa-track');
+  if (st) {
+    const orig = [...st.children], n = orig.length;
+    const clone = c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.inert = true; return k; };
+    orig.forEach(c => st.appendChild(clone(c)));
+    orig.slice().reverse().forEach(c => st.insertBefore(clone(c), st.firstChild));
+    const setW = () => st.children[2 * n].offsetLeft - st.children[n].offsetLeft;
+    const home = () => { st.style.scrollSnapType = 'none'; st.scrollLeft = st.children[n].offsetLeft - st.children[0].offsetLeft; st.style.scrollSnapType = ''; };
+    let settle;
+    const wrap = () => { const w = setW(), base = st.children[n].offsetLeft - st.children[0].offsetLeft;
+      if (st.scrollLeft < base - w / 2 || st.scrollLeft >= base + w / 2) { st.style.scrollSnapType = 'none'; st.scrollLeft += st.scrollLeft < base ? w : -w; st.style.scrollSnapType = ''; } };
+    st.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(wrap, 140); }, { passive: true });
+    addEventListener('resize', home);
+    requestAnimationFrame(home);
+  }
+
+  // Programmes: accordion per pillar; picking a course re-renders the big card
+  const pgData = JSON.parse(document.getElementById('pg-data').textContent);
+  const pgCard = document.getElementById('pg-card');
+  const PG_STAR = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>', PG_HEART = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.1 0 3.6 1.1 4.4 2.5.8-1.4 2.3-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+  const pgRender = (p, c) => {
+    const P = pgData[p], C = P.courses[c];
+    const [fmt, time] = C.logi;
+    const facts = [['Trainer', C.trainer], ['Hình thức', fmt], ['Thời gian', time], ['NPS', C.nps]].filter(f => f[1])
+      .map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
+    const B = { rec: '<span class="badge badge-rec">' + PG_STAR + 'Recommended</span>', fav: '<span class="badge badge-fav">' + PG_HEART + 'Yêu thích</span>', early: '<span class="badge badge-early">Early bird -15%</span>' };
+    const badges = (C.badges || []).map(k => B[k]).join('');
+    const vnd = v => v.toLocaleString('vi-VN') + '₫', sale = C.price && (C.badges || []).includes('early');
+    const price = C.price ? (sale ? `<p class="pg-price is-sale">${vnd(Math.round(C.price * .85 / 1000) * 1000)} <s>${vnd(C.price)}</s></p>` : `<p class="pg-price">${vnd(C.price)}</p>`) : '';
+    return `<div class="pg-media"><img src="${C.img || P.img}" alt="">` + (badges ? `<div class="cc-badges">${badges}</div>` : '') + `<div class="pg-label"><h3 class="pg-title">${C.name}</h3>` + (C.sub ? `<p class="pg-sub">${C.sub}</p>` : '') + `</div></div>` +
+      `<div class="pg-body">` + (facts ? `<ul class="pg-facts">${facts}</ul>` : '') +
+      `<div class="pg-buy">${price}<div class="pg-ctas"><a href="#ket-noi" class="btn btn-primary btn-md">Tư vấn chương trình</a><a href="${C.link || '#'}" class="btn btn-secondary btn-md">Xem chi tiết</a></div></div></div>`;   // price left, buttons right on one row
+  };
+  pgCard.innerHTML = pgRender(0, 0);   // first course, now with its badges, price and learner count
+  // Under 992px the card lives inside the accordion, right below the course it shows, and every pillar stays open
+  const pgMobile = matchMedia('(max-width: 991px)');
+  const pgHome = pgCard.parentElement, pgAcc = pgHome.querySelector('.pg-acc');
+  const pgPlace = () => {
+    const act = document.querySelector('.pg-course.is-active');
+    if (pgMobile.matches && act) { act.after(pgCard); act.setAttribute('aria-expanded', !pgCard.hidden); }
+    else {
+      pgHome.insertBefore(pgCard, pgAcc); pgCard.hidden = false;
+      const item = act && act.closest('.pg-item');   // desktop: open the pillar that holds the selected course
+      if (item) document.querySelectorAll('.pg-item').forEach(x => { x.classList.toggle('open', x === item); x.querySelector('.pg-head').setAttribute('aria-expanded', x === item); });
+    }
+  };
+  pgMobile.addEventListener('change', pgPlace); pgPlace();
+  document.querySelectorAll('.pg-head').forEach(h => h.addEventListener('click', () => {
+    const item = h.parentElement, open = !item.classList.contains('open');
+    document.querySelectorAll('.pg-item').forEach(x => { x.classList.toggle('open', x === item && open); x.querySelector('.pg-head').setAttribute('aria-expanded', x === item && open); });
+  }));
+  document.querySelectorAll('.pg-course').forEach(b => b.addEventListener('click', () => {
+    if (pgMobile.matches) {
+      // mobile accordion: tapping the open course folds its card; tapping another moves the card under it
+      if (b.classList.contains('is-active')) { pgCard.hidden = !pgCard.hidden; b.setAttribute('aria-expanded', !pgCard.hidden); return; }
+      document.querySelectorAll('.pg-course').forEach(x => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); x.setAttribute('aria-expanded', on); });
+      pgCard.innerHTML = pgRender(+b.dataset.p, +b.dataset.c); pgCard.hidden = false; b.after(pgCard);
+      b.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
+      return;
+    }
+    if (b.classList.contains('is-active')) return;
+    document.querySelectorAll('.pg-course').forEach(x => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
+    const swap = () => { pgCard.innerHTML = pgRender(+b.dataset.p, +b.dataset.c); pgCard.classList.remove('swap'); };
+    if (still) swap(); else { pgCard.classList.add('swap'); setTimeout(swap, 200); }
+  }));
+
+  // Testimonial photos: if one fails to load, show the initials avatar instead of a broken image
+  const toInitials = img => {
+    const name = img.closest('.t-card').querySelector('.t-person b').textContent.trim().split(/\s+/).pop();
+    const ini = document.createElement('span');
+    ini.className = 't-ini'; ini.setAttribute('aria-hidden', 'true'); ini.textContent = name.charAt(0).toUpperCase();
+    img.replaceWith(ini);
+  };
+  document.addEventListener('error', e => { if (e.target.matches?.('.t-photo img')) toInitials(e.target); }, true);
+  document.querySelectorAll('.t-photo img').forEach(img => { if (img.complete && !img.naturalWidth && img.currentSrc) toInitials(img); });
+
+  // Autoplay for the testimonial and C-Sherpa rows: one step every 5s. It waits while the row is off screen, the tab is hidden,
+  // or the pointer / keyboard focus is on it, and restarts the count after any manual move. Off for reduced motion.
+  const autoplay = (row, step) => {
+    if (still || !row) return;
+    let visible = false, hold = false, timer;
+    const arm = () => { clearInterval(timer); timer = setInterval(() => { if (visible && !hold && !zone.matches(':hover') && !document.hidden) step(); }, 5000); };
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0.4 }).observe(row);
+    const zone = row.parentElement;
+    zone.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold = true; });
+    zone.addEventListener('pointerleave', () => { hold = false; arm(); });
+    zone.addEventListener('focusin', e => { hold = e.target.matches(':focus-visible'); });
+    zone.addEventListener('focusout', () => { hold = false; arm(); });
+    ['touchstart', 'wheel'].forEach(ev => row.addEventListener(ev, arm, { passive: true }));
+    zone.addEventListener('click', arm);
+    arm();
+  };
+  autoplay(qt, () => { const i = qc.indexOf(qt.querySelector('.is-center')); centreOn(qc[Math.min(qc.length - 1, i + 1)], true); });
+  autoplay(st, () => st.scrollBy({ left: st.firstElementChild.offsetWidth + 24, behavior: 'smooth' }));
+
+  // Carousel arrows
+  document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.scroll), card = t.firstElementChild;
+    if (t === qt) { const i = qc.indexOf(qt.querySelector('.is-center')); centreOn(qc[Math.max(0, Math.min(qc.length - 1, i + +b.dataset.dir))], true); return; }  // never hits an end: the row re-centres on real cards after each move
+    t.scrollBy({ left: (card.offsetWidth + 24) * +b.dataset.dir, behavior: still ? 'auto' : 'smooth' });
+  }));
+
+  // Course filter chips
+  const chips = document.querySelectorAll('[data-filter]');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(o => { const on = o === c; o.classList.toggle('is-selected', on); o.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('.course-grid .course-card').forEach(card => { card.hidden = !(c.dataset.filter === 'all' || card.dataset.pillar === c.dataset.filter); });
+  }));
+
+  // Cart
+  const toast = document.getElementById('toast'); let toastT;
+  const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 2200); };
+  let cartN = 0; const cart = document.getElementById('cart'), count = document.getElementById('cart-count');
+  document.querySelectorAll('[data-add-cart]').forEach(b => b.addEventListener('click', () => {
+    cartN++; count.hidden = false; count.textContent = cartN; cart.setAttribute('aria-label', `Giỏ hàng, ${cartN} khóa học`);
+    cart.classList.remove('bump'); void cart.offsetWidth; cart.classList.add('bump');
+    say('Đã thêm vào giỏ hàng');
+  }));
+
+  // Lead form
+  const form = document.getElementById('lead-form'), msg = document.getElementById('form-msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let bad = null;
+    form.querySelectorAll('[required]').forEach(f => {
+      const ok = f.type === 'checkbox' ? f.checked : f.value.trim() && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value)) && (f.type !== 'tel' || /^[0-9 +().-]{8,}$/.test(f.value));
+      f.classList.toggle('is-error', !ok); f.setAttribute('aria-invalid', !ok);
+      if (!ok && !bad) bad = f;
+    });
+    if (bad) { msg.className = 'form-note err'; msg.textContent = (bad.type === 'checkbox' ? 'Vui lòng đồng ý với điều khoản dịch vụ và chính sách riêng tư.' : 'Vui lòng kiểm tra lại các trường bắt buộc.'); bad.focus(); return; }
+    msg.className = 'form-note ok'; msg.textContent = 'Cảm ơn bạn! Chúng tôi sẽ liên hệ trong vòng 24h làm việc.'; form.reset();
+  });
+  form.querySelectorAll('input').forEach(f => f.addEventListener(f.type === 'checkbox' ? 'change' : 'input', () => f.classList.remove('is-error')));
+
+  // Count-up stats
+  const fmt = n => n.toLocaleString('vi-VN');
+  const countUp = el => {
+    const end = +el.dataset.count; if (still) return;
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+
+  // Book heading: colour the two phrases once the heading is well into view
+  const bookCopy = document.querySelector('.book-copy');
+  if (bookCopy) {
+    if (!('IntersectionObserver' in window) || still) bookCopy.classList.add('lit');
+    else { const bo = new IntersectionObserver(([en]) => { if (en.isIntersecting) { bookCopy.classList.add('lit'); bo.disconnect(); } }, { threshold: 0.6 }); bo.observe(bookCopy.querySelector('h2')); }
+  }
+
+  // Book band particles: white dots drift, twinkle in and out near the edges and ease toward the pointer (depth = how far each one follows)
+  const pc = document.querySelector('.book-particles');
+  if (pc) {
+    const ctx = pc.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), host = pc.parentElement;
+    const mouse = { x: 0, y: 0 }, off = { x: 0, y: 0 };
+    let W = 0, H = 0, ps = [], raf = 0, last = 0;
+    const make = () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 12, vy: (Math.random() - .5) * 12, r: .8 + Math.random() * 1.9, a: 0, ta: .5 + Math.random() * .5, depth: .2 + Math.random() * .8 });
+    const seed = () => { const r = pc.getBoundingClientRect(); W = r.width; H = r.height; pc.width = W * dpr; pc.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ps = Array.from({ length: Math.round(W * H / 2600) }, make); ps.forEach(p => p.a = p.ta); };
+    const draw = t => {
+      const dt = Math.min(t - last, 50) / 1000; last = t;
+      off.x += (mouse.x - off.x) * .06; off.y += (mouse.y - off.y) * .06;   // eased pointer offset
+      ctx.clearRect(0, 0, W, H);
+      ps.forEach((p, i) => {
+        if (!still) { p.x += p.vx * dt; p.y += p.vy * dt; }
+        const edge = Math.min(p.x, W - p.x, p.y, H - p.y);   // fade out as they reach an edge, then respawn
+        p.a += ((edge < 24 ? p.ta * Math.max(edge, 0) / 24 : p.ta) - p.a) * .08;
+        if (edge < -4) { ps[i] = make(); return; }
+        ctx.fillStyle = 'rgba(255,255,255,' + p.a.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(p.x + off.x * p.depth, p.y + off.y * p.depth, p.r, 0, 6.283); ctx.fill();
+      });
+      if (!still) raf = requestAnimationFrame(draw);
+    };
+    host.addEventListener('pointermove', e => { const r = pc.getBoundingClientRect(); mouse.x = (e.clientX - r.left - W / 2) / 12; mouse.y = (e.clientY - r.top - H / 2) / 12; });
+    host.addEventListener('pointerleave', () => { mouse.x = mouse.y = 0; });
+    seed(); addEventListener('resize', () => { seed(); if (still) draw(0); });
+    if (still) draw(0);
+    else new IntersectionObserver(([en]) => { cancelAnimationFrame(raf); if (en.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(draw); } }).observe(pc);
+  }
+
+  // CTA symbol: build it once it is well into view
+  const mark = document.querySelector('.cta-mark');
+  if (mark) {
+    const play = () => { mark.classList.add('play'); setTimeout(() => mark.classList.add('settled'), still ? 0 : 2000); };   // 'settled' switches to the quick hover transitions once the build is done
+    if (!('IntersectionObserver' in window) || still) play();
+    else { const mo = new IntersectionObserver(([en]) => { if (en.isIntersecting) { play(); mo.disconnect(); } }, { threshold: 0.6 }); mo.observe(mark); }
+  }
+
+  // Entrance + counters
+  const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || still) reveals.forEach(el => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const sib = [...en.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+      en.target.style.transitionDelay = `${Math.min(sib.indexOf(en.target), 5) * 70}ms`;
+      en.target.classList.add('in'); io.unobserve(en.target);
+      setTimeout(() => { en.target.style.transitionDelay = ''; }, 1100);   // hover effects run without the entrance delay
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+
+})();
+</script>
+</body>
+</html>

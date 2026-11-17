@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viewport preview</title>
+<style>
+  /* Renders a page in a fixed-width frame (default 1440px) and scales it down to fit this window.
+     The framed page sees a real 1440px viewport, so its media queries and vw units behave as on a 1440 screen. */
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bar:44px}
+  html,body{height:100%;background:#1b1c22;color:#e8e8ee;font:13px/1 system-ui,-apple-system,sans-serif;overflow:hidden}
+  .bar{height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #2c2e37}
+  .bar b{font-weight:600;margin-right:4px}
+  .bar button{height:28px;padding:0 10px;border-radius:999px;border:1px solid #3a3d48;background:#252731;color:#e8e8ee;font:inherit;cursor:pointer}
+  .bar button.on{background:#4f66fc;border-color:#4f66fc;color:#fff}
+  .bar select{height:28px;padding:0 8px;border-radius:8px;border:1px solid #3a3d48;background:#252731;color:#e8e8ee;font:inherit;cursor:pointer}
+  .bar .sep{width:1px;height:20px;background:#3a3d48;margin:0 4px}
+  .bar .info{margin-left:auto;color:#9a9db0}
+  .stage{position:relative;height:calc(100% - var(--bar));overflow:hidden;display:flex;justify-content:center}
+  iframe{position:absolute;top:0;border:0;background:#fff;transform-origin:top center}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Trang</b>
+  <select id="page" aria-label="Trang">
+    <option value="homepage-option-2.html">Trang chủ · option 2</option>
+    <option value="homepage.html">Trang chủ · option 1</option>
+    <option value="training.html">Danh mục đào tạo</option>
+    <option value="course-detail.html">Chi tiết khóa học</option>
+    <option value="course-template.html">Template khóa học (thư viện section)</option>
+    <option value="consulting.html">Consulting</option>
+    <option value="themes/tcp-v2/preview.html">Design system</option>
+    <option value="snippets/constellation-background.html">Snippet · Constellation background</option>
+  </select>
+  <button type="button" id="reload" title="Tải lại trang">↻</button>
+  <span class="sep"></span>
+  <b>Viewport</b>
+  <button type="button" data-w="1920">1920</button>
+  <button type="button" data-w="1440">1440</button>
+  <button type="button" data-w="1280">1280</button>
+  <button type="button" data-w="1024">1024</button>
+  <button type="button" data-w="768">768</button>
+  <button type="button" data-w="375">375</button>
+  <span class="info" id="info"></span>
+</div>
+<div class="stage" id="stage"><iframe id="frame" title="Page preview"></iframe></div>
+<script>
+  // ?w=1440 sets the width, ?src=page.html the page (default: homepage option 2); the page menu sets ?src
+  const q = new URLSearchParams(location.search);
+  const frame = document.getElementById('frame'), stage = document.getElementById('stage'), info = document.getElementById('info');
+  let w = +q.get('w') || 1440;
+  const page = document.getElementById('page');
+  let src = q.get('src') || 'homepage-option-2.html';
+  if (![...page.options].some(o => o.value === src)) page.add(new Option(src, src));
+  page.value = src;
+  function load() { frame.src = src + (src.includes('?') ? '&' : '?') + 't=' + Date.now(); }   // always load a fresh copy, never a cached one
+  load();
+  page.addEventListener('change', () => {
+    src = page.value; load();
+    const u = new URL(location); u.searchParams.set('src', src); history.replaceState(null, '', u);
+  });
+  document.getElementById('reload').addEventListener('click', load);
+  function fit() {
+    const s = Math.min(1, stage.clientWidth / w);
+    frame.style.width = w + 'px';
+    frame.style.height = (stage.clientHeight / s) + 'px';      // fill the stage height at this scale
+    frame.style.transform = `scale(${s})`;
+    info.textContent = `${w} × ${Math.round(stage.clientHeight / s)} · shown at ${Math.round(s * 100)}%`;
+    document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === w));
+  }
+  document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => {
+    w = +b.dataset.w; fit();
+    const u = new URL(location); u.searchParams.set('w', w); history.replaceState(null, '', u);
+  }));
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Local Claude settings
+.claude/
+
+# Raw/source media too large for GitHub (web-optimized copies live in */_web and Video/)
+Own your Đỉnh.mp4
+C-Sherpa/*.jpg
+DSC*.jpg
+DSC*.JPG
+business-meeting-skyscraper 1.png
+*.ai
+*.zip
