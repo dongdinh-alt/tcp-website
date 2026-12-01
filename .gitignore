@@ -12,3 +12,7 @@ DSC*.JPG
 business-meeting-skyscraper 1.png
 *.ai
 *.zip
+
+# Other design systems stay local only; the repo keeps themes/tcp-v2
+themes/*
+!themes/tcp-v2/
