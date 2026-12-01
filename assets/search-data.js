@@ -216,7 +216,7 @@ window.TCP_SEARCH = [
 "title": "Sách “Đỉnh”: Đối thoại độc quyền với 52 C-Sherpa",
 "sub": "Ấn bản từ TCP",
 "desc": "Những vết sẹo chưa từng được kể, những lần kiến tạo đỉnh cao mới.",
-"url": "homepage-option-2.html#sach",
+"url": "sach-dinh.html",
 "img": "Sach-Dinh-CTA.png",
 "kw": "sach dinh book c-sherpa"
 },
@@ -266,7 +266,7 @@ window.TCP_SEARCH = [
 "title": "EduPartner",
 "sub": "Đối tác chiến lược toàn diện",
 "desc": "Tích hợp từ giải pháp định vị, vận hành tuyển sinh đến chuẩn hóa năng lực thực tiễn cho thế hệ kế thừa.",
-"url": "homepage-option-2.html#giai-phap",
+"url": "edu-partner.html",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2025/08/hinh4.webp",
 "kw": "edu partner truong hoc dai hoc tuyen sinh"
 },

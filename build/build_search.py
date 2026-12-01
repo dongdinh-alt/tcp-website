@@ -32,7 +32,7 @@ def index():
                 kw=' '.join([p['pillar'], c.get('trainer', ''), c.get('who', '')]))
     # Book, consulting, EduPartner
     add(group='product', kind='Sách', title='Sách “Đỉnh”: Đối thoại độc quyền với 52 C-Sherpa', sub='Ấn bản từ TCP',
-        desc='Những vết sẹo chưa từng được kể, những lần kiến tạo đỉnh cao mới.', url='homepage-option-2.html#sach', img='Sach-Dinh-CTA.png', kw='sach dinh book c-sherpa')
+        desc='Những vết sẹo chưa từng được kể, những lần kiến tạo đỉnh cao mới.', url='sach-dinh.html', img='Sach-Dinh-CTA.png', kw='sach dinh book c-sherpa')
     add(group='product', kind='Consulting', title='Consulting', sub='Giải pháp kiến tạo năng lực tổ chức toàn diện',
         desc='Không mơ hồ về bản sắc. Không kiệt sức khi tăng trưởng. Hệ điều hành toàn diện giúp doanh nghiệp chuyển hóa chuyên môn thành tài sản thực sự.',
         url='consulting.html', img='https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03057-scaled.jpg', kw='tu van doanh nghiep giai phap')
@@ -43,7 +43,7 @@ def index():
             img='https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03057-scaled.jpg', kw='consulting tu van')
     add(group='product', kind='EduPartner', title='EduPartner', sub='Đối tác chiến lược toàn diện',
         desc='Tích hợp từ giải pháp định vị, vận hành tuyển sinh đến chuẩn hóa năng lực thực tiễn cho thế hệ kế thừa.',
-        url='homepage-option-2.html#giai-phap', img='https://talentconnectplus.edu.vn/wp-content/uploads/2025/08/hinh4.webp', kw='edu partner truong hoc dai hoc tuyen sinh')
+        url='edu-partner.html', img='https://talentconnectplus.edu.vn/wp-content/uploads/2025/08/hinh4.webp', kw='edu partner truong hoc dai hoc tuyen sinh')
     # Podcast
     for e in data('a-cup-of-leadership.html', 'pc-data'):
         add(group='article', kind='Podcast', title=e['title'], sub=f'A Cup of Leadership · {e["tag"]} · C-Sherpa {e["sherpa"]}', desc=f'Thời lượng {e["dur"]}',
@@ -169,7 +169,8 @@ def build_page():
 
 
 PAGES = ['homepage-option-2.html', 'about.html', 'consulting.html', 'events.html', 'event-detail.html', 'event-template.html',
-         'a-cup-of-leadership.html', 'course-detail.html', 'course-template.html', 'training.html']
+         'a-cup-of-leadership.html', 'course-detail.html', 'course-template.html', 'training.html',
+         'sach.html', 'sach-dinh.html', 'edu-partner.html']
 TAGS_HEAD = '<link rel="stylesheet" href="assets/search.css">'
 TAGS_BODY = '<script src="assets/search-data.js"></script>\n<script src="assets/search.js"></script>\n'
 
