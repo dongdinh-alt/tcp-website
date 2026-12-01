@@ -1,0 +1,12 @@
+# Deployed from GitHub to tcp-homepage-option-2: publish only the live pages and their media.
+.env*
+.claude/
+build/
+snippets/
+themes/
+ui-preview-skill/
+homepage.html
+preview-1440.html
+*.xlsx
+*.md
+majestic-snowcapped-peak-*.png
