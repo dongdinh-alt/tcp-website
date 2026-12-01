@@ -283,7 +283,7 @@ def build_detail(arts):
       <form class="form-card ed-form ar-sub" id="lead-form" novalidate>
         <div class="ed-form-head"><h2>Nhận bài viết mới</h2><p class="ed-form-note">C-Sherpa Note mới nhất gửi thẳng vào hộp thư của bạn, mỗi tháng một lần.</p></div>
         <div class="field"><label class="field-label" for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="f-email" name="email" type="email" placeholder="Nhập email" autocomplete="email" required></div>
-        <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span>Tôi đồng ý với <a href="#">Chính sách bảo mật</a> và cho phép Talent Connect Plus gửi thông tin qua email.</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span>Tôi đồng ý với <a href="privacy.html">Chính sách bảo mật</a> và cho phép Talent Connect Plus gửi thông tin qua email.</span></label>
         <button type="submit" class="btn btn-primary">Đăng ký nhận tin</button>
         <p class="form-note" id="form-msg" role="status"></p>
       </form>

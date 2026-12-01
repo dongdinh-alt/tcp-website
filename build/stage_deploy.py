@@ -8,8 +8,8 @@ import glob, json, os, re, shutil, sys
 
 PAGES = ['homepage-option-2.html', 'about.html', 'consulting.html', 'events.html', 'event-detail.html', 'event-template.html',
          'a-cup-of-leadership.html', 'course-detail.html', 'course-template.html', 'training.html',
-         'c-sherpa-note.html', 'article-detail.html']
-EXTRA = ['Sach-Dinh-CTA.png', 'symbol.svg']
+         'c-sherpa-note.html', 'article-detail.html', 'search.html', 'terms.html', 'privacy.html']
+EXTRA = ['Sach-Dinh-CTA.png', 'symbol.svg', 'assets/search.css', 'assets/search.js', 'assets/search-data.js']
 PROJECT = {'projectId': 'prj_ORGGOuLvfwkT5kjIM8wTUjwPLV9j', 'orgId': 'team_AeqkIPXYSNg4GrbSpwkRUDYl', 'projectName': 'tcp-homepage-option-2'}
 VERCEL_JSON = {'cleanUrls': True, 'headers': [{'source': '/Partners/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}]}
 
