@@ -1,3 +1,5 @@
+# Production now deploys from GitHub: every push to main builds tcp-homepage-option-2 (see vercel.json / .vercelignore).
+# This script is the manual fallback, for a deploy from this machine without pushing.
 # Stages the Vercel deploy folder for tcp-homepage-option-2: every live page, index.html (= homepage), and only the
 # local images/videos the pages actually reference. Never copies .env* or the Vercel token.
 # Run from the project folder:  python3 build/stage_deploy.py <deploy folder>
