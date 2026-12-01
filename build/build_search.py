@@ -27,8 +27,8 @@ def index():
     for p in data('homepage-option-2.html', 'pg-data'):
         anchor = next(v for k, v in PILLAR_ANCHOR.items() if p['pillar'].startswith(k))
         for c in p['courses']:
-            url = 'course-detail.html' if 'Story Telling For C' in c['name'] else f'training.html#{anchor}'
-            add(group='product', kind='Khóa học', title=c['name'], sub=c.get('sub', ''), desc=c.get('desc', ''), url=url, img=c.get('img') or p['img'],
+            url = 'course-detail.html' if 'Story Telling' in c['name'] and 'Commercial' in c.get('sub', '') else f'training.html#{anchor}'   # the one course with its own page
+            add(group='product', kind='Khóa học', title=c['name'], sub=c.get('sub', ''), desc=c.get('desc', ''), url=url, img=c.get('img') or p['img'], price=c.get('price', 0),
                 kw=' '.join([p['pillar'], c.get('trainer', ''), c.get('who', '')]))
     # Book, consulting, EduPartner
     add(group='product', kind='Sách', title='Sách “Đỉnh”: Đối thoại độc quyền với 52 C-Sherpa', sub='Ấn bản từ TCP',
@@ -171,23 +171,25 @@ def build_page():
 PAGES = ['homepage-option-2.html', 'about.html', 'consulting.html', 'events.html', 'event-detail.html', 'event-template.html',
          'a-cup-of-leadership.html', 'course-detail.html', 'course-template.html', 'training.html',
          'sach.html', 'sach-dinh.html', 'edu-partner.html']
-TAGS_HEAD = '<link rel="stylesheet" href="assets/search.css">'
-TAGS_BODY = '<script src="assets/search-data.js"></script>\n<script src="assets/search.js"></script>\n'
+# shared site features loaded on every page: (stylesheet, scripts). Scripts go just before the page script, in this order.
+SHARED = [('assets/search.css', ['assets/search-data.js', 'assets/search.js']), ('assets/cart.css', ['assets/cart.js'])]
 
 
 def inject(page):
-    # load the shared search on a page: styles after the page CSS, scripts just before the page script (which may use TCPSearch)
-    s = open(page, encoding='utf-8').read()
-    if TAGS_HEAD in s: return False
-    s = ba.rep(s, '</style>', '</style>\n' + TAGS_HEAD, 1) if s.count('</style>') == 1 else s.replace('</head>', TAGS_HEAD + '\n</head>', 1)
-    k = s.rindex('\n<script>')
-    s = s[:k + 1] + TAGS_BODY + s[k + 1:]
-    open(page, 'w', encoding='utf-8').write(s)
-    return True
+    # load the shared features on a page (search, cart): styles after the page CSS, scripts just before the page script
+    s = open(page, encoding='utf-8').read(); added = False
+    for css, scripts in SHARED:
+        if f'href="{css}"' in s: continue
+        link = f'<link rel="stylesheet" href="{css}">'
+        k = s.index('</head>'); s = s[:k] + link + '\n' + s[k:]
+        k = s.rindex('\n<script>'); s = s[:k + 1] + ''.join(f'<script src="{js}"></script>\n' for js in scripts) + s[k + 1:]
+        added = True
+    if added: open(page, 'w', encoding='utf-8').write(s)
+    return added
 
 
 if __name__ == '__main__':
-    print('search added to:', [p for p in PAGES if inject(p)])
+    print('shared features added to:', [p for p in PAGES if inject(p)])
     import subprocess; subprocess.run([sys.executable, 'build/build_articles.py'], check=True)   # article pages inherit it from event-detail
     items = index()
     open('assets/search-data.js', 'w', encoding='utf-8').write(

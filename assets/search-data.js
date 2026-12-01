@@ -8,6 +8,7 @@ window.TCP_SEARCH = [
 "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.",
 "url": "training.html#pillar-people",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04615-1536x1024.jpg",
+"price": 3900000,
 "kw": "People Management Acceleration Phùng Thị Bích Ngọc Chuyên viên và quản lý mới từ 3–12 tháng"
 },
 {
@@ -18,6 +19,7 @@ window.TCP_SEARCH = [
 "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.",
 "url": "training.html#pillar-people",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/z7510817819747_170dfa2f00258e399e79ed15879c39d9-1536x1024.jpg",
+"price": 4500000,
 "kw": "People Management Acceleration Phùng Thị Bích Ngọc Chuyên viên và quản lý mới từ 3–12 tháng"
 },
 {
@@ -28,6 +30,7 @@ window.TCP_SEARCH = [
 "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.",
 "url": "training.html#pillar-people",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04604-1536x1024.jpg",
+"price": 5900000,
 "kw": "People Management Acceleration Phùng Thị Bích Ngọc Chuyên viên và quản lý mới từ 3–12 tháng"
 },
 {
@@ -38,6 +41,7 @@ window.TCP_SEARCH = [
 "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.",
 "url": "training.html#pillar-people",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_08152-1536x1024.jpg",
+"price": 7900000,
 "kw": "People Management Acceleration Phùng Thị Bích Ngọc Chuyên viên và quản lý mới từ 3–12 tháng"
 },
 {
@@ -48,6 +52,7 @@ window.TCP_SEARCH = [
 "desc": "Phát triển đội ngũ quản lý từ những bước đầu tiên đến cấp trung: dẫn dắt con người, giao việc và tạo hiệu suất cho cả nhóm.",
 "url": "training.html#pillar-people",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/03/74_04651-1536x1024.jpg",
+"price": 11700000,
 "kw": "People Management Acceleration  Quản lý cấp trung muốn làm việc hài hòa và hiệu quả với cấp trên và cấp dưới"
 },
 {
@@ -58,6 +63,7 @@ window.TCP_SEARCH = [
 "desc": "Có rất nhiều dữ liệu nhưng chưa quen tìm đúng dữ liệu để xử lý vấn đề? Khóa học xây dựng tư duy dùng dữ liệu trong công việc hằng ngày.",
 "url": "training.html#pillar-data",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02674-1536x1024.jpg",
+"price": 3900000,
 "kw": "Data & AI Fluency For Growth Lưu Đức Lộc "
 },
 {
@@ -68,6 +74,7 @@ window.TCP_SEARCH = [
 "desc": "Biết dùng số liệu nào rồi, tiếp theo là phân tích chúng: làm chủ công cụ hỗ trợ phân tích dữ liệu.",
 "url": "training.html#pillar-data",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03147-1536x1024.jpg",
+"price": 4500000,
 "kw": "Data & AI Fluency For Growth Lưu Đức Lộc "
 },
 {
@@ -78,6 +85,7 @@ window.TCP_SEARCH = [
 "desc": "Đã có bảng phân tích và dashboard, tiếp theo là kể câu chuyện dữ liệu để đưa ra quyết định và giải quyết vấn đề.",
 "url": "training.html#pillar-data",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02717-1536x1024.jpg",
+"price": 5900000,
 "kw": "Data & AI Fluency For Growth Trần Hùng Thiện "
 },
 {
@@ -86,8 +94,9 @@ window.TCP_SEARCH = [
 "title": "Data Analytics & Story Telling",
 "sub": "For Commercial & MKT Leaders",
 "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.",
-"url": "training.html#pillar-data",
+"url": "course-detail.html",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02758-1536x1024.jpg",
+"price": 7900000,
 "kw": "Data & AI Fluency For Growth Trần Hùng Thiện "
 },
 {
@@ -98,6 +107,7 @@ window.TCP_SEARCH = [
 "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.",
 "url": "training.html#pillar-data",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02682-1536x1024.jpg",
+"price": 11700000,
 "kw": "Data & AI Fluency For Growth Trần Hùng Thiện "
 },
 {
@@ -108,6 +118,7 @@ window.TCP_SEARCH = [
 "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.",
 "url": "training.html#pillar-data",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03217-scaled.jpg",
+"price": 3900000,
 "kw": "Data & AI Fluency For Growth Lù Duy Nguyên "
 },
 {
@@ -118,6 +129,7 @@ window.TCP_SEARCH = [
 "desc": "Từ tư duy dữ liệu đến công cụ phân tích và AI, giúp đội ngũ ra quyết định nhanh và chính xác hơn.",
 "url": "training.html#pillar-data",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC02831-scaled.jpg",
+"price": 4500000,
 "kw": "Data & AI Fluency For Growth Nguyễn Bảo Nguyên "
 },
 {
@@ -128,6 +140,7 @@ window.TCP_SEARCH = [
 "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.",
 "url": "training.html#pillar-commercial",
 "img": "Courses/_web/marketing.jpg",
+"price": 5900000,
 "kw": "Marketing & Commercial Excellence  "
 },
 {
@@ -138,6 +151,7 @@ window.TCP_SEARCH = [
 "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.",
 "url": "training.html#pillar-commercial",
 "img": "Courses/_web/marketing.jpg",
+"price": 7900000,
 "kw": "Marketing & Commercial Excellence  "
 },
 {
@@ -148,6 +162,7 @@ window.TCP_SEARCH = [
 "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.",
 "url": "training.html#pillar-commercial",
 "img": "Courses/_web/marketing.jpg",
+"price": 11700000,
 "kw": "Marketing & Commercial Excellence Phùng Thanh Sơn "
 },
 {
@@ -158,6 +173,7 @@ window.TCP_SEARCH = [
 "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.",
 "url": "training.html#pillar-commercial",
 "img": "Courses/_web/marketing.jpg",
+"price": 3900000,
 "kw": "Marketing & Commercial Excellence  "
 },
 {
@@ -168,6 +184,7 @@ window.TCP_SEARCH = [
 "desc": "Năng lực thương mại toàn diện: doanh thu, bán hàng, tài chính và đổi mới sản phẩm cho tăng trưởng.",
 "url": "training.html#pillar-commercial",
 "img": "Courses/_web/marketing.jpg",
+"price": 4500000,
 "kw": "Marketing & Commercial Excellence  "
 },
 {
@@ -178,6 +195,7 @@ window.TCP_SEARCH = [
 "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.",
 "url": "training.html#pillar-leadership",
 "img": "Courses/_web/leadership.jpg",
+"price": 5900000,
 "kw": "Leadership Readiness for Growth Trần Vạn Thọ "
 },
 {
@@ -188,6 +206,7 @@ window.TCP_SEARCH = [
 "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.",
 "url": "training.html#pillar-leadership",
 "img": "Courses/_web/leadership.jpg",
+"price": 7900000,
 "kw": "Leadership Readiness for Growth Trần Vạn Thọ "
 },
 {
@@ -198,6 +217,7 @@ window.TCP_SEARCH = [
 "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.",
 "url": "training.html#pillar-leadership",
 "img": "Courses/_web/leadership.jpg",
+"price": 11700000,
 "kw": "Leadership Readiness for Growth Trần Hữu Đức "
 },
 {
@@ -208,6 +228,7 @@ window.TCP_SEARCH = [
 "desc": "Rèn luyện trí tuệ cảm xúc và sự tỉnh thức để lãnh đạo bản thân và tạo ảnh hưởng tích cực.",
 "url": "training.html#pillar-leadership",
 "img": "Courses/_web/leadership.jpg",
+"price": 3900000,
 "kw": "Leadership Readiness for Growth  "
 },
 {
