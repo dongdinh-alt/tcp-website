@@ -1172,23 +1172,51 @@ img{display:block;max-width:100%}
 .sheet.cs-journey.ep-journey{height:auto;padding:calc(var(--pad) + 32px) 0 var(--pad)}   /* hugs its content like every other sheet; no viewport-tall pin */
 .ep-journey .cs-pin{position:static;height:auto;min-height:0;padding:0}
 .ep-journey .cs-jtitle{margin-bottom:44px}
-.ep-journey .cs-stage{width:100%;margin-bottom:7%}   /* fixed to the content width; the extra room holds the trail foot below the frame */
-.ep-journey .cs-step-d{max-width:330px}
-.ep-journey .cs-step.r{transform:translate(26px,-35px)}
-.ep-journey .cs-step.r .cs-step-t::after{transform-origin:left}
-.ep-journey.static .cs-step{transform:translate(calc(-100% - 26px),-35px)}
-.ep-journey.static .cs-step.r{transform:translate(26px,-35px)}
-.ep-journey.static .cs-step:last-child{transform:translate(calc(-100% - 64px),-35px)}
+/* journey (2026-12-01): two columns - steps on the left reveal top-down with scroll, the mountain sticks on the right and climbs, names only */
+.ep-jgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.ep-jlist{margin-top:0;border-top:0}
+.ep-jlist .ep-pt:first-child{padding-top:0}   /* no divider above the first step */
+.ep-jlist .ep-pt{border-bottom:0}   /* no dividers between journey steps */
+.ep-js{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.ep-js.on{opacity:1;transform:none}
+.ep-js .ep-pt-t{transition:color .4s}
+.ep-js.is-current .ep-pt-t{color:var(--secondary)}
+.ep-jmap{position:relative}
+.ep-journey .cs-dawn{inset:-420px -400px;z-index:0}   /* rides along with the sticky mountain, so it never repaints on scroll */
+.ep-journey .cs-stage{z-index:1}
+@media(min-width:1024px){   /* the journey holds still while the reader scrolls through it: title, steps and mountain stay put until the summit */
+  .ep-jtrack::after{content:'';display:block;height:calc(7 * 30vh)}   /* scroll distance for the climb, ~30vh per checkpoint (padding would not extend the sticky range) */
+  .ep-jsticky{position:sticky;top:104px}
+  .ep-journey .cs-jtitle{margin-bottom:24px}
+  .ep-jgrid{align-items:center}
+  .ep-jlist .ep-pt{padding:14px 0}
+  .ep-journey .cs-climber.is-resting{opacity:1}   /* the climber follows the scroll continuously; hiding it whenever it settles made it blink */
+  .ep-journey.static .ep-jtrack::after{display:none}
+  .ep-journey.static .ep-jsticky{position:static}
+}
+.ep-journey .cs-stage{width:min(calc((100vh - 220px) * 820 / 720),calc(100% + max(24px,(100vw - 1192px) / 2)));max-width:none;aspect-ratio:820/720;margin:0}   /* grows from the height; the fading right flank may run past the column */
+.sheet.ep-journey{position:relative}
+.ep-journey .cs-pin{position:relative}   /* content paints above the glow */
+.ep-journey .cs-dawn{background:radial-gradient(560px 460px at var(--sx,75%) var(--sy,20%),rgba(255,150,90,.30),rgba(255,170,120,.12) 45%,rgba(255,236,224,0) 75%)}   /* glow stays around the summit, clear of the steps on the left */
+.ep-jlabs{position:absolute;inset:0;list-style:none;margin:0;padding:0;pointer-events:none}
+.ep-jlab{position:absolute;left:var(--x);top:var(--y);transform:translate(calc(-100% - 22px),-50%);white-space:nowrap;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-subtle);opacity:.45;transition:opacity .5s,color .5s}
+.ep-jlab.on{opacity:1;color:var(--ink)}
+.ep-jlab:last-child{display:none}   /* numbers 01-06 only; the sun marks the summit */
+.ep-jlab.is-current{color:var(--secondary)}
+.ep-journey.static .ep-js,.ep-journey.static .ep-jlab{opacity:1;transform:none}
+.ep-journey.static .ep-jlab{transform:translate(calc(-100% - 22px),-50%)}
+@media(max-width:1199px){.ep-jgrid{gap:40px}}
+@media(max-width:1023px){
+  .ep-jgrid{grid-template-columns:1fr;gap:24px}
+  .ep-jmap{position:static;order:-1;max-width:640px;width:100%;margin:0 auto}
+  .ep-journey .cs-stage{width:100%}
+}
 @media(max-width:1199px){
   .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ep-journey .cs-step{width:300px}
-  .ep-journey .cs-step-d{max-width:280px}
 }
 @media(max-width:1023px){
   .ep-split{grid-template-columns:1fr;gap:40px;margin-top:56px}
   .ep-photo img{aspect-ratio:16/10}
-  .ep-journey .cs-step,.ep-journey .cs-step.r,.ep-journey .cs-step:last-child{transform:none}
-  .ep-journey .cs-step-d{max-width:none}
 }
 @media(max-width:767px){
   .grid-4{grid-template-columns:1fr;gap:16px}
@@ -1269,8 +1297,18 @@ img{display:block;max-width:100%}
 .ep-pillars .s-head .overline{color:var(--primary-bright-on-dark)}
 .ep-temple-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:stretch}
 .ep-cols{display:flex;flex-direction:column;gap:8px}
-.ep-col{position:relative;display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:var(--r-lg);border:1px solid transparent;background:none;font-family:var(--font-display);text-align:left;cursor:pointer;transition:background .3s,border-color .3s}
-.ep-col:hover{background:rgba(255,255,255,.06)}
+.ep-col{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:var(--r-lg);border:1px solid transparent;background:none;font-family:var(--font-display);text-align:left;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .3s}
+/* hover (user 2026-12-01): a light glass pane - styleguide Glass 18% fading to Glass 6% across the row, a Hairline Inverse edge, a 1px top
+   highlight and a soft backdrop blur; the active row keeps its own Glass 10% + Hairline Glass */
+.ep-col::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;border:1px solid var(--hairline-inverse);background:linear-gradient(110deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.06) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.24);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .35s ease}
+.ep-col:hover::before{opacity:1}
+.ep-detail{isolation:isolate}
+/* active pillar card (user 2026-12-01): a glass sheen follows the pointer - a soft white light (Hairline Inverse 24% → Glass 8% → 0) where the mouse is,
+   and the card edge brightens to Hairline Inverse while hovered; desktop pointers only */
+.ep-detail::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 420px 340px at var(--mx,50%) var(--my,30%),rgba(255,255,255,.13) 0%,rgba(255,255,255,.09) 22%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.018) 68%,rgba(255,255,255,0) 88%),radial-gradient(circle 300px at var(--mx2,50%) var(--my2,30%),rgba(150,165,255,.12) 0%,rgba(150,165,255,.05) 45%,rgba(150,165,255,0) 80%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);opacity:0;transition:opacity .6s ease}   /* liquid sheen (2026-12-01): lighter, many soft stops, plus a trailing tinted blob */
+.ep-detail{transition:border-color .35s ease}
+@media(hover:hover){.ep-detail:hover{border-color:var(--hairline-inverse)}.ep-detail:hover::after{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ep-detail::after{transition:none}}
 .ep-col.is-on{background:rgba(255,255,255,.1);border-color:var(--hairline-glass)}
 .ep-col:focus-visible{outline:2px solid var(--primary-bright-on-dark);outline-offset:2px}
 .ep-col .uc-icon{background:rgba(255,255,255,.12);color:#fff;border-color:var(--hairline-glass)}   /* icon tile, On dark */
@@ -1332,16 +1370,56 @@ img{display:block;max-width:100%}
 /* pillar dial: the full icon on a Primary Wash disc inside the 6s countdown ring */
 .ep-dial .ep-glyph{position:absolute;inset:18px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--primary-wash);color:var(--primary)}
 .ep-dial .ep-glyph .uc-icon{width:auto;height:auto;background:none;border:0;color:inherit}
-.ep-dial .ep-glyph svg{width:52px;height:52px}
+.ep-dial .ep-glyph svg{width:68px;height:68px}
+/* pillar icons (2026-12-01): they move while their pillar is active */
+.pi{overflow:visible;transform-origin:50% 60%}   /* moving parts may leave the viewBox; never clip them */
+.ep-glyph .pi .pi-acc{fill:var(--secondary)}   /* TCP orange accent on one part of each big pillar icon; the small list icons stay one colour */
+.pi *{transform-box:fill-box;will-change:transform,opacity}   /* own layers: sub-pixel motion stays smooth instead of snapping to the pixel grid */
+.pi-body{transform-origin:20% 50%}
+.pi-wave{transform-origin:0 50%;stroke:currentColor;stroke-width:14;stroke-linejoin:round}   /* thicker sound lines */
+.ep-glyph .pi-wave{stroke:var(--secondary)}
+.pi-flame{transform-origin:100% 0}
+.pi-head{transform-origin:50% 100%}
+.pi-person{transform-origin:50% 100%}
+.pi-craft{transform-origin:30% 70%}
+.pi-right{transform-origin:0 100%}
+.pi-piece{transform-origin:100% 100%}
+/* icon motion: soft sine loops while the pillar is active */
+.ep-col .pi,.ep-col .pi *{animation:none!important}   /* the small list icons stay still; only the big icon in the active card moves */
+.is-on > .uc-icon .pi-body,.is-on .ep-glyph .pi-body{animation:piSway 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.is-on > .uc-icon .pi-wave,.is-on .ep-glyph .pi-wave{animation:piRipple 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.is-on .pi-w1{animation-delay:.15s!important}.is-on .pi-w2{animation-delay:.3s!important}
+.is-on > .uc-icon .pi-craft,.is-on .ep-glyph .pi-craft{animation:piFloat 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.is-on > .uc-icon .pi-flame,.is-on .ep-glyph .pi-flame{animation:piBreath .7s cubic-bezier(.45,0,.55,1) infinite}
+.is-on > .uc-icon .pi-head,.is-on .ep-glyph .pi-head{animation:piDrift 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.is-on > .uc-icon .pi-person,.is-on .ep-glyph .pi-person{animation:piRock 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.is-on > .uc-icon .pi-right,.is-on .ep-glyph .pi-right{animation:piSnap 1.8s ease-in-out infinite}
+.is-on > .uc-icon .pi-piece,.is-on .ep-glyph .pi-piece{animation:piKnock 1.8s ease-in-out infinite}
+.is-on > .uc-icon .pi-hr,.is-on .ep-glyph .pi-hr{animation:piHop 1.8s ease-in-out infinite .05s}
+.is-on > .uc-icon .pi-hl,.is-on .ep-glyph .pi-hl{animation:piHop 1.8s ease-in-out infinite}
+@keyframes piSway{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(5deg)}}
+@keyframes piRipple{0%{opacity:.35;transform:translateX(-8%) scale(1.05)}50%{opacity:1;transform:translateX(10%) scale(1.3)}100%{opacity:.35;transform:translateX(-8%) scale(1.05)}}
+@keyframes piFloat{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(5%,-5%) rotate(-3deg)}}
+@keyframes piBreath{0%,100%{transform:scale(.82);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+@keyframes piLaunch{0%,6%{transform:none}10%{transform:translate(-2%,2%) rotate(-2deg)}14%{transform:translate(2%,-1%) rotate(2deg)}18%{transform:translate(-2%,1%) rotate(-1deg)}22%{transform:translate(-4%,4%) scale(.96)}42%{transform:translate(20%,-20%) scale(.94,1.06)}58%{transform:translate(-5%,5%) scale(1.04,.96)}70%{transform:translate(2%,-2%)}80%,100%{transform:none}}   /* rumble, blast off, recoil, settle */
+@keyframes piThrust{0%,6%{transform:scale(.8);opacity:.85}22%{transform:scale(1.1)}35%{transform:scale(1.7);opacity:1}50%{transform:scale(1.3)}64%{transform:scale(.9);opacity:.9}80%,100%{transform:scale(.8);opacity:.85}}   /* the flame flares on take-off */
+@keyframes piStand{0%,8%{transform:none}30%{transform:translateY(5%) scale(1.06,.9)}45%{transform:translateY(-12%) scale(.96,1.06) rotate(-4deg)}58%{transform:translateY(2%) scale(1.06,.93) rotate(2deg)}68%{transform:translateY(-2%) scale(.99,1.02)}78%,100%{transform:none}}   /* crouch, spring up, land with a squash */
+@keyframes piHead{0%,40%{transform:none}50%{transform:translateY(-14%)}62%{transform:translateY(6%)}72%{transform:translateY(-3%)}82%,100%{transform:none}}   /* the head lags the body and bounces on landing */
+@keyframes piRock{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes piDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8%)}}
+@keyframes piSnap{0%,8%{transform:none}35%{transform:translate(26%,-10%) rotate(12deg)}52%{transform:translate(-5%,0) rotate(-3deg)}62%{transform:translate(2%,0) rotate(1deg)}72%,100%{transform:none}}   /* pulls away, swings back and clicks in */
+@keyframes piKnock{0%,50%{transform:none}57%{transform:translateX(-5%) rotate(-3deg) scale(1.03,.97)}68%{transform:translateX(1.5%) rotate(1deg)}78%,100%{transform:none}}   /* the big piece takes the hit */
+@keyframes piHop{0%,50%{transform:none}60%{transform:translateY(-16%)}72%{transform:translateY(3%)}82%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.pi,.pi *,.ep-col.is-on > .uc-icon,.ep-detail-body.is-on .ep-glyph{animation:none!important}}
 .ep-detail-body.is-on .ep-glyph{animation:epPop .6s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes epPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
-@media(max-width:767px){.ep-dial .ep-glyph{inset:11px}.ep-dial .ep-glyph svg{width:34px;height:34px}}
+@media(max-width:767px){.ep-dial .ep-glyph{inset:11px}.ep-dial .ep-glyph svg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.ep-detail-body.is-on .ep-glyph{animation:none}}
 .ep-dial{position:relative;display:block;width:152px;height:152px;flex:none}
 .ep-dial > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ep-dial .ep-ring{left:0;top:0;transform:rotate(-90deg)}
-.ep-dial .ep-ring .tr{stroke:rgba(255,255,255,.16);stroke-width:2.5}
-.ep-dial .ep-ring .pg{stroke:var(--secondary);stroke-width:2.5;stroke-dasharray:540.35;stroke-dashoffset:540.35}
+.ep-dial .ep-ring .tr{stroke:rgba(255,255,255,.16);stroke-width:4.5}
+.ep-dial .ep-ring .pg{stroke:var(--secondary);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:540.35;stroke-dashoffset:540.35}
 .ep-dial .ep-ring.run .pg{animation:epRingL 6s linear forwards}
 @keyframes epRingL{to{stroke-dashoffset:0}}
 @media(max-width:767px){.ep-dial{width:96px;height:96px}}
@@ -1350,9 +1428,6 @@ img{display:block;max-width:100%}
   .sheet.cs-journey.ep-journey{padding:0}
   .ep-journey .cs-pin{padding:96px 0 56px}
   .ep-journey .cs-jtitle{margin-bottom:24px}
-  .sheet.ep-journey .cs-step-n{font-weight:700;letter-spacing:.4px}
-  .sheet.ep-journey .cs-step-t{line-height:28px}
-  .sheet.ep-journey .cs-step-d{font-size:15px;line-height:23px;max-width:290px}
 }
 .ep-pt:last-child{border-bottom:0}   /* no divider under the last point */
 /* type + rhythm aligned to the styleguide scale (audit 2026-12-01) */
@@ -1362,9 +1437,6 @@ img{display:block;max-width:100%}
 .ep-bridge .tpl-bigquote blockquote,.ep-studio .tpl-bigquote blockquote{font-size:36px;font-weight:600;font-style:normal;line-height:40px;letter-spacing:-.8px}   /* Headline 36/600/40 */
 .ep-bridge .cs-q-mark,.ep-studio .cs-q-mark{display:flex!important;justify-content:center;height:40px!important;font-size:0!important;line-height:0!important}
 .ep-bridge .cs-q-mark svg,.ep-studio .cs-q-mark svg{width:40px;height:40px;color:var(--secondary)}
-.ep-journey .cs-step-n{font-weight:600;letter-spacing:0;line-height:20px}   /* Label 14/600 */
-.ep-journey .cs-step-t{line-height:24px}   /* Title 22/600/24 */
-.ep-journey .cs-step-d{font-size:16px;line-height:24px}   /* Body 16/400/24 */
 @media(max-width:767px){
   .ep-bridge .tpl-bigquote blockquote,.ep-studio .tpl-bigquote blockquote{font-size:22px;line-height:27px;letter-spacing:-.42px}   /* no mobile quote size in the styleguide: match the mobile section title (.s-title 22/27) */
 }
@@ -1445,8 +1517,8 @@ img{display:block;max-width:100%}
   <div class="wrap">
     <div class="s-head center on-dark"><p class="overline">Giải pháp</p><h2 class="s-title">4 trụ cột đồng hành</h2></div>
     <div class="ep-temple-grid reveal">
-      <div class="ep-cols" role="tablist" aria-label="4 trụ cột đồng hành"><button type="button" class="ep-col is-on" role="tab" id="pillar-tab-0" aria-selected="true" aria-controls="pillar-panel" tabindex="0" data-title="Thương hiệu" data-body="Định vị rõ ràng, câu chuyện thuyết phục, hình ảnh nhất quán ở mọi điểm chạm với phụ huynh và người học."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.1l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">01</span><span class="ep-col-t">Thương hiệu</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-1" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Tuyển sinh &amp; tăng trưởng" data-body="Tối ưu từng bước tuyển sinh, chọn đúng kênh, thiết kế gói chương trình hấp dẫn. Đây là tư duy thương mại đã được kiểm chứng trong ngành bán lẻ và hàng tiêu dùng."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="1.2"/><rect x="9.75" y="7.5" width="4.5" height="13.5" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">02</span><span class="ep-col-t">Tuyển sinh &amp; tăng trưởng</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-2" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Năng lực quản trị" data-body="Phát triển năng lực lãnh đạo cho ban giám hiệu và đội ngũ quản lý, xây cấu trúc vận hành và hệ thống KPI rõ ràng."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M11 8h2v3h6a1 1 0 0 1 1 1v4h-2v-3H6v3H4v-4a1 1 0 0 1 1-1h6V8z"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">03</span><span class="ep-col-t">Năng lực quản trị</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-3" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Kết nối doanh nghiệp" data-body="Kết nối vào mạng lưới doanh nghiệp và lãnh đạo cấp cao để tăng cơ hội thực tập, việc làm và cùng thiết kế chương trình học sát thực tế."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 3.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.7-.7V10H4a1 1 0 0 1 0-2h12V4a1 1 0 0 1 .3-.7z"/><path d="M7.7 11.3a1 1 0 0 1 .3.7v2h12a1 1 0 0 1 0 2H8v2a1 1 0 0 1-1.7.7l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0z"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">04</span><span class="ep-col-t">Kết nối doanh nghiệp</span></span></button></div>
-      <div class="ep-detail" id="pillar-panel" role="tabpanel" aria-labelledby="pillar-tab-0"><div class="ep-detail-top"><div class="ep-detail-nav"><button type="button" class="icon-btn" data-pillar="-1" aria-label="Trụ cột trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="ep-count" aria-hidden="true"><b id="pillar-count">1</b>/4</span><button type="button" class="icon-btn" data-pillar="1" aria-label="Trụ cột tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="ep-detail-stack"><div class="ep-detail-body is-on" data-pillar-body="0"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.1l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></span></span></span><h3 class="ep-detail-t">Thương hiệu</h3><p class="ep-detail-b">Định vị rõ ràng, câu chuyện thuyết phục, hình ảnh nhất quán ở mọi điểm chạm với phụ huynh và người học.</p></div><div class="ep-detail-body" data-pillar-body="1"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="1.2"/><rect x="9.75" y="7.5" width="4.5" height="13.5" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></svg></span></span></span><h3 class="ep-detail-t">Tuyển sinh &amp; tăng trưởng</h3><p class="ep-detail-b">Tối ưu từng bước tuyển sinh, chọn đúng kênh, thiết kế gói chương trình hấp dẫn. Đây là tư duy thương mại đã được kiểm chứng trong ngành bán lẻ và hàng tiêu dùng.</p></div><div class="ep-detail-body" data-pillar-body="2"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M11 8h2v3h6a1 1 0 0 1 1 1v4h-2v-3H6v3H4v-4a1 1 0 0 1 1-1h6V8z"/></svg></span></span></span><h3 class="ep-detail-t">Năng lực quản trị</h3><p class="ep-detail-b">Phát triển năng lực lãnh đạo cho ban giám hiệu và đội ngũ quản lý, xây cấu trúc vận hành và hệ thống KPI rõ ràng.</p></div><div class="ep-detail-body" data-pillar-body="3"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 3.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.7-.7V10H4a1 1 0 0 1 0-2h12V4a1 1 0 0 1 .3-.7z"/><path d="M7.7 11.3a1 1 0 0 1 .3.7v2h12a1 1 0 0 1 0 2H8v2a1 1 0 0 1-1.7.7l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0z"/></svg></span></span></span><h3 class="ep-detail-t">Kết nối doanh nghiệp</h3><p class="ep-detail-b">Kết nối vào mạng lưới doanh nghiệp và lãnh đạo cấp cao để tăng cơ hội thực tập, việc làm và cùng thiết kế chương trình học sát thực tế.</p></div></div></div>
+      <div class="ep-cols" role="tablist" aria-label="4 trụ cột đồng hành"><button type="button" class="ep-col is-on" role="tab" id="pillar-tab-0" aria-selected="true" aria-controls="pillar-panel" tabindex="0" data-title="Thương hiệu" data-body="Định vị rõ ràng, câu chuyện thuyết phục, hình ảnh nhất quán ở mọi điểm chạm với phụ huynh và người học."><span class="uc-icon"><svg class="pi pi-mega" width="20" height="20" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><g class="pi-body"><path d="M148 325.084c39.546 6.021 126.607 37.071 184 89.749V97.167c-57.393 52.678-144.454 83.728-184 89.749zM376 48a32.036 32.036 0 0 0-32 32v352a32 32 0 0 0 64 0V80a32.036 32.036 0 0 0-32-32M68 188h68v136H68z"/><path d="M68 408a12 12 0 0 0 12 12h27a12 12 0 0 0 11.642-9.089L137.369 336H68zM4 224v64a36.04 36.04 0 0 0 36 36h16V188H40a36.04 36.04 0 0 0-36 36"/></g><path class="pi-wave pi-acc pi-w0" d="M496 244h-40a12 12 0 0 0 0 24h40a12 12 0 0 0 0-24"/><path class="pi-wave pi-acc pi-w1" d="M436.256 181.336a11.94 11.94 0 0 0 5.191-1.188l36.053-17.333a12 12 0 0 0-10.4-21.63l-36.049 17.334a12 12 0 0 0 5.209 22.817z"/><path class="pi-wave pi-acc pi-w2" d="M477.5 349.185l-36.049-17.333a12 12 0 0 0-10.4 21.629l36.049 17.334a12 12 0 0 0 10.4-21.63"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">01</span><span class="ep-col-t">Thương hiệu</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-1" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Tuyển sinh &amp; tăng trưởng" data-body="Tối ưu từng bước tuyển sinh, chọn đúng kênh, thiết kế gói chương trình hấp dẫn. Đây là tư duy thương mại đã được kiểm chứng trong ngành bán lẻ và hàng tiêu dùng."><span class="uc-icon"><svg class="pi pi-rocket" width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><g class="pi-craft"><path class="pi-flame pi-acc" d="M6.895 29.358C4.157 29.993 2.043 30 2 30c0-.043.007-2.157.642-4.895.636-2.738 4.013-3.736 6.001-1.749s.99 5.366-1.748 6.002"/><path class="pi-ship" d="M29.927 3.082a1.12 1.12 0 0 0-1.009-1.009c-3.184-.311-14.224-.267-21.295 13.867a1.9 1.9 0 0 0 .37 2.18l5.886 5.886a1.89 1.89 0 0 0 2.18.37c14.135-7.07 14.179-18.11 13.868-21.294m-7.504 10.6a2.903 2.903 0 1 1-4.106-4.105 2.903 2.903 0 0 1 4.106 4.105M19.54 24.512l2.3 4.388c.28.55 1.07.58 1.38.05 1.471-2.564 2.459-6.194 2.311-9.183-1.58 1.65-3.545 3.259-5.991 4.745M12.263 6.471c-2.995-.156-6.64.833-9.213 2.309-.53.31-.5 1.1.05 1.38l4.394 2.304c1.492-2.448 3.11-4.417 4.769-5.993"/></g></svg></span><span class="ep-col-txt"><span class="ep-col-n">02</span><span class="ep-col-t">Tuyển sinh &amp; tăng trưởng</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-2" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Năng lực quản trị" data-body="Phát triển năng lực lãnh đạo cho ban giám hiệu và đội ngũ quản lý, xây cấu trúc vận hành và hệ thống KPI rõ ràng."><span class="uc-icon"><svg class="pi pi-lead" width="20" height="20" viewBox="0 0 297 297" fill="currentColor" aria-hidden="true"><g class="pi-person"><path class="pi-torso pi-acc" d="M227.154 145.618c-.025-.008-.073-.026-.098-.032-7.631-1.864-30.999-5.133-30.999-5.133a5.194 5.194 0 0 0-6.406 3.188l-35.174 96.509c-2.029 5.567-9.903 5.567-11.932 0l-35.174-96.509a5.195 5.195 0 0 0-4.876-3.42c-.504 0-24.531 3.369-32.53 5.358-21.858 5.435-35.645 26.929-35.645 49.329v80.302c0 12.034 9.756 21.79 21.79 21.79h184.782c12.034 0 21.79-9.756 21.79-21.79v-80.569c-.001-22.303-14.328-42.096-35.528-49.023"/><path class="pi-tie" d="M161.775 138.613c-1.404-1.53-3.456-2.299-5.532-2.299h-15.485c-2.076 0-4.129.77-5.532 2.299a7.18 7.18 0 0 0-.946 8.462l8.278 12.479-3.875 32.69 7.631 20.3c.744 2.042 3.631 2.042 4.375 0l7.631-20.3-3.875-32.69 8.278-12.479a7.19 7.19 0 0 0-.948-8.462"/><path class="pi-head" d="M148.51 117.216c32.317 0 58.608-26.291 58.608-58.608S180.827 0 148.51 0 89.902 26.291 89.902 58.608s26.291 58.608 58.608 58.608"/></g></svg></span><span class="ep-col-txt"><span class="ep-col-n">03</span><span class="ep-col-t">Năng lực quản trị</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-3" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Kết nối doanh nghiệp" data-body="Kết nối vào mạng lưới doanh nghiệp và lãnh đạo cấp cao để tăng cơ hội thực tập, việc làm và cùng thiết kế chương trình học sát thực tế."><span class="uc-icon"><svg class="pi pi-link" width="20" height="20" viewBox="-32 -32 576 576" fill="currentColor" aria-hidden="true"><g class="pi-right"><path d="M467 221h-3.98c-16.491 18.401-40.425 30-67.02 30s-50.529-11.599-67.02-30H310v60h5c30.376 0 55 24.624 55 55s-24.624 55-55 55h-5v60h187c8.284 0 15-6.716 15-15V266c0-24.853-20.147-45-45-45"/><circle class="pi-hr" cx="396" cy="161" r="60"/></g><circle class="pi-hl" cx="140" cy="101" r="80"/><path class="pi-acc pi-piece" d="M340 336c0-13.807-11.193-25-25-25h-20c-8.284 0-15-6.716-15-15v-60c0-30.376-24.624-55-55-55h-9.584c-19.707 18.588-46.252 30-75.416 30s-55.709-11.412-75.416-30H55c-30.327 0-55 24.673-55 55v60c0 8.284 6.716 15 15 15h20c13.807 0 25 11.193 25 25s-11.193 25-25 25H15c-8.284 0-15 6.716-15 15v100c0 8.284 6.716 15 15 15h85c8.284 0 15-6.716 15-15v-20c0-13.807 11.193-25 25-25s25 11.193 25 25v20c0 8.284 6.716 15 15 15h85c8.284 0 15-6.716 15-15V376c0-8.284 6.716-15 15-15h20c13.807 0 25-11.193 25-25"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">04</span><span class="ep-col-t">Kết nối doanh nghiệp</span></span></button></div>
+      <div class="ep-detail" id="pillar-panel" role="tabpanel" aria-labelledby="pillar-tab-0"><div class="ep-detail-top"><div class="ep-detail-nav"><button type="button" class="icon-btn" data-pillar="-1" aria-label="Trụ cột trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="ep-count" aria-hidden="true"><b id="pillar-count">1</b>/4</span><button type="button" class="icon-btn" data-pillar="1" aria-label="Trụ cột tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="ep-detail-stack"><div class="ep-detail-body is-on" data-pillar-body="0"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg class="pi pi-mega" width="20" height="20" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><g class="pi-body"><path d="M148 325.084c39.546 6.021 126.607 37.071 184 89.749V97.167c-57.393 52.678-144.454 83.728-184 89.749zM376 48a32.036 32.036 0 0 0-32 32v352a32 32 0 0 0 64 0V80a32.036 32.036 0 0 0-32-32M68 188h68v136H68z"/><path d="M68 408a12 12 0 0 0 12 12h27a12 12 0 0 0 11.642-9.089L137.369 336H68zM4 224v64a36.04 36.04 0 0 0 36 36h16V188H40a36.04 36.04 0 0 0-36 36"/></g><path class="pi-wave pi-acc pi-w0" d="M496 244h-40a12 12 0 0 0 0 24h40a12 12 0 0 0 0-24"/><path class="pi-wave pi-acc pi-w1" d="M436.256 181.336a11.94 11.94 0 0 0 5.191-1.188l36.053-17.333a12 12 0 0 0-10.4-21.63l-36.049 17.334a12 12 0 0 0 5.209 22.817z"/><path class="pi-wave pi-acc pi-w2" d="M477.5 349.185l-36.049-17.333a12 12 0 0 0-10.4 21.629l36.049 17.334a12 12 0 0 0 10.4-21.63"/></svg></span></span></span><h3 class="ep-detail-t">Thương hiệu</h3><p class="ep-detail-b">Định vị rõ ràng, câu chuyện thuyết phục, hình ảnh nhất quán ở mọi điểm chạm với phụ huynh và người học.</p></div><div class="ep-detail-body" data-pillar-body="1"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg class="pi pi-rocket" width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><g class="pi-craft"><path class="pi-flame pi-acc" d="M6.895 29.358C4.157 29.993 2.043 30 2 30c0-.043.007-2.157.642-4.895.636-2.738 4.013-3.736 6.001-1.749s.99 5.366-1.748 6.002"/><path class="pi-ship" d="M29.927 3.082a1.12 1.12 0 0 0-1.009-1.009c-3.184-.311-14.224-.267-21.295 13.867a1.9 1.9 0 0 0 .37 2.18l5.886 5.886a1.89 1.89 0 0 0 2.18.37c14.135-7.07 14.179-18.11 13.868-21.294m-7.504 10.6a2.903 2.903 0 1 1-4.106-4.105 2.903 2.903 0 0 1 4.106 4.105M19.54 24.512l2.3 4.388c.28.55 1.07.58 1.38.05 1.471-2.564 2.459-6.194 2.311-9.183-1.58 1.65-3.545 3.259-5.991 4.745M12.263 6.471c-2.995-.156-6.64.833-9.213 2.309-.53.31-.5 1.1.05 1.38l4.394 2.304c1.492-2.448 3.11-4.417 4.769-5.993"/></g></svg></span></span></span><h3 class="ep-detail-t">Tuyển sinh &amp; tăng trưởng</h3><p class="ep-detail-b">Tối ưu từng bước tuyển sinh, chọn đúng kênh, thiết kế gói chương trình hấp dẫn. Đây là tư duy thương mại đã được kiểm chứng trong ngành bán lẻ và hàng tiêu dùng.</p></div><div class="ep-detail-body" data-pillar-body="2"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg class="pi pi-lead" width="20" height="20" viewBox="0 0 297 297" fill="currentColor" aria-hidden="true"><g class="pi-person"><path class="pi-torso pi-acc" d="M227.154 145.618c-.025-.008-.073-.026-.098-.032-7.631-1.864-30.999-5.133-30.999-5.133a5.194 5.194 0 0 0-6.406 3.188l-35.174 96.509c-2.029 5.567-9.903 5.567-11.932 0l-35.174-96.509a5.195 5.195 0 0 0-4.876-3.42c-.504 0-24.531 3.369-32.53 5.358-21.858 5.435-35.645 26.929-35.645 49.329v80.302c0 12.034 9.756 21.79 21.79 21.79h184.782c12.034 0 21.79-9.756 21.79-21.79v-80.569c-.001-22.303-14.328-42.096-35.528-49.023"/><path class="pi-tie" d="M161.775 138.613c-1.404-1.53-3.456-2.299-5.532-2.299h-15.485c-2.076 0-4.129.77-5.532 2.299a7.18 7.18 0 0 0-.946 8.462l8.278 12.479-3.875 32.69 7.631 20.3c.744 2.042 3.631 2.042 4.375 0l7.631-20.3-3.875-32.69 8.278-12.479a7.19 7.19 0 0 0-.948-8.462"/><path class="pi-head" d="M148.51 117.216c32.317 0 58.608-26.291 58.608-58.608S180.827 0 148.51 0 89.902 26.291 89.902 58.608s26.291 58.608 58.608 58.608"/></g></svg></span></span></span><h3 class="ep-detail-t">Năng lực quản trị</h3><p class="ep-detail-b">Phát triển năng lực lãnh đạo cho ban giám hiệu và đội ngũ quản lý, xây cấu trúc vận hành và hệ thống KPI rõ ràng.</p></div><div class="ep-detail-body" data-pillar-body="3"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg class="pi pi-link" width="20" height="20" viewBox="-32 -32 576 576" fill="currentColor" aria-hidden="true"><g class="pi-right"><path d="M467 221h-3.98c-16.491 18.401-40.425 30-67.02 30s-50.529-11.599-67.02-30H310v60h5c30.376 0 55 24.624 55 55s-24.624 55-55 55h-5v60h187c8.284 0 15-6.716 15-15V266c0-24.853-20.147-45-45-45"/><circle class="pi-hr" cx="396" cy="161" r="60"/></g><circle class="pi-hl" cx="140" cy="101" r="80"/><path class="pi-acc pi-piece" d="M340 336c0-13.807-11.193-25-25-25h-20c-8.284 0-15-6.716-15-15v-60c0-30.376-24.624-55-55-55h-9.584c-19.707 18.588-46.252 30-75.416 30s-55.709-11.412-75.416-30H55c-30.327 0-55 24.673-55 55v60c0 8.284 6.716 15 15 15h20c13.807 0 25 11.193 25 25s-11.193 25-25 25H15c-8.284 0-15 6.716-15 15v100c0 8.284 6.716 15 15 15h85c8.284 0 15-6.716 15-15v-20c0-13.807 11.193-25 25-25s25 11.193 25 25v20c0 8.284 6.716 15 15 15h85c8.284 0 15-6.716 15-15V376c0-8.284 6.716-15 15-15h20c13.807 0 25-11.193 25-25"/></svg></span></span></span><h3 class="ep-detail-t">Kết nối doanh nghiệp</h3><p class="ep-detail-b">Kết nối vào mạng lưới doanh nghiệp và lãnh đạo cấp cao để tăng cơ hội thực tập, việc làm và cùng thiết kế chương trình học sát thực tế.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -1475,10 +1547,13 @@ img{display:block;max-width:100%}
 </section>
 
 <section class="sheet white cs-journey ep-journey" id="hanh-trinh">
-  <div class="cs-pin"><div class="cs-dawn" aria-hidden="true"></div><div class="wrap">
+  <div class="cs-pin"><div class="wrap">
+    <div class="ep-jtrack"><div class="ep-jsticky">
     <h2 class="s-title cs-jtitle">Hành trình đồng hành</h2>
-    <div class="cs-stage" id="cs-stage">
-      <svg class="cs-map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <div class="ep-jgrid">
+      <ol class="ep-pts ep-jlist"><li class="ep-pt ep-js" data-i="0"><span class="ep-pt-n">01</span><div><h3 class="ep-pt-t">Understand Purpose</h3><p class="uc-body">Làm rõ tầm nhìn, mục tiêu tăng trưởng, định vị thương hiệu và ưu tiên chiến lược của tổ chức giáo dục.</p></div></li><li class="ep-pt ep-js" data-i="1"><span class="ep-pt-n">02</span><div><h3 class="ep-pt-t">Probe Reality</h3><p class="uc-body">Phân tích thị trường, người học, năng lực cạnh tranh, hoạt động tuyển sinh và hệ thống vận hành hiện tại.</p></div></li><li class="ep-pt ep-js" data-i="2"><span class="ep-pt-n">03</span><div><h3 class="ep-pt-t">Work with Knowledge</h3><p class="uc-body">Kết nối dữ liệu, insight và kinh nghiệm chuyên gia để định hình chiến lược thương hiệu, marketing, tuyển sinh và phát triển tổ chức.</p></div></li><li class="ep-pt ep-js" data-i="3"><span class="ep-pt-n">04</span><div><h3 class="ep-pt-t">Act in Context</h3><p class="uc-body">Hiện thực hóa chiến lược thông qua các hoạt động phát triển thương hiệu, truyền thông, tuyển sinh và nâng cao năng lực quản trị.</p></div></li><li class="ep-pt ep-js" data-i="4"><span class="ep-pt-n">05</span><div><h3 class="ep-pt-t">Reflect &amp; Refine</h3><p class="uc-body">Theo dõi KPI, phân tích hiệu quả triển khai và điều chỉnh giải pháp dựa trên dữ liệu và phản hồi thực tế.</p></div></li><li class="ep-pt ep-js" data-i="5"><span class="ep-pt-n">06</span><div><h3 class="ep-pt-t">Define Strength</h3><p class="uc-body">Phát huy bản sắc thương hiệu, chuẩn hóa quy trình và phát triển đội ngũ để tổ chức chủ động vận hành và tăng trưởng.</p></div></li><li class="ep-pt ep-js" data-i="6"><span class="ep-pt-n">07</span><div><h3 class="ep-pt-t">Sustain the Shift</h3><p class="uc-body">Thiết lập nền tảng vận hành, cơ chế đo lường và năng lực tổ chức để duy trì hiệu quả và phát triển dài hạn.</p></div></li></ol>
+      <div class="ep-jmap"><div class="cs-dawn" aria-hidden="true"></div><div class="cs-stage" id="cs-stage">
+      <svg class="cs-map" viewBox="330 0 820 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
           <linearGradient id="mt-face" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="620"><stop offset="0" stop-color="#d9dfff"/><stop offset=".5" stop-color="#e9edff" stop-opacity=".7"/><stop offset="1" stop-color="#eef1ff" stop-opacity="0"/></linearGradient>
           <linearGradient id="mt-shade" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="560"><stop offset="0" stop-color="#4f66fc" stop-opacity=".08"/><stop offset="1" stop-color="#4f66fc" stop-opacity="0"/></linearGradient>
@@ -1492,8 +1567,10 @@ img{display:block;max-width:100%}
         <g class="cs-mark" data-i="0" transform="translate(456 586)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="1" transform="translate(518 495)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="2" transform="translate(580 404)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="3" transform="translate(643 313)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="4" transform="translate(705 222)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="5" transform="translate(768 131)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="6" transform="translate(830 40)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g>
         <circle class="cs-climber" id="cs-climber" r="14" cx="350" cy="740"/>
       </svg>
-      <ol class="cs-steps"><li class="cs-step" data-i="0" style="--x:37.967%;--y:91.562%"><b class="cs-step-t"><span class="cs-step-n">01</span>Understand Purpose</b><p class="cs-step-d">Làm rõ tầm nhìn, mục tiêu tăng trưởng, định vị thương hiệu và ưu tiên chiến lược của tổ chức giáo dục.</p></li><li class="cs-step r" data-i="1" style="--x:43.167%;--y:77.344%"><b class="cs-step-t"><span class="cs-step-n">02</span>Probe Reality</b><p class="cs-step-d">Phân tích thị trường, người học, năng lực cạnh tranh, hoạt động tuyển sinh và hệ thống vận hành hiện tại.</p></li><li class="cs-step" data-i="2" style="--x:48.367%;--y:63.125%"><b class="cs-step-t"><span class="cs-step-n">03</span>Work with Knowledge</b><p class="cs-step-d">Kết nối dữ liệu, insight và kinh nghiệm chuyên gia để định hình chiến lược thương hiệu, marketing, tuyển sinh và phát triển tổ chức.</p></li><li class="cs-step r" data-i="3" style="--x:53.567%;--y:48.906%"><b class="cs-step-t"><span class="cs-step-n">04</span>Act in Context</b><p class="cs-step-d">Hiện thực hóa chiến lược thông qua các hoạt động phát triển thương hiệu, truyền thông, tuyển sinh và nâng cao năng lực quản trị.</p></li><li class="cs-step" data-i="4" style="--x:58.767%;--y:34.688%"><b class="cs-step-t"><span class="cs-step-n">05</span>Reflect &amp; Refine</b><p class="cs-step-d">Theo dõi KPI, phân tích hiệu quả triển khai và điều chỉnh giải pháp dựa trên dữ liệu và phản hồi thực tế.</p></li><li class="cs-step r" data-i="5" style="--x:63.967%;--y:20.469%"><b class="cs-step-t"><span class="cs-step-n">06</span>Define Strength</b><p class="cs-step-d">Phát huy bản sắc thương hiệu, chuẩn hóa quy trình và phát triển đội ngũ để tổ chức chủ động vận hành và tăng trưởng.</p></li><li class="cs-step" data-i="6" style="--x:69.167%;--y:6.250%"><b class="cs-step-t"><span class="cs-step-n">07</span>Sustain the Shift</b><p class="cs-step-d">Thiết lập nền tảng vận hành, cơ chế đo lường và năng lực tổ chức để duy trì hiệu quả và phát triển dài hạn.</p></li></ol>
+      <ol class="ep-jlabs" aria-hidden="true"><li class="ep-jlab" data-i="0" style="--x:15.366%;--y:81.389%">01</li><li class="ep-jlab" data-i="1" style="--x:22.927%;--y:68.750%">02</li><li class="ep-jlab" data-i="2" style="--x:30.488%;--y:56.111%">03</li><li class="ep-jlab" data-i="3" style="--x:38.171%;--y:43.472%">04</li><li class="ep-jlab" data-i="4" style="--x:45.732%;--y:30.833%">05</li><li class="ep-jlab" data-i="5" style="--x:53.415%;--y:18.194%">06</li><li class="ep-jlab" data-i="6" style="--x:60.976%;--y:5.556%">07</li></ol>
+      </div></div>
     </div>
+    </div></div>
   </div></div>
 </section>
 
@@ -1806,7 +1883,7 @@ img{display:block;max-width:100%}
   const jSec = document.getElementById('hanh-trinh'), stage = document.getElementById('cs-stage');
   if (stage) {
     const trailEl = document.getElementById('cs-trail'), climber = document.getElementById('cs-climber');
-    const marks = [...stage.querySelectorAll('.cs-mark')], steps = [...jSec.querySelectorAll('.cs-step')];
+    const marks = [...stage.querySelectorAll('.cs-mark')], steps = [...jSec.querySelectorAll('.ep-js, .ep-jlab')];
     const len = trailEl.getTotalLength();
     const at = marks.map(m => {   // trail length at each checkpoint
       const [x, y] = m.getAttribute('transform').match(/[\d.]+/g).map(Number);
@@ -1819,17 +1896,21 @@ img{display:block;max-width:100%}
     const peak = document.getElementById('cs-peak');
     const draw = l => { const pt = trailEl.getPointAtLength(l); trailEl.style.strokeDashoffset = len - l; peak.style.opacity = .5 + .5 * l / len;   // the mountain firms up from 50% as the climb goes on
       climber.setAttribute('cx', pt.x); climber.setAttribute('cy', pt.y); };
-    const tick = () => {   // ease the climber towards the current checkpoint
-      drawn += (target - drawn) * .09;
+    let lastT = 0;
+    const tick = now => {   // ease the climber towards the current checkpoint
+      const dt = lastT ? Math.min(64, now - lastT) : 16.7; lastT = now;   // same easing speed at any frame rate
+      drawn += (target - drawn) * (1 - Math.pow(1 - .14, dt / 16.7));
       if (Math.abs(target - drawn) < .5) drawn = target;
       draw(drawn); climber.classList.toggle('is-resting', drawn === target);
-      raf = drawn === target ? 0 : requestAnimationFrame(tick);
+      raf = drawn === target ? 0 : requestAnimationFrame(tick); if (!raf) lastT = 0;
     };
-    const setStep = n => {
-      if (n === active) return; active = n;
-      target = n < 0 ? 0 : at[n];
-      [marks, steps].forEach(list => list.forEach((el, i) => { el.classList.toggle('on', i <= n); el.classList.toggle('is-current', i === n); }));
-      jSec.classList.toggle('at-top', n === at.length - 1);
+    const setStep = (n, l) => {
+      const t = l ?? (n < 0 ? 0 : at[n]);
+      if (n === active && t === target) return;
+      target = t;
+      if (n !== active) { active = n;
+      [marks, steps].forEach(list => list.forEach(el => { const i = +el.dataset.i; el.classList.toggle('on', i <= n); el.classList.toggle('is-current', i === n); }));
+      jSec.classList.toggle('at-top', n === at.length - 1); }
       if (still) { drawn = target; draw(drawn); climber.classList.add('is-resting'); } else if (!raf) raf = requestAnimationFrame(tick);
     };
     const dawn = jSec.querySelector('.cs-dawn'), summit = marks[marks.length - 1];
@@ -1839,9 +1920,8 @@ img{display:block;max-width:100%}
     };
     placeDawn(); addEventListener('resize', placeDawn);
     const wide = matchMedia('(min-width:1024px)');
-    window.__epSetStep = setStep;
+    window.__epSetStep = setStep; window.__epAt = at;
     if (still) { jSec.classList.add('static'); setStep(at.length - 1); }
-    else if (!wide.matches) setStep(at.length - 1);
   }
 
   // intro: three title phrases drive a three-photo slideshow; auto every 3s while on screen, paused under the pointer
@@ -1892,19 +1972,58 @@ img{display:block;max-width:100%}
     if (!('IntersectionObserver' in window) || still) play();
     else { const mo = new IntersectionObserver(([en]) => { if (en.isIntersecting) { play(); mo.disconnect(); } }, { threshold: 0.6 }); mo.observe(mark); }
   }
-  // EduPartner journey: no pin - the climb follows the stage as it scrolls up through the viewport
+  // EduPartner journey (>=1024): the title, steps and mountain stick while the track scrolls past; scroll progress walks the climber
+  // up the trail continuously and each checkpoint reached reveals the next step, top-down. Stacked (<1024) the list reveals by scroll
+  // and the mountain above it climbs on its own once in view.
   const epStage = document.getElementById('cs-stage');
   if (epStage && !still) {
-    const epWide = matchMedia('(min-width:1024px)');
+    const epWide = matchMedia('(min-width:1024px)'), epItems = [...document.querySelectorAll('.ep-js')];
+    const track = document.querySelector('.ep-jtrack'), sticky = document.querySelector('.ep-jsticky');
+    let selfRun = false, autoN = -1;
+    const fit = () => { sticky.style.top = epWide.matches ? `${Math.min(104, innerHeight - sticky.offsetHeight - 24)}px` : ''; };   // a block taller than the viewport sticks a little higher so its foot stays in view
+    fit(); addEventListener('resize', fit);
     const climb = () => {
-      if (!epWide.matches) return;
-      const r = epStage.getBoundingClientRect(), n = epStage.querySelectorAll('.cs-mark').length;
-      const p = (innerHeight * .8 - r.top) / r.height;   // 0 when the stage top reaches 80% of the viewport, 1 one stage-height later
-      window.__epSetStep && window.__epSetStep(p < 0 ? -1 : Math.min(n - 1, Math.floor(p * n)));
+      if (epWide.matches) {
+        const at = window.__epAt, N = at.length, top = parseFloat(sticky.style.top) || 104;
+        const tr = track.getBoundingClientRect(), run = tr.height - sticky.offsetHeight;
+        const p = (top - tr.top) / run;                          // 0 when it sticks, 1 when it lets go
+        let l, n;
+        if (p < 0) {                                              // approaching: walk from the foot to checkpoint 01
+          const e = Math.max(0, Math.min(1, (innerHeight * .9 - tr.top) / (innerHeight * .9 - top)));
+          l = at[0] * e; n = e >= 1 ? 0 : -1;
+        } else {
+          const q = Math.min(1, p / .88) * (N - 1);               // summit reached a little before release, so it holds there
+          const k = Math.floor(q), f = q - k;
+          l = k >= N - 1 ? at[N - 1] : at[k] + (at[k + 1] - at[k]) * f; n = Math.min(N - 1, Math.floor(q + .02));
+        }
+        window.__epSetStep(n, l); return;
+      }
+      let n = -1; epItems.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * .75) n = i; });
+      epItems.forEach((el, i) => el.classList.toggle('on', i <= n));   // list reveals by scroll; the mountain runs on its own clock
     };
-    addEventListener('scroll', climb, { passive: true }); addEventListener('resize', climb); requestAnimationFrame(climb);
+    const selfClimb = () => { if (autoN >= epItems.length - 1) return; window.__epSetStep(++autoN); climb(); epItems.forEach(el => el.classList.remove('is-current')); setTimeout(selfClimb, 450); };
+    new IntersectionObserver(([en]) => { if (en.isIntersecting && !epWide.matches && !selfRun) { selfRun = true; selfClimb(); climb(); } }, { threshold: .5 }).observe(epStage);
+    let qd = 0; const queue = () => { if (!qd) qd = requestAnimationFrame(() => { qd = 0; climb(); }); };   // read layout once per frame
+    addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); requestAnimationFrame(climb);
   }
 
+})();
+</script>
+<script>
+(() => {
+  // active pillar card: a liquid sheen - two soft lights ease after the pointer at different speeds, so the glow stretches and settles like a drop
+  const card = document.getElementById('pillar-panel'); if (!card || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0, tx = 0, ty = 0, ax = 0, ay = 0, bx = 0, by = 0, last = 0;
+  const step = now => {
+    const dt = last ? Math.min(64, now - last) : 16.7; last = now;
+    const ka = 1 - Math.pow(1 - .12, dt / 16.7), kb = 1 - Math.pow(1 - .05, dt / 16.7);
+    ax += (tx - ax) * ka; ay += (ty - ay) * ka; bx += (tx - bx) * kb; by += (ty - by) * kb;
+    card.style.setProperty('--mx', ax.toFixed(1) + 'px'); card.style.setProperty('--my', ay.toFixed(1) + 'px');
+    card.style.setProperty('--mx2', bx.toFixed(1) + 'px'); card.style.setProperty('--my2', by.toFixed(1) + 'px');
+    raf = Math.hypot(tx - bx, ty - by) > .5 ? requestAnimationFrame(step) : (last = 0, 0);
+  };
+  card.addEventListener('pointerenter', e => { const r = card.getBoundingClientRect(); ax = bx = tx = e.clientX - r.left; ay = by = ty = e.clientY - r.top; });
+  card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (!raf) raf = requestAnimationFrame(step); });
 })();
 </script>
 </body>
