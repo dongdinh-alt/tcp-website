@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPartner - Đối tác tăng trưởng cho tổ chức giáo dục - Talent Connect Plus</title>
+<meta name="description" content="Talent Connect Plus đồng hành cùng tổ chức giáo dục xây thương hiệu mạnh, tăng trưởng tuyển sinh, kiện toàn quản trị và kết nối doanh nghiệp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* TCP Design System v2 - tokens + components (from themes/tcp-v2/preview.html) */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* Colors - TCP palette */
+  --canvas:#ffffff;
+  --surface-indigo:#f7f7fb;
+  --surface-subtle:#f8f8fa;
+  --primary-deep:#0b0b40;
+  --primary:#1f1f6d;
+  --primary-bright:#4f66fc;
+  --primary-bright-on-dark:#8091fd;
+  --primary-tint:#dfe7fb;
+  --primary-wash:#eef3ff;
+  --secondary:#f2552c;
+  --ink:#0d0f15;
+  --ink-secondary:#3b3e48;
+  --ink-muted:#686d7c;
+  --ink-subtle:#a3a6b0;
+  --hairline:#e8e8e8;
+  --border-strong:#b1b5c0;
+  --danger:#df3500;
+  --media-fill:#eeeff3;
+
+  /* Translucent */
+  --glass-light:rgba(255,255,255,.5);
+  --glass-button:rgba(255,255,255,.3);
+  --hairline-inverse:#ffffff3d;
+  --hairline-glass:#ffffff1f;   /* 12% white: borders of translucent glass surfaces on dark */
+  --ink-inverse-soft:#ffffffcc;
+  --scrim:rgba(13,15,21,.2);
+
+  /* Gradients */
+  --gradient-hero:linear-gradient(225deg,#4f66fc 0%,#8091fd 40%,#eef3ff 100%);
+  --gradient-twilight:linear-gradient(135deg,#1f1f6d 0%,#4f66fc 100%);
+  --gradient-rise:linear-gradient(135deg,#ebedff 0%,#8091fd 50%,#1f1f6d 100%);
+  --gradient-glass:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.04));
+  --gradient-fade-ink:linear-gradient(rgba(13,15,21,0),#0d0f15 80%,#0d0f15);
+
+  /* Shadows */
+  --shadow-card:rgba(0,0,0,0) 0 0 0 0,rgba(0,0,0,0) 0 0 0 0,rgba(13,15,21,.04) 0 4px 8px 0;
+  --shadow-menu:0 22px 40px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04);
+  --shadow-overlay:rgba(0,0,0,.35) 0 5px 15px 0;
+
+  /* Type */
+  --font-display:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* Radius */
+  --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-cta:32px;--r-full:9999px;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-size:18px;font-weight:500;line-height:24px;height:48px;padding:0 20px;border-radius:var(--r-cta);cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:opacity .15s,transform .15s,background .15s,border-color .15s,color .15s}
+.btn:hover,.btn.is-hover{transform:scale(1.03)}   /* every button lifts slightly on hover; press still shrinks it */
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
+.btn-primary{background:var(--gradient-twilight);color:#fff;border-color:transparent}
+.btn-primary:hover,.btn-primary.is-hover{filter:brightness(1.12)}
+.btn-secondary{background:var(--primary-wash);color:var(--primary);border-color:transparent}
+.btn-secondary:hover,.btn-secondary.is-hover{background:var(--primary-tint)}
+.btn-glass{background:var(--glass-button);color:var(--ink);border-color:#fff}
+.btn-glass:hover,.btn-glass.is-hover{background:rgba(255,255,255,.7)}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--border-strong)}
+.btn-outline:hover,.btn-outline.is-hover{border-color:var(--ink)}
+.btn-inv-primary{background:var(--scrim);color:#fff;border-color:#fff}
+.btn-inv-primary:hover,.btn-inv-primary.is-hover{background:rgba(13,15,21,.35)}
+.btn-inv-secondary{background:#fff;color:var(--ink);border-color:#fff}
+.btn-inv-secondary:hover{opacity:.9}
+.btn[disabled],.btn.is-disabled{background:var(--surface-indigo);color:var(--ink-subtle);border-color:var(--hairline);cursor:not-allowed;opacity:1;transform:none}
+.btn.is-focus{outline:2px solid var(--primary-bright);outline-offset:2px}
+.btn-md{height:40px;padding:0 16px;border-radius:var(--r-full);font-size:16px;font-weight:600;letter-spacing:-.04px;line-height:22px}
+.btn-sm{height:32px;padding:0 12px;border-radius:var(--r-full);font-size:14px;font-weight:600;line-height:20px}
+.btn-text{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:18px;font-weight:500;line-height:24px;color:var(--primary);transition:color .2s}
+.btn-text .arr{transition:transform .2s}
+.btn-text:hover,.btn-text.is-hover{color:var(--primary-bright)}
+.btn-text:hover .arr,.btn-text.is-hover .arr{transform:translateX(4px)}
+.btn-text.on-dark{color:#fff}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);background:#fff;color:var(--primary);cursor:pointer;transition:border-color .15s,background .15s}
+.icon-btn:hover,.icon-btn.is-hover{border-color:var(--ink-subtle)}
+.icon-btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--r-full);font-family:var(--font-display);font-size:13px;font-weight:600;line-height:16px;background:var(--glass-light);color:var(--ink-secondary);border:1px solid rgba(13,15,21,.08);white-space:nowrap}
+.tag-cool{background:var(--surface-indigo);border-color:var(--hairline)}
+.tag-wash{background:var(--primary-wash);color:var(--primary);border-color:transparent}
+.tag-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag-on-dark{background:rgba(255,255,255,.08);color:#fff;border-color:var(--hairline-glass)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:var(--r-full);font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:-.04px;color:var(--ink);background:#fff;border:1px solid var(--hairline);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover,.chip.is-hover{border-color:var(--ink)}
+.chip.is-selected{background:var(--primary-bright);color:#fff;border-color:var(--primary-bright)}
+.chip svg{width:14px;height:14px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:var(--r-full);font-family:var(--font-display);font-size:12px;font-weight:700;line-height:1}
+.badge-accent{background:var(--secondary);color:#fff}
+.badge-primary{background:var(--primary);color:#fff}
+.badge-neutral{background:var(--surface-indigo);color:var(--ink-secondary);box-shadow:inset 0 0 0 1px var(--hairline)}
+.badge-danger{background:#fff;color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.badge-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.field{display:flex;flex-direction:column;gap:8px;min-width:200px;flex:1}
+.field-label{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink)}
+.field-hint{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.field-error{font-size:13px;line-height:18px;color:var(--danger);font-weight:500}
+.text-field{height:48px;padding:0 16px;border:1px solid var(--hairline);border-radius:var(--r-lg);background:#fff;font-family:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.text-field::placeholder{color:var(--ink-muted)}
+.text-field:hover{border-color:var(--border-strong)}
+.text-field:focus,.text-field.is-focus{border-color:var(--primary-bright);box-shadow:0 0 0 1px var(--primary-bright)}
+.text-field.is-error{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+.text-field:disabled{background:var(--surface-indigo);color:var(--ink-subtle)}
+textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24px}
+.select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10' fill='none' stroke='%230d0f15' stroke-width='1.6'%3E%3Cpath d='m2 3.5 3 3 3-3'/%3E%3C/svg%3E") right 16px center no-repeat;padding-right:40px}
+.card{width:260px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:16px;transition:background-color .25s,border-color .2s,box-shadow .2s}
+.card:hover,.card.is-hover{background-color:rgba(255,255,255,.92);box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.card .img{height:140px;border-radius:var(--r-md);background:var(--gradient-hero)}
+.card h5{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.card p{font-size:16px;line-height:24px;color:var(--ink-muted)}
+.card.glass{background:rgba(255,255,255,.06);border-color:var(--hairline-glass)}
+.card.glass:hover,.card.glass.is-hover{background-color:rgba(255,255,255,.14)}
+.card.glass h5{color:#fff}
+.card.glass p{color:var(--ink-inverse-soft)}
+.card.glass .img{background:var(--gradient-twilight)}
+.use-case{display:flex;flex-direction:column;gap:16px;max-width:240px}
+.uc-icon{width:40px;height:40px;border-radius:50%;background:var(--primary-wash);color:var(--primary);border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background .2s,color .2s,border-color .2s}
+.uc-icon svg{width:20px;height:20px;stroke-width:1.8}
+.uc-icon.on-dark{background:rgba(255,255,255,.12);color:#fff;border-color:var(--hairline-glass)}
+.uc-icon.gray{background:var(--surface-subtle);color:var(--ink-secondary);border-color:var(--hairline)}
+.uc-icon.is-active{background:var(--secondary);color:#fff;border-color:transparent}
+.uc-title{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.uc-body{font-size:16px;line-height:24px;color:var(--ink-muted)}
+.stat-card{width:220px;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:24px;background:#fff}
+.stat-num{font-family:var(--font-display);font-size:48px;font-weight:600;letter-spacing:-1.29px;line-height:51px;color:var(--ink)}
+.stat-num em{font-style:normal;color:var(--primary-bright)}
+.stat-label{font-size:15px;line-height:22px;color:var(--ink-muted);margin-top:8px}
+.stat-card.bare{width:auto;background:none;border:0;border-radius:0;padding:0}
+.stat-row{display:flex;flex-wrap:wrap;gap:24px 0}
+.stat-row .stat-card.bare{padding:0 32px}
+.stat-row .stat-card.bare:first-child{padding-left:0}
+.stat-row .stat-card.bare + .stat-card.bare{border-left:1px solid var(--hairline)}
+.stat-card.bare.on-dark .stat-num{color:#fff}
+.stat-card.bare.on-dark .stat-num em{color:var(--primary-bright-on-dark)}
+.stat-card.bare.on-dark .stat-label{color:var(--ink-inverse-soft)}
+.stat-row .stat-card.bare.on-dark + .stat-card.bare.on-dark{border-left-color:var(--hairline-inverse)}
+.overline{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.6px;line-height:16px;text-transform:uppercase;color:var(--primary-bright)}   /* one overline style everywhere: 12/700/16, +0.6px, uppercase, Primary Bright */
+.img-card{--ease:cubic-bezier(.22,1,.36,1);position:relative;width:300px;height:400px;border-radius:var(--r-xl);overflow:hidden;background:var(--gradient-twilight);color:#fff;display:flex;align-items:flex-end;isolation:isolate;box-shadow:var(--shadow-card)}
+.img-card > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.img-card::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,64,0) 15%,rgba(11,11,64,.75) 50%,rgba(11,11,64,.95) 100%);transition:opacity .6s var(--ease)}
+.img-card:hover > img,.img-card.is-hover > img{transform:scale(1.06)}
+.ic-body{padding:24px;display:flex;flex-direction:column;gap:8px}
+.ic-eyebrow{font-family:var(--font-display);font-size:13px;font-weight:600;line-height:18px;color:var(--primary-bright-on-dark)}
+.ic-title{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-0.43px;line-height:27px}
+.ic-desc{font-size:15px;line-height:22px;color:var(--ink-inverse-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ic-cta{margin-top:12px}
+.course-card,.expert-card{width:280px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:12px 12px 16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.expert-card{width:240px}
+.course-card:hover,.course-card.is-hover,.expert-card:hover,.expert-card.is-hover{box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.cc-media{position:relative;height:160px;border-radius:var(--r-md);overflow:hidden;background:var(--gradient-hero)}
+.course-card .cc-media{height:auto;aspect-ratio:16/10}
+.expert-card .cc-media{height:auto;aspect-ratio:1/1;background:linear-gradient(180deg,#eef3ff 0%,#dfe7fb 100%)}
+.expert-card .cc-media::before{content:"";position:absolute;inset:0;z-index:0;background:var(--gradient-rise);opacity:0;transition:opacity .45s ease}
+.expert-card .cc-media img{position:relative;z-index:1}
+.expert-card:hover .cc-media::before,.expert-card.is-hover .cc-media::before{opacity:1}
+.cc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.expert-card .cc-media img{object-position:center top}
+.course-card:hover .cc-media img,.course-card.is-hover .cc-media img,.expert-card:hover .cc-media img,.expert-card.is-hover .cc-media img{transform:scale(1.06)}
+.cc-media .badge{position:absolute;top:10px;left:10px}
+.cc-body{display:flex;flex-direction:column;gap:4px;padding:4px 4px 0;flex:1}
+.cc-body .overline{margin-bottom:2px}
+.cc-title{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.2px;line-height:24px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.cc-sherpa{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--ink-secondary);margin-top:8px}
+.cc-sherpa b{font-weight:600;color:var(--ink)}
+.cc-meta{font-size:13px;line-height:18px;color:var(--ink-muted);display:flex;gap:8px;flex-wrap:wrap}
+.cc-meta i{color:var(--ink-subtle);font-style:normal}
+.cc-role{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.cc-meta i{display:none}
+.cc-meta span ~ span::before{content:'·';margin-right:8px;color:var(--ink-subtle)}
+.cc-price{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:28px;color:var(--ink);margin-top:auto;padding-top:12px;border-top:1px solid var(--hairline)}
+.cc-price s{font-size:14px;font-weight:500;color:var(--ink-muted);margin-left:6px;letter-spacing:0}
+.cc-meta{margin-bottom:12px}
+.cc-ctas{display:flex;gap:8px;padding:0 4px}
+.cc-ctas .btn-secondary{flex:1}
+.btn-round{width:40px;padding:0}
+.btn-round svg{width:18px;height:18px}
+.topic-tile{width:200px;display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);box-shadow:var(--shadow-card);transition:box-shadow .2s}
+.topic-tile b{font-family:var(--font-display);font-size:16px;font-weight:600;line-height:22px;color:var(--ink)}
+.topic-tile .tt-count{font-size:13px;line-height:18px;color:var(--ink-muted);margin-top:-8px}
+.topic-tile:hover,.topic-tile.is-hover{box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.topic-tile:hover .uc-icon,.topic-tile.is-hover .uc-icon{background:var(--secondary);color:#fff;border-color:transparent}
+.impact-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);overflow:hidden}
+.impact-stat{display:flex;flex-direction:column;gap:12px;padding:24px}
+.impact-stat + .impact-stat{border-left:1px solid var(--hairline)}
+.impact-stat .stat-num{color:var(--primary)}
+.impact-stat .stat-num i{font-style:normal;color:var(--primary)}
+.impact-stat .stat-label{margin-top:0}
+.t-card{display:flex;flex-direction:column;gap:32px;width:100%;max-width:760px;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:32px 32px 24px;box-shadow:var(--shadow-card);margin:0}
+/* homepage quote card: square photo on the left, quote (italic) and person on the right */
+.t-track .t-card{flex-direction:row;align-items:stretch;gap:32px;min-height:300px;padding:0 32px 0 0;overflow:hidden;border:0}   /* no outline: the photo runs to the card edge with nothing framing it */
+.t-photo{flex:none;width:300px;align-self:stretch;overflow:hidden}
+.t-photo:has(.t-ini){background:var(--gradient-twilight)}   /* flush with the card's top, bottom and left edge; the card is at least as tall as it is wide */
+.t-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.42)}
+.t-photo img[src^="Testimonials/"]{transform:none}   /* local stock portraits are full square photos, not circle cut-outs */   /* the source photos are circular cut-outs: zooming by √2 crops to the square inside the circle */
+.t-photo .t-ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:72px;font-weight:700;color:#fff}
+.t-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding:32px 0 16px}
+.t-track .t-card blockquote{font-style:italic;font-weight:400}
+.t-main .t-who{padding:16px 0 4px}
+.t-card blockquote{font-family:var(--font-display);font-size:19px;font-weight:500;line-height:29px;letter-spacing:-.2px;color:var(--ink-secondary);text-wrap:pretty}
+.t-card blockquote::before{content:'“'}
+.t-card blockquote::after{content:'”'}
+.t-who{display:flex;align-items:center;gap:16px;margin-top:auto;padding:20px 8px;border-top:1px solid var(--hairline)}
+.t-who img,.t-who .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:var(--gradient-hero);border:2px solid var(--secondary)}
+.t-person{flex:1;min-width:0}
+.t-person b{display:block;font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.2px;line-height:24px;color:var(--primary)}
+.t-person span{display:block;font-size:15px;font-weight:500;line-height:22px;color:var(--ink-muted)}
+.t-meta{text-align:right;flex:none;max-width:45%}
+.t-meta b{display:block;font-family:var(--font-display);font-size:15px;font-weight:500;line-height:21px;color:var(--ink)}
+.t-meta span{display:block;font-size:15px;font-weight:500;line-height:22px;color:var(--ink-muted)}
+.form-card{width:380px;background:#fff;border-radius:var(--r-xl);padding:24px;box-shadow:var(--shadow-overlay);display:flex;flex-direction:column;gap:16px}
+.form-card .field{min-width:0}
+.req{color:var(--secondary)}
+.form-card .btn{width:100%}
+.form-note{font-size:12px;line-height:18px;color:var(--ink-muted);text-align:center}
+.mega-label{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:19px;color:var(--ink);margin:0 12px 6px}
+.mega-link{display:block;font-family:var(--font-display);font-size:16px;font-weight:500;line-height:24px;color:var(--ink);padding:8px 12px;border-radius:var(--r-sm)}
+.mega-link:hover,.mega-link.is-hover{background:var(--surface-indigo)}
+.mega-link small{display:block;font-size:13px;line-height:18px;color:var(--ink-muted);font-weight:400}
+.cta-band{width:100%;border-radius:32px;background:var(--gradient-twilight);padding:56px 32px;text-align:center;color:#fff}
+.cta-band h4{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:39px}
+.cta-band p{font-size:18px;line-height:26px;color:var(--ink-inverse-soft);margin:14px auto 0;max-width:460px}
+.cta-band .row{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.has-pattern{position:relative;overflow:hidden}
+.has-pattern > *:not(.tri-canvas){position:relative;z-index:1}
+.tri-canvas{position:absolute;inset:0;pointer-events:none;z-index:0}
+
+/* Page layout - stacked section sheets */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-body);background:var(--primary-deep);color:var(--ink-secondary);font-size:18px;line-height:28px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{display:block;max-width:100%}
+::selection{background:rgba(79,102,252,.18);color:var(--ink)}
+:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
+.text-field:focus-visible{outline:none}   /* fields show focus with their own border ring; no second outline */
+.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-full);font-weight:600;font-size:14px}
+.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ── HEADER: a floating solid white pill at all times ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;pointer-events:none}
+.nav-row{position:relative;pointer-events:auto;height:64px;display:flex;align-items:center;gap:20px;border:1px solid transparent;border-radius:var(--r-full);transition:max-width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1),padding .45s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s,border-color .3s}
+/* the row has the pill's exact geometry at the top too, so scrolling only fades the pill in behind the same items */
+.nav .nav-row{max-width:1200px;height:56px;margin-top:12px;padding:0 8px 0 20px}
+.nav.scrolled .nav-row{background:#fff;border-color:#fff;box-shadow:0 4px 11px rgba(11,11,64,.12),0 1px 2px rgba(11,11,64,.06)}
+.nav-logo .logo,.nav-link,.nav-icon,.nav-lang{transition:color .3s,background .2s}
+.nav:not(.scrolled):not(.open):not(.closing) .nav-logo .logo,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .nav-link,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .dd > .nav-link,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-icon,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-lang{color:var(--ink)}
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .nav-link:hover,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-links > .dd > .nav-link:hover,
+.nav:not(.scrolled):not(.open):not(.closing) .dd.open > .nav-link,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-icon:hover,
+.nav:not(.scrolled):not(.open):not(.closing) .nav-lang:hover{background:rgba(13,15,21,.06)}
+.nav-logo{flex:none}
+.nav-logo .logo{height:30px;width:auto;color:var(--primary);display:block}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-link{font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:-.04px;line-height:22px;color:var(--ink);padding:7px 14px;border-radius:var(--r-full);display:inline-flex;align-items:center;gap:4px;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s}
+.nav-link:hover,.dd.open > .nav-link{background:rgba(13,15,21,.06)}
+.nav-link svg{transition:transform .2s}
+/* dropdown panels hang from the whole header row, so they match its width */
+.dd{position:static}
+.dd.open > .nav-link svg{transform:rotate(180deg)}
+.dd-panel{position:absolute;top:calc(100% + 10px);left:0;right:0;display:grid;gap:20px;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow-menu);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd.open .dd-panel{opacity:1;visibility:visible;transform:none}
+/* tabbed mega menus are narrower than the nav and centred under it */
+.dd-panel.mega-tabs{left:50%;right:auto;width:min(880px,100%);transform:translate(-50%,-6px)}
+.dd.open .dd-panel.mega-tabs{transform:translate(-50%,0)}
+.dd-panel.mega-sm{width:min(600px,100%);grid-template-columns:260px minmax(0,1fr)}
+/* Training: pillar tabs on the left; hovering a tab shows that pillar's courses on the right */
+.mega-tabs{grid-template-columns:360px minmax(0,1fr);gap:0;padding:12px}
+.mt-tabs{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:2px;padding-right:12px;border-right:1px solid var(--hairline)}
+.mt-tab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;white-space:nowrap;border:0;border-radius:var(--r-md);background:none;text-align:left;font-family:var(--font-display);font-size:15px;font-weight:600;line-height:21px;color:var(--primary);cursor:pointer;transition:background .15s,color .15s}
+.mt-tab small{display:block;font-family:var(--font-body);font-size:12px;font-weight:500;line-height:17px;color:var(--ink-muted);margin-top:2px}
+.mt-tab svg{flex:none;color:var(--ink-subtle);transition:transform .2s,color .2s}
+.mt-tab.is-active{background:var(--surface-indigo);color:var(--primary)}
+.mt-tab.is-active svg{color:var(--primary);transform:translateX(2px)}
+.mt-all{margin:8px 12px 4px;padding-top:12px;border-top:1px solid var(--hairline);font-size:15px}
+.mt-pane{grid-column:2;grid-row:1;display:none;grid-template-columns:1fr;align-content:start;gap:2px;padding:4px 8px 4px 20px}
+.mt-pane.is-active{display:grid;animation:mtIn .25s ease both}
+.mt-pane .mega-label{display:none}
+@keyframes mtIn{from{opacity:0;transform:translateX(6px)}}
+.mega-link{font-size:15px;line-height:21px}
+.nav-m-extra{display:none}
+.m-stack{display:none}
+.nav-tools{display:flex;align-items:center;gap:4px;flex:none}
+.nav-icon{position:relative;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:none;border:0;cursor:pointer;transition:background .2s}
+.nav-icon[hidden]{display:none}   /* cart is hidden for now */
+.nav-icon:hover{background:rgba(13,15,21,.06)}
+.nav-lang{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--ink);padding:8px 12px;border-radius:var(--r-full)}
+.nav-lang:hover{background:rgba(13,15,21,.06)}
+.nav-cta{margin-left:8px}
+.nav-burger{display:none}
+.nav-burger span{display:inline-flex}
+.nav-burger .i-close,.nav.open .nav-burger .i-menu{display:none}
+.nav.open .nav-burger .i-close{display:inline-flex}
+.cart-count{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-full);background:var(--secondary);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.cart-count[hidden]{display:none}
+.bump .cart-count{animation:bump .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{50%{transform:scale(1.35)}}
+
+/* ── SECTION SHEETS: bottom-only 32px radius, each overlaps the next ── */
+/* equal visible space above and below every section. Each sheet tucks 32px under the one above, so its top padding carries that extra 32px */
+.sheet{--pad:72px;position:relative;border-radius:0 0 32px 32px;padding:calc(var(--pad) + 32px) 0 var(--pad);margin-top:-32px}
+.sheet.white{background:var(--canvas)}
+.sheet.indigo{background:var(--surface-indigo)}
+.sheet.deep{background:var(--primary-deep);color:var(--ink-inverse-soft)}
+.sheet.wash{background:var(--primary-wash)}
+.sheet.haze{background:var(--gradient-hero)}
+.sheet.twilight{background:var(--gradient-twilight);color:var(--ink-inverse-soft)}
+.sheet.impact{background:radial-gradient(ellipse 34% 90% at 0% 50%,rgba(79,102,252,.75),rgba(79,102,252,0) 100%),radial-gradient(ellipse 34% 90% at 100% 50%,rgba(79,102,252,.75),rgba(79,102,252,0) 100%),var(--primary)}   /* Primary band with a soft Primary Bright glow on each side; white type */
+.s-gap{padding-top:120px}
+
+.s-head{display:flex;flex-direction:column;gap:8px;max-width:760px;margin-bottom:44px}
+.s-head.center{text-align:center;margin-left:auto;margin-right:auto}
+.eyebrow{font-family:var(--font-display);font-size:20px;font-weight:500;line-height:28px;color:var(--ink-muted)}
+.s-title{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:43px;color:var(--ink);text-wrap:balance}
+.s-head.on-dark .eyebrow{color:var(--primary-bright-on-dark)}
+.s-head.on-dark .s-title{color:#fff}
+.s-desc{font-size:18px;line-height:28px;color:var(--ink-muted);margin-top:4px;max-width:620px;text-wrap:balance}
+.s-head.center .s-desc{margin-left:auto;margin-right:auto}
+.s-head.on-dark .s-desc{color:var(--ink-inverse-soft)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
+.head-row .s-head{margin-bottom:0}
+.arrows{display:flex;gap:8px;flex:none}
+.lead{font-size:18px;line-height:28px;margin-top:-32px;margin-bottom:32px;max-width:560px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.center-cta{display:flex;justify-content:center;margin-top:48px}
+.btn svg{flex:none}
+
+/* ── HERO ── */
+/* banner size: desktop 2:1 (1440×720, art 2880×1440), mobile 9:16 (375×667, art 1080×1920); always 600–800px tall */
+.hero{height:clamp(600px,50vw,800px);padding:0;margin-top:0;overflow:hidden;background:#000;color:var(--ink)}
+/* no z-index here: the slides must not form their own layer, or the pattern canvas (z 1) ends up under the photos */
+.hero > .hero-slides{position:absolute;inset:0;z-index:auto}
+.hero > .tri-canvas{z-index:1}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s ease,visibility 1s}
+.slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* black fades along the top and bottom edges of the photo; the copy sits in its own white card */
+.slide::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 100%)}
+.slide-copy{position:relative;z-index:2;width:100%;padding-top:96px;padding-bottom:48px}
+/* the copy sits in a white card in the bottom-left corner over the clear photo; the prev/next arrows sit in the bottom-right corner */
+.hero .slide{align-items:flex-end}
+.hero-arrows{margin-left:auto}
+.hero .hero-btn{background:var(--canvas);border-color:var(--canvas);color:var(--primary);-webkit-backdrop-filter:none;backdrop-filter:none}   /* solid white, same as the card */
+.hero .hero-btn:hover{background:var(--canvas);border-color:var(--ink-subtle)}
+.slide-card{position:relative;width:500px;padding:32px;border-radius:24px;background:var(--canvas);box-shadow:0 24px 60px rgba(11,11,64,.16),0 2px 8px rgba(11,11,64,.06)}   /* solid Canvas card */
+.slide-card{isolation:isolate;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}   /* own compositing layer, so the blurred backdrop does not flicker while a button inside animates on hover */
+/* the slide tabs are gone from view; they stay in the page (clipped) because their progress bars time the autoplay */
+.hero-tabs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.slide-copy h1,.slide-copy h2{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-0.9px;line-height:41px;color:var(--ink);max-width:720px;text-wrap:balance}
+@media(min-width:1024px){   /* the copy stays in the left third of the frame, over the gray */
+  .hero .slide-copy p{font-size:16px;line-height:25px;margin-top:16px;max-width:none;text-wrap:pretty}   /* lines run the full card width (balance was shortening them) */
+  .hero .stat-row.hero-stats{flex-wrap:nowrap;margin-top:24px}
+  .hero .stat-row.hero-stats .stat-card.bare{padding:0 20px}
+  .hero .stat-row.hero-stats .stat-card.bare:first-child{padding-left:0}
+  .hero .hero-stats .stat-label{font-size:13px;line-height:18px;color:var(--ink-secondary)}   /* darker than Ink Muted so it reads on the glass card */
+  .hero .hero-ctas{margin-top:28px}
+}
+.slide-copy p{font-size:18px;line-height:28px;color:var(--ink-secondary);margin-top:20px;max-width:560px;text-wrap:balance}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.slide-card > *{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.slide.is-active .slide-card > *{opacity:1;transform:none}
+.slide.is-active .slide-card > :nth-child(2){transition-delay:.12s}
+.slide.is-active .slide-card > :nth-child(3){transition-delay:.24s}
+.hero-stats{margin-top:32px}
+.hero-stats .stat-num{font-size:28px;line-height:33px;letter-spacing:-0.7px}
+.hero-stats .stat-label{font-size:14px;line-height:20px;margin-top:4px}
+.hero > .hero-ctrl{position:absolute;left:0;right:0;bottom:48px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero-tabs{display:flex;gap:20px;flex:1;max-width:760px}
+.hero-tab{flex:1;display:flex;flex-direction:column;gap:12px;text-align:left;background:none;border:0;padding:8px 0;cursor:pointer;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-muted);transition:color .2s}
+.hero-tab:hover,.hero-tab.is-active{color:var(--ink)}
+.hero-tab .bar{display:block;height:3px;border-radius:var(--r-full);background:rgba(13,15,21,.1);overflow:hidden}
+.hero-tab .bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:inherit}
+.hero-tab.is-active .bar i{animation:heroFill var(--dur,6s) linear forwards}
+.hero.paused .hero-tab.is-active .bar i{animation-play-state:paused}
+.hero.still .hero-tab.is-active .bar i{animation:none;width:100%}
+@keyframes heroFill{to{width:100%}}
+.hero-arrows{display:flex;gap:8px}
+.hero-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid var(--hairline);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.hero-btn:hover{background:#fff;border-color:var(--ink-subtle)}
+
+/* ── LOGOS ── */
+.logos-label{text-align:center;font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--ink-muted);margin-bottom:32px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee + .marquee{margin-top:24px}
+.marquee-track{display:flex;align-items:center;gap:80px;width:max-content;padding-right:80px;animation:marquee 110s linear infinite}
+.marquee-track.rev{animation-direction:reverse}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track img{height:calc(var(--h) * 1.2);width:auto;transition:filter .3s,opacity .3s}
+.marquee-track img:hover{filter:none;opacity:1}
+.sol-logos{margin-bottom:72px}
+.sol-logos .logos-title{text-align:center;margin-bottom:40px}   /* same large heading as the section titles */
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ── CARDS IN LAYOUT ── */
+.grid-3 .img-card{width:auto;height:460px}
+/* scroll rows clip everything outside their box, so they carry room for the hover lift shadow (0 12px 32px) */
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px 24px 56px;margin:-24px -24px -56px;scroll-padding:0 24px}
+.track::-webkit-scrollbar{display:none}
+.track > *{scroll-snap-align:start;flex:none}
+/* C-Sherpa: full-bleed endless row; the fade lives only in the outer gutters, so cards inside the content column are never dimmed */
+.sherpa-sheet{overflow-x:clip}
+/* rounded top too: it sits above the programmes sheet (beats the stacking set in JS), so its top corners show over the white */
+.sherpa-sheet{border-radius:32px;z-index:50!important;padding-top:var(--pad)}   /* its top is not tucked under the sheet above, so no extra 32px */
+.programs{border-radius:0;background:var(--surface-indigo)}
+.sherpa-sheet{background:var(--canvas)}
+.loop-track{--edge:max(24px,calc((100vw - 1192px) / 2));margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:var(--edge);padding-right:var(--edge);scroll-padding-left:var(--edge);
+  --fade:min(var(--edge),160px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%)}
+.sherpa-sheet .expert-card{width:calc((min(100vw - 48px,1192px) - 48px) / 3)}
+.cc-media.photo{aspect-ratio:4/3}
+.cc-media.photo::before{display:none}
+/* C-Sherpa card: full-bleed photo, name and title on a frosted plate inside the photo */
+.sherpa-sheet .expert-card{position:relative;padding:0;gap:0;border:0;background:none;overflow:hidden}
+.sherpa-sheet .expert-card .cc-media.photo{border-radius:var(--r-xl)}
+/* orange north-east arrow in the bottom-right corner, level with the name plate; nudges up-right on hover */
+.sherpa-sheet .expert-card .cc-go{position:absolute;right:12px;bottom:25px;z-index:2;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);color:#fff;box-shadow:0 6px 18px rgba(242,85,44,.35);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sherpa-sheet .expert-card:hover .cc-go{transform:translate(2px,-2px)}
+.sherpa-sheet .expert-card .cc-body{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 76px);padding:10px 16px 12px;gap:2px;border-radius:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 6px 18px rgba(11,11,64,.14)}
+.expert-card .cc-media.photo img{object-position:center 30%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-24px 0 40px}
+.course-grid .course-card{width:auto}
+.course-grid .cc-media{height:auto;aspect-ratio:16/10}
+.course-card[hidden]{display:none}
+.cc-price s{font-size:14px;font-weight:500;color:var(--ink-muted);margin-left:6px;letter-spacing:0}
+/* testimonials: centre-focused carousel. The track runs full-bleed; the centred card is solid, its neighbours fade out towards the screen edges (100% at the focused card, 0% at the edge) */
+.sheet.quotes{overflow-x:clip}
+.t-track{--tw:880px;position:relative;scroll-snap-type:x mandatory;margin:-24px calc(50% - 50vw) -56px;padding:24px calc(50vw - var(--tw) / 2) 56px;scroll-padding:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(50% - var(--tw) / 2),#000 calc(50% + var(--tw) / 2),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 calc(50% - var(--tw) / 2),#000 calc(50% + var(--tw) / 2),transparent 100%)}
+.t-who .t-ini{display:inline-flex;align-items:center;justify-content:center;background:var(--gradient-twilight);color:#fff;font-family:var(--font-display);font-size:20px;font-weight:700}
+.t-meta{max-width:42%}
+.t-track .t-card{width:var(--tw);max-width:none;flex:none;scroll-snap-align:center;transform:scale(.94);cursor:pointer;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.t-track .t-card.is-center{opacity:1;transform:none;cursor:default;box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+@media(prefers-reduced-motion:reduce){.btn:hover,.btn.is-hover{transform:none}.t-track .t-card{transition:none}}
+/* arrows sit on the left and right edges of the focused card, vertically centred */
+.t-stage{position:relative;--tw:880px}
+.t-arrow{position:absolute;top:calc(50% - 16px);z-index:2;width:48px;height:48px;transform:translate(-50%,-50%);box-shadow:0 6px 16px rgba(13,15,21,.1)}
+.t-arrow.prev{left:calc(50% - var(--tw) / 2)}
+.t-arrow.next{left:calc(50% + var(--tw) / 2)}
+.t-arrow:disabled{opacity:0;pointer-events:none}
+
+/* ── IMPACT (Primary Deep) ── */
+.why-card{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card)}
+.why-card h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;color:var(--ink);letter-spacing:-.2px}
+.why-card p{font-size:16px;line-height:24px;color:var(--ink-muted)}
+
+
+/* "why TCP": centred columns, each led by a square photo */
+.why-grid{gap:40px}
+.why-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.why-icon{width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.why-svg{width:144px;height:144px;overflow:visible}
+.why-svg *{transform-box:fill-box;transform-origin:center}
+/* looping motion: slow and small so three run side by side calmly */
+.a-float{animation:aFloat 4s ease-in-out infinite}
+.a-star{animation:aTwinkle 2.4s ease-in-out infinite}
+.a-s2{animation-delay:-.8s}.a-s3{animation-delay:-1.6s}
+.a-card{animation:aFloat 3.6s ease-in-out infinite}
+.a-c2{animation-delay:-1.2s}.a-c3{animation-delay:-2.4s}
+.a-gear{animation:aSpin 6s linear infinite}
+.a-bar{transform-origin:bottom;animation:aGrow 3.2s ease-in-out infinite}
+.a-b2{animation-delay:-.6s}.a-b3{animation-delay:-1.2s}
+.a-arrow{stroke-dasharray:110;animation:aDraw 3.2s ease-in-out infinite}
+.a-head{animation:aHead 3.2s ease-in-out infinite}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@keyframes aFloat{50%{transform:translateY(-5px)}}
+@keyframes aPulse{50%{transform:scale(1.15)}}
+@keyframes aTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.22) rotate(12deg)}}
+@keyframes aGrow{0%,100%{transform:scaleY(.62)}50%{transform:scaleY(1)}}
+@keyframes aDraw{0%{stroke-dashoffset:110}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-110}}
+@keyframes aHead{0%,35%{opacity:0}45%,80%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.why-svg *{animation:none!important}.a-arrow{stroke-dashoffset:0}.a-head{opacity:1}}
+.why-item .uc-title{font-size:22px;line-height:28px;letter-spacing:-.3px;max-width:320px}
+.why-item .uc-body{max-width:340px}
+.impact.twilight .why-item .uc-title{color:#fff}
+.impact.twilight .why-item .uc-body{color:var(--ink-inverse-soft)}
+.impact.twilight .impact-row{box-shadow:0 24px 60px rgba(11,11,64,.25)}
+/* Programmes by pillar: large course card (2/3) + pillar accordion (1/3) */
+.pg-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.pg-card{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:20px;transition:opacity .25s}
+.pg-card.swap{opacity:0}
+.pg-card[hidden]{display:none}
+.pg-media{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--gradient-hero)}
+.pg-media img{width:100%;height:100%;object-fit:cover}
+.pg-body{padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.pg-title{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.53px;line-height:33px;color:var(--ink);text-wrap:balance}
+.pg-sub{font-family:var(--font-display);font-size:18px;font-weight:500;line-height:26px;color:var(--primary)}
+.pg-desc{font-size:16px;line-height:26px;color:var(--ink-muted);max-width:640px;margin-top:4px}
+.pg-facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin-top:12px;padding-top:16px;border-top:1px solid var(--hairline)}
+.pg-facts li{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pg-facts span{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.pg-facts b{font-family:var(--font-display);font-size:15px;font-weight:600;line-height:21px;color:var(--ink)}
+.pg-ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pg-acc{display:flex;flex-direction:column;gap:12px}
+.pg-item{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.pg-item.open{border-color:var(--primary-tint);box-shadow:var(--shadow-card)}
+.pg-head{width:100%;display:flex;align-items:center;gap:12px;padding:16px 16px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--font-display);color:var(--ink)}
+.pg-num{font-size:12px;font-weight:700;color:var(--primary-bright);letter-spacing:.4px;flex:none}
+.pg-name{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-name small{display:block;font-family:var(--font-body);font-size:12px;font-weight:500;line-height:18px;color:var(--ink-muted);margin-top:2px}
+.pg-head svg{flex:none;color:var(--ink-muted);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.pg-item.open .pg-head svg{transform:rotate(180deg)}
+.pg-list{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1)}
+.pg-item.open .pg-list{grid-template-rows:1fr}
+.pg-list > div{overflow:hidden;display:flex;flex-direction:column;padding:0 6px}
+.pg-item.open .pg-list > div{padding-bottom:12px}
+.pg-course{position:relative;display:block;width:100%;text-align:left;background:none;border:0;border-radius:var(--r-md);padding:9px 8px 9px 12px;cursor:pointer;font-family:var(--font-display);font-size:13px;letter-spacing:-.1px;font-weight:600;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-secondary);transition:background .2s,color .2s}
+.pg-course small{display:block;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-body);font-size:12px;font-weight:400;line-height:18px;color:var(--ink-muted);margin-top:2px}
+.pg-course:hover{background:var(--surface-indigo);color:var(--ink)}
+.pg-course.is-active{background:var(--primary-wash);color:var(--primary)}
+.pg-course.is-active::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--primary-bright)}
+/* compact: the whole section fits one laptop viewport. Photo beside the copy, tighter type and accordion rows */
+.programs .s-head{margin-bottom:32px}
+.pg-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:28px;padding:16px}
+.pg-card .pg-media{aspect-ratio:auto;height:100%;min-height:300px}
+.pg-card .pg-body{padding:12px 16px 12px 0;gap:6px}
+.pg-title{font-size:22px;line-height:27px;letter-spacing:-0.42px}
+.pg-sub{font-size:16px;line-height:22px}
+.pg-desc{font-size:15px;line-height:23px;margin-top:2px}
+.pg-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:8px;padding-top:12px}
+.pg-ctas{margin-top:12px}
+.pg-acc{gap:8px}
+.pg-head{padding:14px 18px}
+.pg-course{padding:10px 12px 10px 14px}
+.pg-course small{display:none}   /* the subtitle already shows on the card */
+.pg-course.is-active::before{top:10px;bottom:10px}
+.pg-item.open .pg-list > div{padding-bottom:10px}
+/* desktop: one big card. Pillar menu on the left, course detail on the right, split by a hairline divider */
+@media(min-width:992px){
+  .pg-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;align-items:stretch;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);box-shadow:var(--shadow-card);overflow:hidden}
+  .pg-acc{order:-1;gap:0;padding:8px;border-right:1px solid var(--hairline)}
+  .pg-item,.pg-item.open{border:0;border-radius:0;box-shadow:none;background:none}
+  .pg-item + .pg-item{border-top:1px solid var(--hairline)}
+  .pg-card{display:flex;flex-direction:column;gap:24px;padding:36px;border:0;border-radius:0;box-shadow:none;align-self:start}   /* vertical: copy on top, photo below */
+  .pg-card .pg-body{padding:0}
+  .pg-card .pg-media{order:2;aspect-ratio:21/9;height:auto;min-height:0}
+  .pg-card .pg-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pg-card .pg-desc{max-width:none}   /* copy runs the full width of the column */
+  .pg-card .pg-ctas{justify-content:flex-end}
+  .pg-course{white-space:normal;overflow:visible;font-size:15px;line-height:21px}   /* full course names, no ellipsis */
+  .pg-name{white-space:normal;overflow:visible;font-size:16px;line-height:22px}
+}
+@media(prefers-reduced-motion:reduce){.pg-card,.pg-list,.pg-head svg{transition:none}}
+
+/* Content cards (design system) in page grids: Solutions (glass on Primary Deep) and Content Hub (light) */
+.card-grid .card{width:auto}
+.card-grid .card .img{position:relative;height:auto;aspect-ratio:16/10;overflow:hidden}
+.card-grid .card .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.card-grid .card:hover .img img{transform:scale(1.06)}
+.card-grid .card h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.card-grid .card.glass h3{color:#fff}
+.card-grid .card .btn-text{margin-top:auto}
+.sol-grid .card.glass:hover{border-color:rgba(255,255,255,.4)}
+/* Solutions cards: centred text and link under the full-width photo */
+.sol-grid .card{text-align:center;align-items:center}
+.sol-grid .card .img{align-self:stretch}
+.sol-grid .card p{max-width:320px}
+.sol-grid .card h3{font-size:22px;line-height:27px;letter-spacing:-0.34px}
+.sol-sheet{background:var(--canvas);overflow:hidden;color:var(--ink-secondary)}
+.sol-sheet > .wrap{position:relative;z-index:1}
+.sol-grid{align-items:stretch}
+.s-head.on-dark .s-title{color:#fff}
+/* Use-case columns (Solutions) */
+.uc-grid{gap:48px}
+.uc-grid .use-case{max-width:none}
+.uc-grid .uc-title{font-size:24px;line-height:30px;letter-spacing:-.3px}
+.uc-grid .btn-text{margin-top:auto;font-size:17px}
+/* Impact stat row: 5 cells, hairline gaps so any wrap keeps clean dividers */
+.impact .impact-row{margin-top:48px;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--hairline);border-color:var(--hairline);box-shadow:var(--shadow-card)}
+.impact-stat{background:#fff;padding:28px 24px}
+.impact-stat + .impact-stat{border-left:0}
+.impact-stat .stat-num{font-variant-numeric:tabular-nums}
+.why-grid[hidden]{display:none}
+/* bare stats on the twilight band: no card, white numbers, thin dividers */
+.impact .impact-row.bare{margin-top:0;background:none;border:0;border-radius:0;box-shadow:none;gap:0}
+.impact-row.bare .impact-stat{background:none;padding:0 24px;gap:6px;text-align:center;align-items:center}
+.impact-row.bare .impact-stat + .impact-stat{border-left:1px solid var(--hairline-inverse)}
+.impact-row.bare .uc-icon{display:none}
+.impact-row.bare .stat-num{color:#fff}
+.impact-row.bare .stat-num i{color:var(--secondary)}
+.impact-row.bare .stat-label{color:var(--ink-inverse-soft)}
+
+/* ── ENTERPRISE / BOOK ── */
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:28px;margin-top:-16px}
+.feature-list li{display:flex;gap:16px;align-items:flex-start}
+.feature-list h3{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:28px;color:var(--ink)}
+.feature-list p{font-size:16px;line-height:24px;color:var(--ink-muted);margin-top:4px}
+.framed{position:relative;border-radius:var(--r-xl);padding:12px;background:var(--gradient-hero)}
+.framed img{border-radius:var(--r-lg);width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* ── BOOK: full-width light grey sheet; the book scales up slightly on hover ── */
+.book-sheet{background:var(--canvas);overflow-x:clip}
+/* white sheets that follow another white sheet: the 32px tuck is all the top padding they need, so the gap above equals the one below (the previous sheet's bottom padding) */
+.sheet.book-sheet,.sheet.cta-sheet,#tri-thuc.sheet{padding-top:32px}
+/* Impact band runs square: no rounded corners of its own, and the book sheet above meets it with a straight edge */
+.sheet.impact,.sheet.book-sheet{border-radius:0}
+.book-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:56px 0 56px 56px;border-radius:32px;background:linear-gradient(120deg,#f8f8fa 0%,#eceef3 55%,#dfe2ea 100%)}   /* a gray band on the white sheet: soft gradient from light gray (left) to a deeper cool gray (right) */
+.book-copy{position:relative;z-index:2}
+/* scroll trigger: the two phrases take their colour one after the other once the heading is in view */
+.book-copy .tint{transition:color .9s cubic-bezier(.22,1,.36,1)}
+.book-copy .tint-b{transition-delay:.45s}
+.book-copy.lit .tint-a{color:var(--primary)}
+.book-copy.lit .tint-b{color:var(--secondary)}
+.book-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.book-badge{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:var(--r-full);background:rgba(242,85,44,.1);font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1;text-transform:uppercase;color:var(--secondary)}
+.book-badge.sold{background:#fff;letter-spacing:0;text-transform:none;font-size:13px;font-weight:500;color:var(--ink-muted)}
+.book-badge.sold b{font-weight:700;color:var(--ink)}
+.book-price{margin-top:24px;font-family:var(--font-display);font-size:26px;font-weight:700;line-height:31px;letter-spacing:-0.69px;color:var(--primary)}
+.book-price + .hero-ctas{margin-top:24px}
+.book-copy .nowrap{white-space:nowrap}
+.book-copy h2{font-family:var(--font-display);font-size:40px;font-weight:600;letter-spacing:-1px;line-height:48px;color:var(--ink);text-wrap:balance}
+.book-lines{margin-top:12px;font-family:var(--font-display);font-size:22px;font-weight:600;line-height:30px;letter-spacing:-.3px;color:var(--ink-secondary)}   /* the two story lines sit under the heading, one per line */
+.book-art{position:relative;display:flex;align-items:center}
+.book-art img{position:relative;z-index:2;width:120%;max-width:none;height:auto;margin:-40px 0 0 -10%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.book-panel:hover .book-art img{transform:scale(1.05)}
+
+/* ── CTA BAND (design system) under the book ── */
+.cta-band{padding:72px 32px;background:var(--gradient-twilight)}   /* Indigo Twilight band */
+.cta-band p{color:#fff}
+.cta-band h2{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:43px;max-width:760px;margin:0 auto;text-wrap:balance}
+.cta-band p{max-width:560px}
+.contact .s-title .hl{color:var(--secondary)}
+/* left-aligned copy, TCP symbol on the right */
+.cta-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding:72px 80px;text-align:left}
+.cta-band h2{margin:0}
+.cta-band p{margin:14px 0 0}
+.cta-band .row{justify-content:flex-start}
+.cta-mark{width:320px;height:auto;overflow:visible}
+/* build on scroll: the three triangles rise one after another, then the orange dot runs in diagonally from below and settles */
+.cta-mark .tri,.cta-mark .dot{opacity:0}
+.cta-mark .tri{transform:translateY(120px);transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.cta-mark .tri:nth-of-type(2){transition-delay:.18s}
+.cta-mark .tri:nth-of-type(4){transition-delay:.36s}
+.cta-mark .dot{transform:translate(-150px,260px);transition:transform 1s cubic-bezier(.22,1,.36,1) .85s,opacity .25s ease .85s}
+.cta-mark.play .tri,.cta-mark.play .dot{opacity:1;transform:none}
+/* hover (once the build has finished): the whole mark scales up a little */
+.cta-mark.settled{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cta-band:hover .cta-mark.settled{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.cta-band:hover .cta-mark.settled{transform:none}}
+
+/* ── CONTACT (Indigo Twilight) ── */
+.contact{align-items:center;justify-content:center;grid-template-columns:minmax(0,500px) minmax(0,640px);gap:48px}
+.contact .lead{color:var(--ink-inverse-soft)}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:16px}
+.contact-list li{display:flex;align-items:center;gap:14px;font-size:16px;line-height:24px;color:#fff;overflow-wrap:anywhere}
+.socials{--bg:var(--primary-deep);display:flex;gap:8px;margin-top:32px;flex-wrap:wrap}
+.socials a{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.12);border:1px solid var(--hairline-glass);transition:background .2s}
+.socials a:hover{background:rgba(255,255,255,.24)}
+.socials svg{width:16px;height:16px}
+.contact .form-card{width:100%;max-width:640px;padding:32px;color:var(--ink-secondary)}
+/* contact: social proof and compact contact chips on the left; form with a header on the right */
+/* the copy stays in view while the taller form scrolls past */
+#ket-noi{overflow:clip}   /* overflow:hidden would stop sticky; clip still crops the pattern */
+.contact-copy{position:sticky;top:112px;align-self:start}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}   /* two short fields per row keeps the form shorter */
+.contact-copy .lead{margin-bottom:28px;max-width:400px;text-wrap:balance}
+.proof p{white-space:nowrap}   /* two lines, split by the <br> */
+.proof{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r-xl);background:rgba(255,255,255,.08);border:1px solid var(--hairline-glass)}
+.avatars{display:flex;flex:none}
+.avatars img,.avatars span{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #2b35a8;background:var(--primary-tint);margin-left:-10px}
+.avatars img:first-child{margin-left:0}
+.avatars span{width:auto;min-width:40px;padding:0 10px;border-radius:var(--r-full);display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--primary);font-family:var(--font-display);font-size:11px;font-weight:700}
+.proof p{font-size:15px;line-height:22px;color:var(--ink-inverse-soft)}
+.proof b{color:#fff;font-weight:600}
+.contact-chips{display:flex;flex-wrap:wrap;gap:8px}
+.contact-chips > *{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:var(--r-full);background:rgba(255,255,255,.08);border:1px solid var(--hairline-glass);color:#fff;font-size:14px;line-height:20px;transition:background .2s}
+.contact-chips > a:hover{background:rgba(255,255,255,.18)}
+.contact-chips svg{width:16px;height:16px;flex:none;opacity:.85}
+.contact .socials{margin-top:20px}
+.form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--hairline)}
+.form-head h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;color:var(--ink);letter-spacing:-.3px}
+.form-note:empty{display:none}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:20px;color:var(--ink-secondary);cursor:pointer}
+.consent input{width:18px;height:18px;flex:none;margin-top:1px;margin-left:0;accent-color:var(--primary-bright);cursor:pointer}
+.consent input.is-error{outline:2px solid var(--danger);outline-offset:2px}
+.consent a{color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.consent a:hover{color:var(--primary-bright)}
+.form-note.ok{color:var(--primary-bright);font-weight:600}
+.form-note.err{color:var(--danger);font-weight:600}
+
+/* ── FOOTER (Primary Deep) ── */
+.footer{background:var(--primary-deep);border-radius:0;padding:96px 0 32px;color:var(--ink-inverse-soft)}
+.f-top{display:grid;grid-template-columns:1.3fr 1.2fr .8fr .8fr 1.4fr;gap:40px;padding-bottom:56px;border-bottom:1px solid var(--hairline-inverse)}
+.f-logo .logo{height:34px;width:auto;color:#fff;display:block}
+.f-brand p{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:28px;color:#fff;margin:20px 0 24px;max-width:260px}
+.f-col{display:flex;flex-direction:column;gap:12px}
+.f-head{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--primary-bright-on-dark);margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px}
+.f-col a{font-family:var(--font-display);font-size:15px;font-weight:600;line-height:22px;color:#fff;overflow-wrap:break-word;transition:color .2s}
+.f-col a:hover{color:var(--secondary)}
+.f-col .socials{margin-top:8px}
+.f-brand .socials{margin-top:0}
+.f-bottom{display:flex;align-items:center;gap:24px;padding-top:28px;font-size:14px;line-height:20px;flex-wrap:wrap}
+.f-bottom nav{display:flex;gap:24px;flex:1}
+.f-bottom nav a:hover{color:#fff}
+.f-up{background:rgba(255,255,255,.12);border-color:var(--hairline-glass);color:#fff}
+.f-up:hover{background:rgba(255,255,255,.24);border-color:#fff}
+
+/* floating contact buttons: middle of the right edge on desktop, bottom-right corner on mobile; under the nav (z 100) so the open menu covers them */
+.fab{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:10px}
+.fab-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(11,11,64,.22);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.fab-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,11,64,.28)}
+.fab-zalo{border-radius:11px}
+.fab-zalo svg{display:block;border-radius:11px}
+.fab-round{background:var(--secondary);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:15px;font-weight:600;padding:12px 20px;border-radius:var(--r-full);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:150}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── ENTRANCE ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+/* shorter banners (under 1440 wide the 2:1 height drops toward 600px): tighten the copy so it clears the slide tabs */
+@media(max-width:1439px){
+  .slide-copy h1,.slide-copy h2{font-size:36px;line-height:41px;letter-spacing:-.9px}
+  .slide-copy p{font-size:17px;line-height:26px;margin-top:16px}
+  .hero .hero-ctas{margin-top:28px}
+  .hero-stats{margin-top:24px}
+  .hero-stats .stat-num{font-size:28px;line-height:33px}
+}
+@media(max-width:1199px){
+  .impact .impact-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .impact-stat{grid-column:span 2}
+  .impact-stat:nth-child(n+4){grid-column:span 3}
+  .impact-row.bare{row-gap:32px}
+  .impact-row.bare .impact-stat:nth-child(4){border-left:0}
+  .nav-lang{display:none}
+  .nav .nav-row{margin-left:16px;margin-right:16px;padding:0 6px 0 16px}   /* the pill keeps a 16px gap from the screen edges */
+  .nav-link{padding:7px 7px;font-size:15px}
+  .nav-row{gap:8px}   /* keeps the CTA inside the bar down to 1024px */
+  .nav-logo .logo{height:26px}
+  .nav-cta{margin-left:4px}
+  .f-top{grid-template-columns:1.3fr .8fr .8fr 1.3fr;gap:32px}   /* brand on its own row, then the four link columns side by side */
+  .f-brand{grid-column:1/-1}
+  .proof{flex-direction:column;align-items:flex-start;gap:12px}   /* avatars above the line of text, so the text is not squeezed against the edge */
+  .proof p{white-space:normal}
+}
+/* burger nav below 1024: the full link row no longer fits beside the CTA */
+@media(max-width:1023px){
+  .nav .nav-row{padding:0 4px 0 16px;margin-left:12px;margin-right:12px;height:56px}
+  .nav.open .nav-row,.nav.closing .nav-row{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent;box-shadow:none}
+  .nav-logo,.nav-tools{position:relative;z-index:2}
+  .nav-burger{display:inline-flex}
+  .nav-tools{margin-left:auto}
+  .nav-cta{display:none}
+  /* full-screen white menu that opens as a circle growing out of the burger button (--mx/--my set in JS) */
+  .nav-links{position:fixed;z-index:1;inset:0;display:block;padding:0;overflow:hidden;background:#fff;clip-path:circle(0px at var(--mx, 100%) var(--my, 0px));visibility:hidden;transition:clip-path .55s cubic-bezier(.65,0,.35,1),visibility 0s .55s}
+  .nav.open .nav-links{clip-path:circle(150vmax at var(--mx, 100%) var(--my, 0px));visibility:visible;transition:clip-path .65s cubic-bezier(.65,0,.35,1)}
+  /* closing: the list fades first, then the circle shrinks back into the button; the header keeps its open look until it is done */
+  .nav-links{transition:clip-path .5s cubic-bezier(.4,0,.2,1) .08s,visibility 0s .6s}
+  .m-stack{opacity:0;transition:opacity .18s ease}
+  .nav.open .m-stack{opacity:1;transition:opacity .3s ease .12s}
+  .nav-links > :not(.m-stack){display:none!important}
+  /* the list scrolls under the header row and fades out before it reaches the logo and buttons */
+  .m-stack{display:block;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:88px 0 24px;-webkit-mask-image:linear-gradient(to bottom,transparent 64px,#000 92px);mask-image:linear-gradient(to bottom,transparent 64px,#000 92px)}
+  .m-panel{display:none;padding:4px 24px 24px}
+  .m-panel.is-current{display:block}
+  .m-panel.enter-fwd{animation:mFwd .4s cubic-bezier(.22,1,.36,1) both}
+  .m-panel.enter-back{animation:mBack .4s cubic-bezier(.22,1,.36,1) both}
+  .m-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;font-family:var(--font-display);font-size:18px;font-weight:600;line-height:24px;letter-spacing:-.2px;color:var(--ink);cursor:pointer}
+  .m-row > span{min-width:0}
+  .m-row small{display:block;font-family:var(--font-body);font-size:13px;font-weight:500;line-height:18px;letter-spacing:0;color:var(--ink-muted);margin-top:2px}
+  .m-row svg{flex:none;color:var(--ink-muted);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .m-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  /* Training / Content Hub open in place; their pillars list underneath and drill into the course list */
+  .m-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1);border-bottom:1px solid var(--hairline)}
+  .m-sub.open{grid-template-rows:1fr}
+  .m-sub > div{overflow:hidden}
+  .m-sub-in{margin:0 0 8px;padding:0}   /* plain list, flush with the other menu rows */
+  .m-row.m-pillar{font-size:15px;font-weight:500;line-height:21px;padding:11px 0;color:var(--ink)}
+  .m-sub-in > .m-row:last-child{border-bottom:0}
+  .m-row.m-leaf{font-size:15px;font-weight:500;line-height:21px;padding:12px 0}
+  .m-back{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0;padding:7px 14px 7px 8px;border:0;border-radius:var(--r-full);background:var(--surface-indigo);font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-secondary);cursor:pointer}
+  .m-title{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;letter-spacing:-.4px;color:var(--ink);margin:14px 0 4px}
+  .nav.open .m-panel.is-current > .m-list > *{animation:mIn .45s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.12s + var(--i, 0) * 30ms)}
+  .m-panel .nav-m-extra{margin-top:16px;gap:12px}
+  .m-panel .nav-m-extra .nav-link{display:flex;width:100%;padding:8px 0;border-radius:0;border-bottom:0;font-size:16px;font-weight:500;color:var(--ink-secondary)}
+  .nav-links .nav-link{font-size:20px;line-height:28px;padding:12px 4px;border-radius:0;border-bottom:1px solid var(--hairline);justify-content:space-between;width:100%}
+  .nav-link:hover{background:none}
+  .dd-panel{position:static;opacity:1;visibility:visible;transform:none;display:none;box-shadow:none;border:0;padding:8px 0 16px;grid-template-columns:1fr!important}
+  .dd.open .dd-panel{display:grid}
+  .nav-m-extra{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+  .nav-m-extra .btn{height:48px;font-size:18px}
+}
+@media(max-width:991px){
+  .sherpa-sheet .expert-card{width:calc((100vw - 72px) / 2)}
+  .pg-grid{grid-template-columns:1fr}
+  /* mobile: pillars are a normal accordion; each course is its own card whose +/- opens its details inside the card */
+  .pg-list > div{gap:8px;padding:2px 10px 0}
+  .pg-item.open .pg-list > div{padding-bottom:12px}
+  .pg-course,.pg-course:hover,.pg-course.is-active{background:#fff;color:var(--ink)}
+  .pg-course{padding:12px 44px 12px 14px;border:1px solid var(--hairline);border-radius:12px;transition:border-color .2s}
+  .pg-course::before,.pg-course::after,.pg-course.is-active::before{content:'';position:absolute;left:auto;right:16px;top:50%;bottom:auto;width:12px;height:2px;margin-top:-1px;border-radius:2px;background:var(--primary-bright);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .pg-course::after{transform:rotate(90deg)}
+  .pg-course[aria-expanded="true"]{color:var(--primary);border-color:var(--primary-tint);border-bottom-color:transparent;border-radius:12px 12px 0 0}
+  .pg-course[aria-expanded="true"]::after{transform:rotate(0)}
+  .pg-list .pg-card{margin-top:-8px;padding:0 14px 16px;background:#fff;border:1px solid var(--primary-tint);border-top:0;border-radius:0 0 12px 12px;box-shadow:none}
+  .pg-list .pg-card .pg-body{padding:12px 0 0}
+
+  .why-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .why-grid > :last-child:nth-child(odd){grid-column:auto}
+  .sol-grid{grid-template-columns:1fr}
+  .sol-grid > :last-child:nth-child(odd){grid-column:auto}
+  .sheet{--pad:64px}
+  .split{grid-template-columns:1fr;gap:48px}
+  .slide-copy h1,.slide-copy h2{font-size:32px;line-height:38px;letter-spacing:-.8px}
+  .hero-tab{font-size:13px}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-3 > :last-child:nth-child(odd){grid-column:1/-1}
+  .uc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .uc-grid > :last-child:nth-child(odd){grid-column:auto}
+  .contact .form-card{justify-self:stretch;max-width:none}
+  .contact-copy{position:static}
+  .book-panel{grid-template-columns:1fr;gap:16px}
+  .book-art{order:-1}
+  .book-art img{width:100%;margin:0}
+}
+@media(max-width:767px){
+  .pg-title{font-size:24px;line-height:30px}
+  .pg-card{padding:12px;grid-template-columns:1fr}
+  .pg-card .pg-media{aspect-ratio:16/9;height:auto;min-height:0}
+  .pg-card .pg-body{padding:4px 8px 8px}
+  .pg-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pg-name,.pg-course{white-space:normal}
+  .loop-track{--edge:16px}
+  .why-grid{grid-template-columns:1fr;gap:48px}
+  .why-icon{width:168px;height:168px}
+  .why-svg{width:120px;height:120px}
+  .uc-grid{grid-template-columns:1fr;gap:40px}
+  .impact .impact-row{grid-template-columns:1fr 1fr;margin-top:40px}
+  .impact-stat,.impact-stat:nth-child(n+4){grid-column:auto;padding:20px 16px}
+  .impact-row.bare{row-gap:32px}
+  .impact-row.bare .impact-stat,.impact-row.bare .impact-stat + .impact-stat{padding:0 12px;border-left:0}
+  .impact-stat:last-child{grid-column:1/-1}
+  .impact-stat .stat-num{font-size:34px;line-height:37px;letter-spacing:-0.85px}
+  .wrap{padding:0 16px}
+  .sheet{--pad:48px}
+  .s-gap{padding-top:72px}
+  .hero{height:clamp(600px,177.78vw,800px)}
+  .slide{align-items:flex-end}
+  .slide-copy{padding-bottom:48px}
+  .slide-card{width:100%;padding:24px}
+  .hero-stats{margin-top:20px;flex-wrap:nowrap}
+  .stat-row.hero-stats .stat-card.bare{padding:0 14px;min-width:0}
+  .stat-row.hero-stats .stat-card.bare:first-child{padding-left:0}
+  .hero-stats .stat-num{font-size:22px;line-height:25px;letter-spacing:-0.42px}
+  .hero-stats .stat-label{font-size:11px;line-height:15px}
+  .slide-copy h1,.slide-copy h2{font-size:30px;line-height:35px;letter-spacing:-0.62px}
+  .slide-copy p{font-size:16px;line-height:25px;margin-top:14px}
+  .hero-ctas{margin-top:24px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .hero > .hero-ctrl{bottom:48px;align-items:center}
+  .hero-tabs{gap:8px}
+  .hero-tab{font-size:0;gap:0;padding:12px 0}
+  .hero-btn{width:36px;height:36px}   /* small prev/next arrows on mobile */
+  .hero-btn svg{width:16px;height:16px}
+  .s-head{margin-bottom:28px}
+  .s-title{font-size:28px;line-height:33px;letter-spacing:-0.53px}
+  .eyebrow{font-size:16px;line-height:24px}
+  .s-desc{font-size:16px;line-height:25px}
+  .lead{margin-top:-16px;font-size:16px;line-height:26px}
+  .head-row{margin-bottom:36px}
+  .head-row .arrows{display:none}
+  .grid-3{grid-template-columns:1fr}
+  .grid-3 > :last-child:nth-child(odd){grid-column:auto}
+  .grid-3 .img-card{height:400px}
+  .track{padding:24px 16px 56px;margin:-24px -16px -56px;scroll-padding:0 16px;gap:16px}
+  .expert-card{width:240px}
+  .sherpa-sheet .expert-card{width:calc(100vw - 96px)}
+  .t-stage{--tw:316px}
+  .t-arrow{width:40px;height:40px}
+  .t-track{--tw:316px;padding-left:calc(50vw - var(--tw) / 2);padding-right:calc(50vw - var(--tw) / 2)}
+  .t-track .t-card{flex-direction:column;min-height:0;padding:0 20px 0 0;gap:16px}
+  .t-photo{width:auto;aspect-ratio:16/10;margin-right:-20px}
+  .t-photo .t-ini{font-size:36px}
+  .t-main{padding:0 0 12px 20px;gap:16px}
+  .t-card blockquote{font-size:18px;line-height:27px}
+  .t-who{flex-wrap:wrap;padding:16px 4px;gap:12px}
+  .t-who img,.t-who .avatar{width:48px;height:48px}
+  .t-who .t-ini{font-size:18px}
+  .t-person b{font-size:16px;line-height:22px}
+  .t-meta{flex-basis:100%;max-width:none;text-align:left}
+  .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:-12px -16px 28px;padding:0 16px;scrollbar-width:none}
+  .chips .chip{flex:none}
+  .split{gap:40px}
+  .feature-list{margin-top:0}
+  .contact .form-card{padding:20px}
+  .proof{flex-direction:column;align-items:flex-start;gap:10px}
+  .proof p{white-space:normal}
+  .contact-chips > *{font-size:13px}
+  .cta-band{padding:48px 20px;border-radius:24px;grid-template-columns:1fr;gap:28px}
+  .cta-mark{width:150px;order:-1}
+  .cta-band h2{font-size:26px;line-height:31px;letter-spacing:-0.52px}
+  .cta-band p{font-size:16px;line-height:25px}
+  .cta-band .btn{flex:1 1 100%}
+  .book-copy h2{font-size:28px;line-height:35px;letter-spacing:-.6px}
+  .book-lines{font-size:18px;line-height:26px}
+  .f-top{grid-template-columns:1fr 1fr;gap:32px}
+  .f-bottom{flex-direction:column;align-items:flex-start;gap:12px}
+  .f-bottom nav{flex-wrap:wrap}
+  .f-up{position:absolute;right:16px}
+  .fab{top:auto;bottom:16px;right:12px;transform:none}
+  /* compact nav pill on phones: 48px tall, smaller icons and logo; the menu list starts and fades just below it */
+  .nav .nav-row{height:48px;margin:10px 10px 0;padding:0 2px 0 14px}
+  .nav-icon{width:36px;height:36px}
+  .nav-icon svg{width:18px;height:18px}
+  .nav-logo .logo{height:22px}
+  .m-stack{padding-top:76px;-webkit-mask-image:linear-gradient(to bottom,transparent 54px,#000 78px);mask-image:linear-gradient(to bottom,transparent 54px,#000 78px)}
+  .footer .wrap{position:relative}
+
+  /* compact mobile: less padding and spacing, smaller type, so the page scrolls less */
+  body{font-size:16px;line-height:25px}
+  .sheet{--pad:40px}
+  .s-head{margin-bottom:20px;gap:4px}
+  .head-row{margin-bottom:20px}
+  .s-title{font-size:22px;line-height:27px;letter-spacing:-0.42px}
+  .s-desc{font-size:15px;line-height:23px}
+  .lead{font-size:15px;line-height:23px}
+  .grid-3{gap:16px}
+  .hero{height:clamp(560px,160vw,720px)}
+  .slide-copy h1,.slide-copy h2{font-size:26px;line-height:31px;letter-spacing:-0.52px}
+  .slide-copy p{font-size:15px;line-height:23px;margin-top:10px}
+  .hero-ctas{margin-top:20px}
+  .btn{height:40px;padding:0 16px;font-size:16px;font-weight:600;line-height:22px}   /* every button uses the md size on mobile */
+  .sol-logos{margin-bottom:40px}
+  .logos-label{font-size:14px;margin-bottom:20px}
+  .card{padding:14px;gap:10px}
+  .card-grid .card .img{aspect-ratio:16/9}
+  .card-grid .card h3,.sol-grid .card h3{font-size:20px;line-height:26px;letter-spacing:-.3px}
+  .card p{font-size:14px;line-height:21px}
+  .pg-grid{gap:16px}
+  .pg-title{font-size:21px;line-height:27px}
+  .pg-sub{font-size:15px;line-height:21px}
+  .pg-desc{font-size:14px;line-height:21px}
+  .pg-head{padding:14px 16px}
+  .pg-ctas .btn{flex:1 1 auto}
+  .cc-title{font-size:16px;line-height:22px}
+  /* smaller name plate on phones so the longest name stays on one line beside the arrow */
+  .sherpa-sheet .expert-card .cc-body{padding:8px 12px 9px}
+  .sherpa-sheet .expert-card .cc-title{font-size:14px;line-height:19px;letter-spacing:-.1px}
+  .sherpa-sheet .expert-card .cc-role{font-size:12px;line-height:16px}
+  .sherpa-sheet .expert-card .cc-go{bottom:19px}
+  .book-copy h2{font-size:24px;line-height:31px;letter-spacing:-.5px}
+  .book-lines{font-size:16px;line-height:23px;margin-top:8px}
+  .book-panel{gap:20px}
+  .impact-row.bare{row-gap:24px}
+  .impact-row.bare .stat-num{font-size:28px;line-height:32px;letter-spacing:-0.7px}
+  .impact-stat .stat-label{font-size:13px;line-height:18px}
+  .t-card blockquote{font-size:16px;line-height:24px}
+  .t-track .t-card{padding:20px 16px 12px;gap:16px}
+  .cta-band{padding:36px 20px;gap:20px}
+  .cta-mark{width:110px}
+  .cta-band h2{font-size:24px;line-height:30px;letter-spacing:-.4px}
+  .cta-band p{font-size:15px;line-height:23px;margin-top:10px}
+  .cta-band .row{margin-top:20px}
+  .split{gap:28px}
+  .contact-copy .lead{margin-bottom:20px}
+  .contact .form-card{padding:16px}
+  .field-row{grid-template-columns:1fr}
+  .footer{padding:64px 0 24px}
+  .f-top{gap:24px 16px;padding-bottom:32px}
+  .f-brand p{font-size:17px;line-height:24px;margin:14px 0 16px}
+  .f-col{gap:8px}
+  .f-col a{font-size:14px;line-height:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+  .slide,.slide-bg,.slide-card > *{transition:none!important}
+  .nav-links,.m-sub,.m-stack{transition:none!important}
+  .m-list > *,.m-panel{animation:none!important}
+}
+@keyframes mIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes mFwd{from{opacity:0;transform:translateX(28px)}}
+@keyframes mBack{from{opacity:0;transform:translateX(-28px)}}
+
+
+/* ── CONSULTING ── hero frame with a white card, intro mosaic, case studies, quote, differentiators, mountain journey, solutions */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.crumbs a{color:var(--ink-muted);transition:color .2s}
+.crumbs a:hover{color:var(--primary)}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.tr-hero{height:clamp(500px,40vw,640px);padding:0;margin-top:0;overflow:hidden;background:#000;display:flex;align-items:center}   /* same frame as the homepage hero: photo edge to edge, copy on a Primary gradient */
+.tr-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tr-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,64,.96) 0%,rgba(31,31,109,.9) 28%,rgba(31,31,109,.5) 40%,rgba(31,31,109,0) 50%)}   /* homepage hero overlay: Primary Deep at the left edge, clear by the middle */
+.tr-hero-copy{position:relative;z-index:2;width:100%;padding-top:72px}
+.tr-hero-card{position:relative;z-index:1;width:500px;max-width:100%}
+.tr-hero-card .crumbs{margin-bottom:16px;color:var(--ink-inverse-soft)}
+.tr-hero-card .crumbs a{color:var(--ink-inverse-soft)}
+.tr-hero-card .crumbs a:hover{color:#fff}
+.tr-hero-card .crumbs [aria-current]{color:#fff}
+.tr-hero-card h1{font-family:var(--font-display);font-size:40px;font-weight:700;line-height:46px;letter-spacing:-1px;color:#fff;text-wrap:balance}
+.tr-sub{margin-top:16px;font-size:16px;line-height:25px;color:var(--ink-inverse-soft);text-wrap:pretty}
+.tr-hero-card .hero-ctas{margin-top:28px}
+
+/* intro: photo mosaic on the left, one large statement on the right */
+.cs-intro-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
+.cs-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:200px 160px 200px;gap:16px}
+.cs-mosaic img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-xl);background:var(--media-fill)}
+.cs-mosaic img:nth-child(1){grid-row:1 / 3}
+.cs-mosaic img:nth-child(2){grid-row:1 / 2}
+.cs-mosaic img:nth-child(3){grid-row:2 / 4}
+.cs-mosaic img:nth-child(4){grid-row:3 / 4}
+.cs-intro-text{font-family:var(--font-display);font-size:30px;font-weight:500;line-height:42px;letter-spacing:-.6px;color:var(--ink);text-wrap:pretty}
+.cs-intro-copy .btn-text{margin-top:28px}
+.sheet.cs-logos{padding-top:40px}
+.cs-logos .sol-logos{margin-bottom:0}
+
+/* case studies: full-width card, deep copy panel on the left, square photo on the right */
+.cs-case-list{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:var(--r-xl);outline:none}   /* one case per slide; arrows, dots or swipe move it */
+.cs-case-list::-webkit-scrollbar{display:none}
+.cs-case{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;border-radius:var(--r-xl);overflow:hidden;background:var(--primary-deep);box-shadow:var(--shadow-card)}
+.cs-case-body{position:relative;display:flex;flex-direction:column;padding:48px;color:var(--ink-inverse-soft);background:radial-gradient(ellipse 70% 90% at 0% 100%,rgba(79,102,252,.35),rgba(79,102,252,0) 70%)}
+.cs-case-tag{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.6px;line-height:16px;text-transform:uppercase;color:var(--primary-bright-on-dark)}
+.cs-case-desc{margin-top:20px;font-family:var(--font-display);font-size:30px;font-weight:500;line-height:40px;letter-spacing:-.6px;color:#fff;text-wrap:pretty}
+.cs-case-stats{display:flex;gap:48px;margin-top:32px}
+.cs-case-stats li{display:flex;flex-direction:column;gap:4px}
+.cs-case-stats b{font-family:var(--font-display);font-size:36px;font-weight:700;line-height:40px;letter-spacing:-.8px;color:#fff}
+.cs-case-stats span{font-size:14px;line-height:20px}
+.cs-case-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:auto;padding-top:32px;border-top:1px solid var(--hairline-glass)}
+.cs-co{display:flex;align-items:center;gap:14px}
+.cs-co-logo{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px dashed var(--hairline-inverse);font-size:11px;font-weight:600;color:var(--ink-inverse-soft)}
+.cs-co > span:last-child{display:flex;flex-direction:column;font-size:13px;line-height:18px}
+.cs-co b{font-family:var(--font-display);font-size:16px;font-weight:600;line-height:22px;color:#fff}
+.cs-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.cs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--border-strong);cursor:pointer;transition:width .3s,background .3s}
+.cs-dots button[aria-current="true"]{width:28px;background:var(--primary)}
+.icon-btn[disabled]{opacity:.4;cursor:default}
+.cs-case-media{width:min(520px,42vw);aspect-ratio:1/1;overflow:hidden}
+.cs-case-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.cs-case:hover .cs-case-media img{transform:scale(1.04)}
+
+/* quote: course-template big quote */
+.sheet.cs-quote{--pad:88px}
+.tpl-bigquote{padding:56px 48px;border-radius:var(--r-xl);background:var(--surface-indigo);text-align:center}
+.tpl-bigquote blockquote{max-width:720px;margin:0 auto;font-family:var(--font-display);font-size:28px;font-style:italic;font-weight:400;line-height:38px;color:var(--ink)}
+.tpl-bigquote figcaption{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;text-align:left}
+.tpl-bigquote figcaption > span:last-child{display:flex;flex-direction:column;font-size:13px;color:var(--ink-muted)}
+.tpl-bigquote figcaption b{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink)}
+.cs-q-av{width:44px;height:44px;flex:none;border-radius:50%;background:var(--canvas);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center}
+.cs-q-av img{width:24px;height:24px}
+/* consulting: the quote is the page's statement, so it sits on Indigo Twilight with a large mark and display-size type */
+.cs-quote .tpl-bigquote{padding:0;background:none;border-radius:0;text-align:center}   /* editorial pull quote on white: mark on top, italic line, short rule below */
+.cs-quote .tpl-bigquote .cs-q-mark{display:block;height:56px;font-family:Georgia,serif;font-size:112px;line-height:100px;color:var(--secondary)}
+.cs-quote .tpl-bigquote blockquote{max-width:880px;margin:24px auto 0;font-family:var(--font-display);font-size:40px;font-style:italic;font-weight:500;line-height:52px;letter-spacing:-0.8px;color:var(--ink);text-wrap:balance}
+.cs-quote .cs-q-rule{display:block;width:64px;height:3px;margin:36px auto 0;border-radius:2px;background:var(--secondary)}
+.cs-quote .cs-q-av{border-color:transparent}
+
+/* differentiators: three white cards with an icon tile */
+.cs-diff{display:flex;flex-direction:column;gap:20px;padding:32px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:var(--canvas);box-shadow:var(--shadow-card);transition:box-shadow .2s}
+.cs-diff:hover{box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.cs-diff:hover .uc-icon{background:var(--secondary);color:#fff}
+.cs-diff .uc-icon{width:48px;height:48px}
+.cs-diff .overline{margin-bottom:6px}
+.cs-diff .uc-title{font-size:24px;line-height:30px;letter-spacing:-.3px}
+
+/* journey: light sheet; the section pins while each scroll step walks the climber to the next checkpoint; the sun rises at the summit */
+.sheet.cs-journey{padding:0;overflow:clip;background:var(--canvas);height:calc(100vh + 5 * 70vh)}   /* clip (not hidden) keeps the sticky pin working */
+.cs-pin{position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-start;padding:104px 0 16px}   /* content starts at the usual section top padding instead of floating mid-screen on tall viewports */
+.cs-pin > .wrap{position:relative;width:100%}   /* auto margins would shrink the wrap inside the flex pin */
+.cs-jtitle{margin-bottom:8px}
+.cs-stage{position:relative;width:min(100%,calc((100vh - 250px) * 1200 / 640));margin:0 auto;aspect-ratio:1200/640}
+.cs-map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cs-trail-base{fill:none;stroke:rgba(31,31,109,.22);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
+.cs-trail{fill:none;stroke:var(--secondary);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 2px 6px rgba(242,85,44,.3))}
+.cs-climber{fill:var(--secondary);filter:drop-shadow(0 2px 10px rgba(242,85,44,.5));transition:opacity .25s}
+.cs-climber.is-resting{opacity:0}   /* only shown while it walks between checkpoints */
+.cs-mark-halo{fill:rgba(79,102,252,.06);stroke:rgba(31,31,109,.12);transition:fill .4s,stroke .4s}
+.cs-mark-dot{fill:#fff;stroke:rgba(31,31,109,.25);stroke-width:1.5;transition:fill .4s,stroke .4s}
+.cs-mark-pulse{fill:none;stroke:var(--secondary);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.cs-mark.on .cs-mark-halo{fill:rgba(242,85,44,.12);stroke:rgba(242,85,44,.4)}
+.cs-mark.on .cs-mark-dot{fill:var(--secondary);stroke:#fff}
+.cs-mark.is-current .cs-mark-pulse{animation:cs-pulse 1.8s ease-out infinite}
+@keyframes cs-pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.cs-steps{position:absolute;inset:0;pointer-events:none;list-style:none;margin:0;padding:0}
+.cs-step{position:absolute;left:var(--x);top:var(--y);width:360px;display:flex;flex-direction:column;transform:translate(calc(-100% - 26px),-35px);opacity:.4;transition:opacity .5s}   /* right edge just short of the checkpoint; the divider lines up with it */
+.cs-step-t{position:relative;padding-bottom:6px}
+.cs-step-t::after{content:'';position:absolute;left:0;right:0;bottom:0;border-top:1px dashed var(--border-strong);transform:scaleX(0);transform-origin:right;transition:transform .7s cubic-bezier(.22,1,.36,1)}   /* dashed divider between title and description, running on to the checkpoint */
+.cs-step.on .cs-step-t::after{transform:none}   /* drawn from the checkpoint towards the text once reached */
+.cs-step-n{margin-right:10px;font-size:14px;font-weight:700;letter-spacing:.4px;color:var(--ink-subtle);transition:color .5s}
+.cs-step.on .cs-step-n{color:var(--secondary)}
+.cs-step-d{max-width:290px}
+.cs-step:last-child{transform:translate(calc(-100% - 64px),-35px)}   /* the summit divider stops at the sun's edge */
+.cs-step.on{opacity:1}   /* reached checkpoints stay lit */
+.cs-step-t{display:block;font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;letter-spacing:-.3px;color:var(--ink);transition:color .5s}
+.cs-step.is-current .cs-step-t{color:var(--secondary)}
+.cs-step-d{margin-top:4px;font-size:15px;line-height:23px;color:var(--ink-secondary);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
+.cs-step.on .cs-step-d{opacity:1;transform:none}   /* a description appears once the climber reaches its checkpoint */
+/* summit: a flat orange sun rises behind the peak and a warm dawn wash comes up */
+.cs-dawn{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(ellipse 36% 45% at var(--sx,50%) var(--sy,28%),rgba(255,150,90,.24),rgba(255,150,90,0) 70%),linear-gradient(180deg,rgba(255,236,224,.7) 0%,rgba(255,236,224,0) 60%)}
+.cs-journey.at-top .cs-dawn{opacity:1}
+.cs-peak{opacity:.5}
+.cs-sun circle{fill:var(--secondary)}
+.cs-sun{transform:translateY(170px);transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+.cs-journey.at-top .cs-sun{transform:translateY(-14px)}
+.cs-journey.static{height:auto}
+.cs-journey.static .cs-pin{position:static;height:auto;padding:104px 0 72px}
+.cs-journey.static .cs-step,.cs-journey.static .cs-step-d,.cs-journey.static .cs-step-t::after{opacity:1;transform:none}
+
+/* solutions: use-case columns */
+.cs-sols .uc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-sols .use-case .uc-icon{width:48px;height:48px}
+
+@media(max-width:1023px){
+  .cs-intro-grid{grid-template-columns:1fr;gap:40px}
+  .cs-case{grid-template-columns:1fr}
+  .cs-case-media{width:100%;order:-1}
+  .sheet.cs-journey{height:auto}
+  .cs-pin{position:static;height:auto;min-height:0;padding:96px 0 56px}
+  .cs-stage{width:100%;aspect-ratio:auto}
+  .cs-jtitle{margin-bottom:24px}
+  .cs-map{position:relative;inset:auto;height:auto}
+  .cs-steps{position:static;display:flex;flex-direction:column;gap:16px;margin-top:24px}
+  .cs-step{position:static;width:auto;transform:none;opacity:1}
+  .cs-step-d{opacity:1;transform:none}
+  .cs-step-t{padding-bottom:0}
+  .cs-step-t::after{display:none}
+  }
+@media(max-width:767px){
+  .tr-hero-copy{padding-bottom:24px}
+  .tr-hero-card h1{font-size:28px;line-height:34px}
+  .cs-intro-text,.cs-case-desc{font-size:22px;line-height:31px}
+  .cs-case-body{padding:28px}
+  .cs-case-foot{flex-wrap:wrap}
+  .tpl-bigquote{padding:36px 24px}
+  .tpl-bigquote blockquote,.cs-quote .tpl-bigquote blockquote{font-size:26px;line-height:34px}
+  .cs-sols .uc-grid{grid-template-columns:1fr}
+}
+
+
+/* ===== EduPartner page (reuses Consulting modules; only additions below) ===== */
+.ep-intro .overline{margin-bottom:8px}
+.ep-intro .s-title{margin-bottom:24px}
+.ep-body p{font-size:18px;line-height:26px;color:var(--ink-secondary);text-wrap:pretty}
+.ep-body p + p{margin-top:16px}
+/* partner logos: styleguide logo strip - grayscale in Ink Subtle tone, evenly spaced; colour on hover (as the site marquee) */
+.ep-logos-sheet .logos-title{text-align:center;margin-bottom:44px}
+.logo-strip.ep-logos{display:flex;flex-wrap:wrap;max-width:1000px;margin:0 auto;justify-content:space-between;gap:40px 64px;align-items:center}
+.ep-logos img{height:calc(var(--h) * 1.2);width:auto;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
+.ep-logos img:hover{filter:none;opacity:1}
+/* 4 pillars: Consulting difference cards in a 4-up grid */
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ep-pillars .cs-diff{padding:20px;gap:16px}   /* styleguide content card: 20px padding, 16px between items */
+.ep-pillars .cs-diff .overline{margin-bottom:8px}
+/* bridge + studio: pull quote with its overline */
+.ep-bridge .tpl-bigquote .overline,.ep-studio .tpl-bigquote .overline{margin-bottom:20px}
+.ep-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center;margin-top:44px}
+.ep-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-xl);background:var(--media-fill)}
+.ep-pts{list-style:none;margin-top:32px;border-top:1px solid var(--hairline)}
+.ep-pt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--hairline)}
+.ep-pt-n{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;padding-top:2px;color:var(--secondary)}   /* same numeral as the journey checkpoints */
+.ep-pt-t{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink);margin-bottom:8px}
+.ep-cards{margin-top:44px}
+/* journey: 7 checkpoints, alternating sides of the trail */
+.sheet.cs-journey.ep-journey{height:auto;padding:calc(var(--pad) + 32px) 0 var(--pad)}   /* hugs its content like every other sheet; no viewport-tall pin */
+.ep-journey .cs-pin{position:static;height:auto;min-height:0;padding:0}
+.ep-journey .cs-jtitle{margin-bottom:44px}
+.ep-journey .cs-stage{width:100%;margin-bottom:7%}   /* fixed to the content width; the extra room holds the trail foot below the frame */
+.ep-journey .cs-step-d{max-width:330px}
+.ep-journey .cs-step.r{transform:translate(26px,-35px)}
+.ep-journey .cs-step.r .cs-step-t::after{transform-origin:left}
+.ep-journey.static .cs-step{transform:translate(calc(-100% - 26px),-35px)}
+.ep-journey.static .cs-step.r{transform:translate(26px,-35px)}
+.ep-journey.static .cs-step:last-child{transform:translate(calc(-100% - 64px),-35px)}
+@media(max-width:1199px){
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ep-journey .cs-step{width:300px}
+  .ep-journey .cs-step-d{max-width:280px}
+}
+@media(max-width:1023px){
+  .ep-split{grid-template-columns:1fr;gap:40px;margin-top:56px}
+  .ep-photo img{aspect-ratio:16/10}
+  .ep-journey .cs-step,.ep-journey .cs-step.r,.ep-journey .cs-step:last-child{transform:none}
+  .ep-journey .cs-step-d{max-width:none}
+}
+@media(max-width:767px){
+  .grid-4{grid-template-columns:1fr;gap:16px}
+  .ep-body p{font-size:15px;line-height:23px}   /* mobile body copy = s-desc / lead on the other pages */
+  .ep-cards{margin-top:48px}
+  .ep-split{margin-top:40px}
+  .ep-logos-sheet .logos-title{margin-bottom:32px}
+  .logo-strip.ep-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;justify-items:center;align-items:center}   /* two logos per row */
+  .ep-logos img{height:calc(var(--h) * .72);max-width:100%;object-fit:contain}
+}
+/* CTA band: homepage module verbatim (mountain + rising sun) */
+.cta-band{position:relative;overflow:hidden;isolation:isolate}
+.cta-band > .cta-copy{position:relative;z-index:1}
+.cta-band .cta-copy{max-width:560px}
+.cta-band > .cta-mark{position:absolute;z-index:1;right:0;bottom:0;width:525px;aspect-ratio:718/333;overflow:visible}   /* photo anchored to the bottom-right corner, clipped by the band radius */
+.cta-mark .peak{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(48px);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+.cta-mark .sun{position:absolute;z-index:0;left:47%;top:-32%;width:32%;aspect-ratio:1;border-radius:50%;background:var(--secondary);opacity:0;transform:translateY(70%) scale(.6);transition:transform 1.1s cubic-bezier(.22,1,.36,1) .55s,opacity .5s ease .55s}
+.cta-mark.play .peak,.cta-mark.play .sun{opacity:1;transform:none}
+/* hover: the sun and the mountain scale up a little */
+.cta-mark.settled .sun{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cta-mark.settled .peak{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cta-band:hover .cta-mark.settled .sun{transform:scale(1.06)}
+.cta-mark .peak{transform-origin:100% 100%}
+.cta-band:hover .cta-mark.settled .peak{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.cta-band:hover .cta-mark.settled .sun,.cta-band:hover .cta-mark.settled .peak{transform:none}}
+@media(max-width:767px){
+  .cta-band > .cta-mark{position:relative;right:auto;bottom:auto;width:150px;order:-1}
+  .cta-band > .cta-mark{width:110px}
+}
+/* intro: copy + real CTA pair on the left; photo on a Primary Wash triangle-pattern panel with a floating content card on the right */
+.ep-intro-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:stretch}
+.ep-intro-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.ep-intro-visual{position:relative;min-height:520px;border-radius:var(--r-xl);overflow:hidden;background:var(--media-fill)}
+/* intro slideshow: one photo per title phrase; cross-fade with a slow settle-in zoom */
+.ep-intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 4s ease-out}
+.ep-intro-photo.is-on{opacity:1;transform:none}
+.ep-dots{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-full);background:rgba(13,15,21,.35);backdrop-filter:blur(8px)}
+.ep-dots button{width:8px;height:8px;padding:0;border:0;border-radius:var(--r-full);background:rgba(255,255,255,.5);cursor:pointer;transition:width .4s cubic-bezier(.22,1,.36,1),background .3s}
+.ep-dots button.is-on{width:24px;background:#fff}
+.ep-dots button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ep-intro-title .ep-phrase{display:block;color:var(--ink);cursor:pointer;transition:color .4s}
+.ep-intro-title .ep-phrase.is-on,.ep-intro-title .ep-phrase:hover{color:var(--secondary)}   /* the phrase on show (or under the pointer) turns Secondary orange */
+.ep-logos img{transition:filter .3s,opacity .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+.ep-logos img:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.ep-intro-photo{transition:opacity .3s;transform:none}.ep-logos img:hover{transform:none}}
+@media(max-width:1023px){
+  .ep-intro-grid{grid-template-columns:1fr;gap:0}
+  /* stacked: photo slides sit right under the title, then the copy and buttons */
+  .ep-intro{display:contents}
+  .ep-intro .overline{order:1}.ep-intro .s-title{order:2}.ep-intro-visual{order:3;margin-bottom:24px}.ep-body{order:4}.ep-intro-ctas{order:5}
+  .ep-intro-visual{min-height:0;aspect-ratio:16/10}
+}
+@media(max-width:767px){
+  .ep-intro-ctas .btn{flex:1 1 100%}
+  .ep-intro-visual{aspect-ratio:4/3}
+}
+/* bridge: quote block left, copy right, a wide photo banner below */
+.ep-bridge-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}
+.ep-bridge .tpl-bigquote{text-align:left}
+.ep-bridge .cs-q-mark{justify-content:flex-start!important}
+.ep-bridge .tpl-bigquote blockquote{margin:24px 0 0;max-width:none}
+.ep-bridge .cs-q-rule{margin:32px 0 0}
+.ep-bridge .ep-pts{margin-top:32px}
+.ep-banner{margin-bottom:56px;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:21/8;background:var(--media-fill)}
+.ep-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.ep-banner:hover img{transform:scale(1.03)}
+@media(max-width:1023px){.ep-bridge-grid{grid-template-columns:1fr;gap:40px}.ep-banner{margin-bottom:48px;aspect-ratio:16/9}}
+@media(max-width:767px){.ep-banner{margin-bottom:40px;aspect-ratio:4/3}}
+/* pillars band: the homepage "Dấu ấn Talent Connect Plus" (impact) background - Primary with the centred Primary Bright aurora */
+.sheet.ep-pillars{overflow:hidden;isolation:isolate;background:var(--primary)}
+.ep-pillars::before,.ep-pillars::after{content:"";position:absolute;inset:-40px;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(100deg,#4f66fc 10%,#6d7fff 15%,#4f66fc 20%,#7a8cff 25%,#3d52e8 30%);background-size:300% 200%;filter:blur(14px) saturate(1.7);-webkit-mask-image:radial-gradient(ellipse 70% 130% at 50% 0%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 130% at 50% 0%,#000 20%,transparent 80%);opacity:.6;animation:aurora 60s linear infinite}
+.ep-pillars::after{background-size:200% 100%;opacity:.4;mix-blend-mode:screen;animation-duration:40s;animation-direction:reverse}
+@keyframes aurora{from{background-position:50% 50%}to{background-position:350% 50%}}
+@media(prefers-reduced-motion:reduce){.ep-pillars::before,.ep-pillars::after{animation:none}}
+/* eyebrows in the pillars band are white */
+.ep-pillars .s-head .overline,.ep-pillars .ep-detail .overline,.ep-pillars .ep-col-n{color:#fff!important}
+/* 4 pillars: a tab list on the left (one glass row per pillar), the open pillar in a glass card on the right */
+.ep-pillars .s-head .overline{color:var(--primary-bright-on-dark)}
+.ep-temple-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:stretch}
+.ep-cols{display:flex;flex-direction:column;gap:8px}
+.ep-col{position:relative;display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:var(--r-lg);border:1px solid transparent;background:none;font-family:var(--font-display);text-align:left;cursor:pointer;transition:background .3s,border-color .3s}
+.ep-col:hover{background:rgba(255,255,255,.06)}
+.ep-col.is-on{background:rgba(255,255,255,.1);border-color:var(--hairline-glass)}
+.ep-col:focus-visible{outline:2px solid var(--primary-bright-on-dark);outline-offset:2px}
+.ep-col .uc-icon{background:rgba(255,255,255,.12);color:#fff;border-color:var(--hairline-glass)}   /* icon tile, On dark */
+.ep-col-txt{display:flex;flex-direction:column;gap:4px}
+.ep-col-n{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:16px;color:var(--primary-bright-on-dark)}
+.ep-col-t{font-size:22px;font-weight:600;line-height:24px;color:var(--ink-inverse-soft);transition:color .3s}   /* Title 22/600/24 */
+.ep-col.is-on .ep-col-t,.ep-col:hover .ep-col-t{color:#fff}
+.ep-detail{position:relative;display:flex;flex-direction:column;gap:24px;padding:40px;border-radius:var(--r-xl);background:rgba(255,255,255,.06);border:1px solid var(--hairline-glass)}
+.ep-detail-top{position:absolute;z-index:2;top:40px;right:40px;display:flex;align-items:center;gap:16px}   /* arrows sit level with the top of the icon */
+.ep-count{display:none;min-width:40px;text-align:center;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:rgba(255,255,255,.6)}   /* Label 14/600 */
+.ep-count b{font-weight:600;color:#fff}
+.ep-detail .overline{color:var(--primary-bright-on-dark)}
+.ep-detail-nav{display:flex;align-items:center;gap:8px}
+.ep-detail-nav .icon-btn{background:rgba(255,255,255,.12);border-color:var(--hairline-glass);color:#fff;transition:background .2s,border-color .2s}   /* on-dark icon button, as the footer back-to-top (.f-up): Glass 12% fill, Hairline Glass border */
+.ep-detail-nav .icon-btn:hover{background:rgba(255,255,255,.24);border-color:#fff}
+.ep-detail-nav .icon-btn:focus-visible{outline:2px solid var(--primary-bright-on-dark);outline-offset:2px}
+.ep-detail-stack{display:grid}   /* all four bodies share one cell, so the card always fits the longest and never changes height */
+.ep-detail-body{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:16px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1),visibility 0s .3s}
+.ep-detail-body.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .1s,transform .45s cubic-bezier(.22,1,.36,1) .1s,visibility 0s}
+.ep-col .uc-icon{width:44px;height:44px;transition:background .3s,color .3s,border-color .3s}
+.ep-col.is-on .uc-icon{background:var(--primary-wash);color:var(--primary);border-color:transparent}
+.ep-detail-t{font-family:var(--font-display);font-size:24px;font-weight:600;line-height:28px;letter-spacing:-.4px;color:#fff}   /* Group 24/600/28 */
+.ep-detail-b{font-size:18px;line-height:26px;color:var(--ink-inverse-soft);max-width:560px}   /* Body-lg 18/400/26 */
+/* countdown: a ring around the icon fills while the pillars step on their own */
+.ep-detail-ic{position:relative}
+.ep-ring{position:absolute;left:-10px;top:-10px;width:100px;height:100px;transform:rotate(-90deg);pointer-events:none}
+.ep-ring circle{fill:none;stroke-width:2.5}
+.ep-ring .tr{stroke:rgba(255,255,255,.16)}
+.ep-ring .pg{stroke:var(--secondary);stroke-linecap:round;stroke-dasharray:295.3;stroke-dashoffset:295.3}
+.ep-ring.run .pg{animation:epRing 6s linear forwards}
+@keyframes epRing{to{stroke-dashoffset:0}}
+@media(max-width:1023px){   /* stacked: the card becomes the carousel - list hidden, counter shown, swipe enabled */
+  .ep-temple-grid{grid-template-columns:1fr;gap:24px}
+  .ep-cols{display:none}
+  .ep-count{display:block}
+  .ep-detail{text-align:center}
+  .ep-detail-top{position:static;order:2;justify-content:center}   /* carousel controls under the content */
+  .ep-detail-body{align-items:center}
+  .ep-detail-b{max-width:none}
+  .ep-detail{touch-action:pan-y}
+}
+@media(max-width:767px){
+  .ep-col{padding:12px 16px}
+  .ep-col-t{font-size:18px;line-height:24px}
+  .ep-detail{padding:24px}
+  .ep-detail-b{font-size:16px;line-height:24px}
+}
+@media(prefers-reduced-motion:reduce){.ep-col,.ep-detail-body{transition:none}.ep-ring.run .pg{animation:none}}
+/* Creative Studio cards: the homepage solution cards (.card-grid .sol-grid) verbatim, hover included; no button */
+.card-grid .card{transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .7s cubic-bezier(.22,1,.36,1),background-color .25s,border-color .25s,box-shadow .25s}
+.card-grid .card{position:relative;isolation:isolate}
+.card-grid .card::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--gradient-twilight);opacity:0;transition:opacity .35s ease}   /* gradients cannot transition, so the Twilight layer fades in instead */
+.card-grid .card.reveal.in:hover,.card-grid .card.is-hover{transform:scale(1.03);background-color:var(--primary);border-color:transparent;box-shadow:0 16px 40px rgba(31,31,109,.24)}
+.card-grid .card:hover::before,.card-grid .card.is-hover::before{opacity:1}
+.card-grid .card:hover h3,.card-grid .card.is-hover h3{color:#fff}
+.card-grid .card:hover p,.card-grid .card.is-hover p{color:var(--ink-inverse-soft)}
+.card-grid .card:hover .btn-text,.card-grid .card.is-hover .btn-text{color:#fff}
+.card-grid .card h3,.card-grid .card p{transition:color .25s}
+/* pillar dial: the full icon on a Primary Wash disc inside the 6s countdown ring */
+.ep-dial .ep-glyph{position:absolute;inset:18px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--primary-wash);color:var(--primary)}
+.ep-dial .ep-glyph .uc-icon{width:auto;height:auto;background:none;border:0;color:inherit}
+.ep-dial .ep-glyph svg{width:52px;height:52px}
+.ep-detail-body.is-on .ep-glyph{animation:epPop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes epPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:767px){.ep-dial .ep-glyph{inset:11px}.ep-dial .ep-glyph svg{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.ep-detail-body.is-on .ep-glyph{animation:none}}
+.ep-dial{position:relative;display:block;width:152px;height:152px;flex:none}
+.ep-dial > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ep-dial .ep-ring{left:0;top:0;transform:rotate(-90deg)}
+.ep-dial .ep-ring .tr{stroke:rgba(255,255,255,.16);stroke-width:2.5}
+.ep-dial .ep-ring .pg{stroke:var(--secondary);stroke-width:2.5;stroke-dasharray:540.35;stroke-dashoffset:540.35}
+.ep-dial .ep-ring.run .pg{animation:epRingL 6s linear forwards}
+@keyframes epRingL{to{stroke-dashoffset:0}}
+@media(max-width:767px){.ep-dial{width:96px;height:96px}}
+@media(min-width:768px){.ep-cta .cta-band .row{flex-direction:column;align-items:flex-start}}   /* desktop: the two CTAs stack, one per row; mobile keeps the homepage full-width buttons */
+@media(max-width:1023px){   /* stacked journey: same rhythm and type as the Consulting page */
+  .sheet.cs-journey.ep-journey{padding:0}
+  .ep-journey .cs-pin{padding:96px 0 56px}
+  .ep-journey .cs-jtitle{margin-bottom:24px}
+  .sheet.ep-journey .cs-step-n{font-weight:700;letter-spacing:.4px}
+  .sheet.ep-journey .cs-step-t{line-height:28px}
+  .sheet.ep-journey .cs-step-d{font-size:15px;line-height:23px;max-width:290px}
+}
+.ep-pt:last-child{border-bottom:0}   /* no divider under the last point */
+/* type + rhythm aligned to the styleguide scale (audit 2026-12-01) */
+.sheet.cs-quote.ep-bridge,.sheet.cs-quote.ep-studio{--pad:72px}   /* standard sheet rhythm: 104 top / 72 bottom */
+@media(max-width:991px){.sheet.cs-quote.ep-bridge,.sheet.cs-quote.ep-studio{--pad:64px}}
+@media(max-width:767px){.sheet.cs-quote.ep-bridge,.sheet.cs-quote.ep-studio{--pad:40px}}   /* same steps as every other sheet */
+.ep-bridge .tpl-bigquote blockquote,.ep-studio .tpl-bigquote blockquote{font-size:36px;font-weight:600;font-style:normal;line-height:40px;letter-spacing:-.8px}   /* Headline 36/600/40 */
+.ep-bridge .cs-q-mark,.ep-studio .cs-q-mark{display:flex!important;justify-content:center;height:40px!important;font-size:0!important;line-height:0!important}
+.ep-bridge .cs-q-mark svg,.ep-studio .cs-q-mark svg{width:40px;height:40px;color:var(--secondary)}
+.ep-journey .cs-step-n{font-weight:600;letter-spacing:0;line-height:20px}   /* Label 14/600 */
+.ep-journey .cs-step-t{line-height:24px}   /* Title 22/600/24 */
+.ep-journey .cs-step-d{font-size:16px;line-height:24px}   /* Body 16/400/24 */
+@media(max-width:767px){
+  .ep-bridge .tpl-bigquote blockquote,.ep-studio .tpl-bigquote blockquote{font-size:22px;line-height:27px;letter-spacing:-.42px}   /* no mobile quote size in the styleguide: match the mobile section title (.s-title 22/27) */
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="tcp-logo-h" viewBox="0 0 598.04 127.19"><defs><linearGradient id="tcph-linear-gradient" x1="-10449.32" y1="34.99" x2="-10366.42" y2="153.37" gradientTransform="translate(-10322.92) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#ebedff"/> <stop offset=".5" stop-color="#8091fd"/> <stop offset="1" stop-color="#1f1f6d"/> </linearGradient> <linearGradient id="tcph-linear-gradient-2" x1="-10431.09" y1="61.7" x2="-10376.61" y2="156.06" gradientTransform="translate(-10322.92) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#ebedff"/> <stop offset=".4" stop-color="#8091fd"/> <stop offset="1" stop-color="#1f1f6d"/> </linearGradient> <linearGradient id="tcph-linear-gradient-3" x1="-10406.92" y1="84.96" x2="-10389.66" y2="145.15" href="#tcph-linear-gradient-2"/></defs><g> <g> <path fill="currentColor" d="M154.17,49.67h31.37v8.37h-31.37v-8.37ZM165.44,49.67h8.79v41.28h-8.79v-41.28Z"/> <path fill="currentColor" d="M188.88,89.39c-2.34-1.47-4.19-3.47-5.54-5.99-1.36-2.52-2.03-5.29-2.03-8.31s.68-5.87,2.03-8.4c1.36-2.54,3.19-4.53,5.51-5.99,2.32-1.45,4.91-2.18,7.78-2.18,1.85,0,3.54.27,5.07.8,1.53.53,2.89,1.29,4.07,2.27,1.18.98,2.14,2.2,2.89,3.66v19.64c-1.14,2.16-2.73,3.82-4.78,4.98-2.04,1.16-4.46,1.74-7.25,1.74s-5.42-.74-7.75-2.21ZM202.53,82.55c1.3-.77,2.31-1.8,3.04-3.1.73-1.3,1.09-2.77,1.09-4.42s-.36-3.08-1.09-4.39c-.73-1.32-1.73-2.35-3.01-3.1-1.28-.75-2.74-1.12-4.39-1.12-1.53,0-2.96.38-4.28,1.15-1.32.77-2.35,1.81-3.1,3.13-.75,1.32-1.12,2.76-1.12,4.33s.37,3.02,1.12,4.33c.75,1.32,1.77,2.37,3.07,3.15,1.3.79,2.71,1.18,4.25,1.18,1.65,0,3.13-.38,4.42-1.15ZM207.6,81.93l-.94-.94v-21.82h8.31v22.76c0,2.08.07,3.89.21,5.43.14,1.53.36,2.73.68,3.6h-8.26v-9.02Z"/> <path fill="currentColor" d="M219.92,47.19h8.32v34.73c0,2.04.07,3.83.21,5.37.14,1.53.36,2.75.68,3.66h-9.2v-43.76Z"/> <path fill="currentColor" d="M239.62,89.5c-2.56-1.39-4.54-3.34-5.96-5.84-1.42-2.5-2.12-5.34-2.12-8.52s.71-6.04,2.12-8.58c1.42-2.54,3.36-4.52,5.84-5.96,2.48-1.43,5.23-2.15,8.26-2.15,2.87,0,5.49.67,7.87,2,2.38,1.34,4.25,3.15,5.6,5.45,1.36,2.3,2.03,4.87,2.03,7.7,0,1.22-.1,2.38-.29,3.48h-27.13v-6.31h18.58c-.04-.98-.36-1.88-.97-2.68-.61-.81-1.43-1.42-2.45-1.86-1.02-.43-2.16-.65-3.42-.65-1.65,0-3.09.36-4.3,1.09-1.22.73-2.13,1.78-2.74,3.15-.61,1.38-.91,2.97-.91,4.78,0,1.97.34,3.67,1.03,5.1.69,1.44,1.67,2.53,2.95,3.27,1.28.75,2.78,1.12,4.51,1.12s3.3-.38,4.48-1.15c1.18-.77,1.91-1.82,2.18-3.15l8.73.77c-.79,3.5-2.48,6.21-5.07,8.14-2.59,1.93-5.94,2.89-10.03,2.89-3.3,0-6.23-.7-8.79-2.09Z"/> <path fill="currentColor" d="M266.69,59.16h7.37v7.67l.94,1.42v22.7h-8.32v-31.79ZM287.92,70.1c-.59-1.12-1.39-2.01-2.39-2.65-1-.65-2.17-.97-3.51-.97-2.12,0-3.8.74-5.04,2.21-1.24,1.47-1.9,3.53-1.98,6.16l-3.72-2.42c.39-2.87,1.2-5.35,2.42-7.43,1.22-2.08,2.76-3.69,4.63-4.81,1.87-1.12,3.98-1.68,6.34-1.68,2.48,0,4.66.6,6.55,1.8,1.89,1.2,3.34,2.92,4.36,5.16,1.02,2.24,1.53,4.88,1.53,7.9v17.57h-8.32v-17.04c0-1.42-.29-2.68-.88-3.8Z"/> <path fill="currentColor" d="M298,59.16h21.7v7.08h-21.7v-7.08ZM309.12,90.01c-1.71-.94-3.03-2.32-3.95-4.13-.92-1.81-1.39-3.95-1.39-6.43v-28.42h8.37v27.66c0,1.89.42,3.24,1.27,4.07.84.83,1.98,1.24,3.39,1.24,1.1,0,2.06-.2,2.89-.59l.47,6.96c-1.34.71-2.99,1.06-4.95,1.06-2.36,0-4.39-.47-6.1-1.42Z"/> <path fill="currentColor" d="M338.19,88.86c-3.24-1.83-5.79-4.36-7.64-7.61-1.85-3.24-2.77-6.87-2.77-10.88s.92-7.7,2.77-10.94c1.85-3.24,4.39-5.79,7.64-7.64,3.24-1.85,6.91-2.77,11-2.77,3.66,0,7.03.75,10.11,2.24,3.09,1.49,5.6,3.5,7.55,6.02,1.95,2.52,3.08,5.23,3.39,8.14l-9.32.83c-.24-1.53-.9-2.97-2.01-4.3-1.1-1.34-2.5-2.41-4.19-3.21-1.69-.81-3.54-1.21-5.54-1.21-2.32,0-4.42.56-6.31,1.68-1.89,1.12-3.37,2.66-4.45,4.63-1.08,1.97-1.62,4.15-1.62,6.55s.54,4.51,1.62,6.46c1.08,1.95,2.57,3.48,4.45,4.6,1.89,1.12,3.99,1.68,6.31,1.68,2.01,0,3.86-.4,5.57-1.21,1.71-.81,3.1-1.88,4.19-3.21,1.08-1.34,1.74-2.79,1.98-4.36l9.38.83c-.35,2.95-1.5,5.68-3.45,8.2-1.95,2.52-4.46,4.52-7.55,6.02-3.09,1.49-6.46,2.24-10.11,2.24-4.09,0-7.75-.91-11-2.74Z"/> <path fill="currentColor" d="M379.82,89.42c-2.54-1.45-4.54-3.44-6.02-5.96-1.47-2.52-2.21-5.31-2.21-8.37s.74-5.92,2.21-8.43c1.47-2.52,3.48-4.5,6.02-5.96,2.54-1.45,5.36-2.18,8.46-2.18s5.99.73,8.55,2.18c2.56,1.46,4.57,3.44,6.04,5.96,1.47,2.52,2.21,5.33,2.21,8.43s-.75,5.87-2.24,8.4c-1.49,2.54-3.51,4.52-6.04,5.96-2.54,1.44-5.36,2.15-8.46,2.15s-5.99-.73-8.52-2.18ZM392.59,82.52c1.26-.75,2.25-1.78,2.98-3.1.73-1.32,1.09-2.76,1.09-4.33s-.36-3.08-1.09-4.39c-.73-1.32-1.72-2.35-2.98-3.1-1.26-.75-2.67-1.12-4.25-1.12s-2.99.37-4.25,1.12c-1.26.75-2.25,1.78-2.98,3.1-.73,1.32-1.09,2.78-1.09,4.39s.36,3.02,1.09,4.33c.73,1.32,1.72,2.35,2.98,3.1,1.26.75,2.67,1.12,4.25,1.12s2.99-.37,4.25-1.12Z"/> <path fill="currentColor" d="M408.33,59.16h7.37v7.67l.94,1.42v22.7h-8.32v-31.79ZM429.56,70.1c-.59-1.12-1.39-2.01-2.39-2.65-1-.65-2.17-.97-3.51-.97-2.12,0-3.8.74-5.04,2.21-1.24,1.47-1.9,3.53-1.98,6.16l-3.72-2.42c.39-2.87,1.2-5.35,2.42-7.43,1.22-2.08,2.76-3.69,4.63-4.81,1.87-1.12,3.98-1.68,6.34-1.68,2.48,0,4.66.6,6.55,1.8,1.89,1.2,3.34,2.92,4.36,5.16,1.02,2.24,1.53,4.88,1.53,7.9v17.57h-8.32v-17.04c0-1.42-.29-2.68-.88-3.8Z"/> <path fill="currentColor" d="M443.24,59.16h7.37v7.67l.94,1.42v22.7h-8.32v-31.79ZM464.47,70.1c-.59-1.12-1.39-2.01-2.39-2.65-1-.65-2.17-.97-3.51-.97-2.12,0-3.8.74-5.04,2.21-1.24,1.47-1.9,3.53-1.98,6.16l-3.72-2.42c.39-2.87,1.2-5.35,2.42-7.43,1.22-2.08,2.76-3.69,4.63-4.81,1.87-1.12,3.98-1.68,6.34-1.68,2.48,0,4.66.6,6.55,1.8,1.89,1.2,3.34,2.92,4.36,5.16,1.02,2.24,1.53,4.88,1.53,7.9v17.57h-8.32v-17.04c0-1.42-.29-2.68-.88-3.8Z"/> <path fill="currentColor" d="M484.58,89.5c-2.56-1.39-4.54-3.34-5.96-5.84-1.42-2.5-2.12-5.34-2.12-8.52s.71-6.04,2.12-8.58c1.42-2.54,3.36-4.52,5.84-5.96,2.48-1.43,5.23-2.15,8.26-2.15,2.87,0,5.49.67,7.87,2,2.38,1.34,4.25,3.15,5.6,5.45,1.36,2.3,2.03,4.87,2.03,7.7,0,1.22-.1,2.38-.29,3.48h-27.13v-6.31h18.58c-.04-.98-.36-1.88-.97-2.68-.61-.81-1.43-1.42-2.45-1.86-1.02-.43-2.16-.65-3.42-.65-1.65,0-3.09.36-4.3,1.09-1.22.73-2.13,1.78-2.74,3.15-.61,1.38-.91,2.97-.91,4.78,0,1.97.34,3.67,1.03,5.1.69,1.44,1.67,2.53,2.95,3.27,1.28.75,2.78,1.12,4.51,1.12s3.3-.38,4.48-1.15,1.91-1.82,2.18-3.15l8.73.77c-.79,3.5-2.48,6.21-5.07,8.14-2.59,1.93-5.94,2.89-10.03,2.89-3.3,0-6.23-.7-8.79-2.09Z"/> <path fill="currentColor" d="M518.16,89.45c-2.54-1.43-4.54-3.42-6.02-5.96-1.47-2.54-2.21-5.34-2.21-8.4s.73-5.93,2.18-8.46c1.45-2.54,3.45-4.52,5.99-5.96,2.54-1.43,5.38-2.15,8.52-2.15,3.89,0,7.24,1.02,10.05,3.07,2.81,2.04,4.59,4.97,5.34,8.79l-8.2,1.36c-.39-1.77-1.27-3.09-2.62-3.95-1.36-.86-2.88-1.3-4.57-1.3-1.53,0-2.93.38-4.19,1.15-1.26.77-2.25,1.8-2.98,3.1s-1.09,2.75-1.09,4.36.36,3.02,1.09,4.33c.73,1.32,1.72,2.35,2.98,3.1,1.26.75,2.65,1.12,4.19,1.12,1.77,0,3.32-.43,4.66-1.3,1.34-.86,2.24-2.18,2.71-3.95l8.37.71c-.47,2.75-1.51,5.06-3.13,6.93-1.61,1.87-3.53,3.26-5.75,4.19-2.22.92-4.51,1.39-6.87,1.39-3.11,0-5.93-.72-8.46-2.15Z"/> <path fill="currentColor" d="M541.6,59.16h21.7v7.08h-21.7v-7.08ZM552.72,90.01c-1.71-.94-3.03-2.32-3.95-4.13-.92-1.81-1.39-3.95-1.39-6.43v-28.42h8.37v27.66c0,1.89.42,3.24,1.27,4.07.84.83,1.98,1.24,3.39,1.24,1.1,0,2.06-.2,2.89-.59l.47,6.96c-1.34.71-2.99,1.06-4.95,1.06-2.36,0-4.39-.47-6.1-1.42Z"/> <path fill="currentColor" d="M568.97,67.54h29.07v7.84h-29.07v-7.84ZM579.58,56.92h7.84v29.07h-7.84v-29.07Z"/> </g> <path fill="url(#tcph-linear-gradient)" d="M4.86,127.19h135.34c3.73,0,6.07-4.04,4.21-7.27L76.74,2.43c-1.87-3.24-6.54-3.24-8.41,0L.65,119.91c-1.86,3.24.47,7.27,4.21,7.27Z"/> <path fill="url(#tcph-linear-gradient-2)" d="M4.71,127.19h135.65c3.23,0,4.96-3.79,2.85-6.23L76.2,43.56c-1.94-2.24-5.4-2.24-7.34,0L1.86,120.95c-2.11,2.44-.38,6.23,2.85,6.23Z"/> <circle fill="#f2552c" cx="72.53" cy="79.37" r="8.02"/> <path fill="url(#tcph-linear-gradient-3)" d="M4.41,127.19h136.24c2.25,0,3.07-2.96,1.15-4.12l-66.75-40.49c-1.55-.94-3.49-.94-5.03,0L3.26,123.06c-1.92,1.17-1.1,4.12,1.15,4.12Z"/> </g></symbol></svg>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<header class="nav scrolled" id="top">
+  <div class="wrap nav-row">
+    <a href="homepage-option-2.html" class="nav-logo" aria-label="Talent Connect Plus - Trang chủ"><svg class="logo" viewBox="0 0 598.04 127.19" aria-hidden="true"><use href="#tcp-logo-h"/></svg></a>
+    <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
+      <div class="dd">
+        <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true">Training <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-panel mega-tabs"><div><p class="mega-label">People Management Acceleration</p><a class="mega-link" href="homepage-option-2.html#chuong-trinh">First Time Manager - Level 1<small>Trở Thành Quản Lý Thực Thụ</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">First Time Manager - Level 2<small>Trở Thành Quản Lý Thực Thụ</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">First Time Manager - Level 3<small>Trở Thành Quản Lý Thực Thụ</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">First Time Manager Full<small>Trọn bộ Level 1, 2 và 3</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Middle Manager - Leading Beyond the Team<small>Phát Triển Năng Lực Quản Lý Cấp Trung</small></a></div><div><p class="mega-label">Data &amp; AI Fluency For Growth</p><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Data Analytics - Level 1 Foundation<small>Mindset</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Data Analytics - Level 2 Toolset<small>Excel, Power Query</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Data Analytics - Level 3<small>Data &amp; Story Telling</small></a><a class="mega-link" href="course-detail.html">Data Analytics &amp; Story Telling<small>For Commercial &amp; MKT Leaders</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Data Analytics &amp; Story Telling<small>For HR Leaders</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">AI Mastery 1: X2 Productivity With AI<small>Nhân Đôi Hiệu Suất Với AI</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">AI Mastery 2: AI Agent &amp; Workflow<small>Biến AI Thành Nhân Sự Đắc Lực</small></a></div><div><p class="mega-label">Marketing &amp; Commercial Excellence</p><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Commercial Growth &amp; Revenue Engine Design<small>Thiết Kế Động Cơ Tăng Trưởng Doanh Thu</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Retails Leadership<small>Lãnh Đạo Ngành Bán Lẻ</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Sales Effectiveness Accelerator<small>Thúc Đẩy Hiệu Suất Bán Hàng</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Finance Intelligence for Growth<small>Tư Duy Tài Chính Cho Tăng Trưởng</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Product Innovation for Growth<small>Đổi Mới Sản Phẩm Cho Tăng Trưởng</small></a></div><div><p class="mega-label">Leadership Readiness for Growth</p><a class="mega-link" href="homepage-option-2.html#chuong-trinh">EQ 1: Tăng Hiệu Quả Công Việc Với Trí Tuệ Cảm Xúc<small>1 ngày</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">EQ 2: Nâng Tầm Năng Lực Lãnh Đạo Với Trí Tuệ Cảm Xúc<small>2 ngày</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Leadership Retreat: Bứt Phá Nội Lực Với EQ &amp; Mindfulness<small>2 ngày 1 đêm</small></a><a class="mega-link" href="homepage-option-2.html#chuong-trinh">Impact Leadership Gym<small>Rèn Luyện Năng Lực Lãnh Đạo Tạo Ảnh Hưởng</small></a></div>
+        </div>
+      </div>
+      <a class="nav-link" href="consulting.html">Consulting</a>
+      <a class="nav-link" href="edu-partner.html" aria-current="page">EduPartner</a>
+      <a class="nav-link" href="sach.html">Sách</a>
+      <div class="dd">
+        <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true">Content Hub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-panel mega-tabs mega-sm" data-unit="mục">
+          <div><p class="mega-label">Podcast</p><a class="mega-link" href="a-cup-of-leadership.html">A Cup of Leadership</a><a class="mega-link" href="homepage-option-2.html#tri-thuc">Tea from Pro</a></div>
+          <div><p class="mega-label">Events</p><a class="mega-link" href="events.html">Upcoming Events</a><a class="mega-link" href="events.html#da-dien-ra">Past Events</a></div>
+          <div><p class="mega-label">C-Sherpa Notes</p><a class="mega-link" href="homepage-option-2.html#tri-thuc">C-Sherpa Checkpoint</a><a class="mega-link" href="c-sherpa-note.html">C-Sherpa Note</a></div>
+        </div>
+      </div>
+      <a class="nav-link" href="about.html">Về chúng tôi</a>
+      <div class="nav-m-extra"><a class="nav-link" href="#">Tra cứu chứng chỉ</a><a class="btn btn-primary btn-md" href="#ket-noi">Kết nối ngay</a></div>
+    </nav>
+    <div class="nav-tools">
+      <a href="#" class="nav-lang" lang="en" aria-label="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>EN</a>
+      <button type="button" class="nav-icon" aria-label="Tìm kiếm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a href="#" class="nav-icon" id="cart" aria-label="Giỏ hàng, 0 khóa học"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg><span class="cart-count" id="cart-count" hidden>0</span></a>
+      <a class="btn btn-primary btn-md nav-cta" href="#ket-noi">Kết nối ngay</a>
+      <button type="button" class="nav-icon nav-burger" id="burger" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu"><span class="i-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="i-close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="sheet tr-hero" id="top-edupartner">
+  <img class="tr-hero-bg" src="Courses/_web/gallery/dmc-02674.jpg" alt="" aria-hidden="true">
+  <div class="wrap tr-hero-copy">
+      <div class="tr-hero-card">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="homepage-option-2.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">EduPartner</span></nav>
+        <h1>Đồng hành tăng trưởng. Kiến tạo giá trị giáo dục bền vững.</h1>
+      </div>
+  </div>
+</section>
+
+<section class="sheet white ep-intro-sheet" id="gioi-thieu">
+  <div class="wrap ep-intro-grid">
+    <div class="ep-intro reveal">
+      <p class="overline">Giới thiệu</p>
+      <h2 class="s-title ep-intro-title"><span class="ep-phrase is-on" data-slide="0">Thương hiệu mạnh.</span> <span class="ep-phrase" data-slide="1">Tuyển sinh bền vững.</span> <span class="ep-phrase" data-slide="2">Quản trị vững vàng.</span></h2>
+      <div class="ep-body">
+        <p>Ngày nay, các trường không chỉ cạnh tranh bằng chất lượng giảng dạy. Phụ huynh và người học chọn trường có thương hiệu nổi bật. Doanh nghiệp ưu tiên tuyển nhân tài từ những trường uy tín.</p>
+        <p>Talent Connect Plus quy tụ đội ngũ chuyên gia và lãnh đạo từng trực tiếp điều hành, xây dựng thương hiệu và tăng trưởng doanh thu tại các tập đoàn đa quốc gia. Chúng tôi mang kinh nghiệm thực chiến vào giải bài toán của các tổ chức giáo dục. TCP giúp trường xây thương hiệu khác biệt, thúc đẩy tăng trưởng tuyển sinh, tuyển đúng người học với chi phí tối ưu và hỗ trợ kiện toàn bộ máy quản trị nhà trường để mở rộng quy mô và vẫn giữ chất lượng.</p>
+      </div>
+      <div class="ep-intro-ctas"><a class="btn btn-primary btn-md" href="#tru-cot">Khám phá giải pháp</a><a class="btn btn-secondary btn-md" href="#ket-noi">Trở thành đối tác</a></div>
+    </div>
+    <div class="ep-intro-visual reveal" id="intro-slides"><img class="ep-intro-photo is-on" src="Courses/_web/gallery/dmc-02866.jpg" alt="" loading="lazy"><img class="ep-intro-photo" src="Courses/_web/gallery/dmc-03057.jpg" alt="" loading="lazy"><img class="ep-intro-photo" src="Courses/_web/leadership.jpg" alt="" loading="lazy"><div class="ep-dots"><button type="button" class="is-on" aria-label="Thương hiệu mạnh"></button><button type="button" aria-label="Tuyển sinh bền vững"></button><button type="button" aria-label="Quản trị vững vàng"></button></div></div>
+  </div>
+</section>
+
+<section class="sheet white cs-logos ep-logos-sheet" id="doi-tac">
+  <div class="wrap">
+    <h2 class="s-title logos-title reveal">Các tổ chức giáo dục hàng đầu đồng hành</h2>
+    <div class="logo-strip ep-logos reveal"><img src="Partners/_web/edu/wsu.svg" alt="Western Sydney University" style="--h:38px" loading="lazy"><img src="Partners/_web/edu/ueh-isb.png" alt="UEH ISB Honours College" style="--h:44px" loading="lazy"><img src="Partners/_web/edu/ags.svg" alt="Nam Úc Scotch AGS" style="--h:50px" loading="lazy"><img src="Partners/_web/edu/pso.png" alt="PSO Institute of Applied Science" style="--h:28px" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sheet deep ep-pillars" id="tru-cot">
+  <div class="wrap">
+    <div class="s-head center on-dark"><p class="overline">Giải pháp</p><h2 class="s-title">4 trụ cột đồng hành</h2></div>
+    <div class="ep-temple-grid reveal">
+      <div class="ep-cols" role="tablist" aria-label="4 trụ cột đồng hành"><button type="button" class="ep-col is-on" role="tab" id="pillar-tab-0" aria-selected="true" aria-controls="pillar-panel" tabindex="0" data-title="Thương hiệu" data-body="Định vị rõ ràng, câu chuyện thuyết phục, hình ảnh nhất quán ở mọi điểm chạm với phụ huynh và người học."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.1l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">01</span><span class="ep-col-t">Thương hiệu</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-1" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Tuyển sinh &amp; tăng trưởng" data-body="Tối ưu từng bước tuyển sinh, chọn đúng kênh, thiết kế gói chương trình hấp dẫn. Đây là tư duy thương mại đã được kiểm chứng trong ngành bán lẻ và hàng tiêu dùng."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="1.2"/><rect x="9.75" y="7.5" width="4.5" height="13.5" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">02</span><span class="ep-col-t">Tuyển sinh &amp; tăng trưởng</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-2" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Năng lực quản trị" data-body="Phát triển năng lực lãnh đạo cho ban giám hiệu và đội ngũ quản lý, xây cấu trúc vận hành và hệ thống KPI rõ ràng."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M11 8h2v3h6a1 1 0 0 1 1 1v4h-2v-3H6v3H4v-4a1 1 0 0 1 1-1h6V8z"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">03</span><span class="ep-col-t">Năng lực quản trị</span></span></button><button type="button" class="ep-col" role="tab" id="pillar-tab-3" aria-selected="false" aria-controls="pillar-panel" tabindex="-1" data-title="Kết nối doanh nghiệp" data-body="Kết nối vào mạng lưới doanh nghiệp và lãnh đạo cấp cao để tăng cơ hội thực tập, việc làm và cùng thiết kế chương trình học sát thực tế."><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 3.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.7-.7V10H4a1 1 0 0 1 0-2h12V4a1 1 0 0 1 .3-.7z"/><path d="M7.7 11.3a1 1 0 0 1 .3.7v2h12a1 1 0 0 1 0 2H8v2a1 1 0 0 1-1.7.7l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0z"/></svg></span><span class="ep-col-txt"><span class="ep-col-n">04</span><span class="ep-col-t">Kết nối doanh nghiệp</span></span></button></div>
+      <div class="ep-detail" id="pillar-panel" role="tabpanel" aria-labelledby="pillar-tab-0"><div class="ep-detail-top"><div class="ep-detail-nav"><button type="button" class="icon-btn" data-pillar="-1" aria-label="Trụ cột trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="ep-count" aria-hidden="true"><b id="pillar-count">1</b>/4</span><button type="button" class="icon-btn" data-pillar="1" aria-label="Trụ cột tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="ep-detail-stack"><div class="ep-detail-body is-on" data-pillar-body="0"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.1l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></span></span></span><h3 class="ep-detail-t">Thương hiệu</h3><p class="ep-detail-b">Định vị rõ ràng, câu chuyện thuyết phục, hình ảnh nhất quán ở mọi điểm chạm với phụ huynh và người học.</p></div><div class="ep-detail-body" data-pillar-body="1"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="1.2"/><rect x="9.75" y="7.5" width="4.5" height="13.5" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></svg></span></span></span><h3 class="ep-detail-t">Tuyển sinh &amp; tăng trưởng</h3><p class="ep-detail-b">Tối ưu từng bước tuyển sinh, chọn đúng kênh, thiết kế gói chương trình hấp dẫn. Đây là tư duy thương mại đã được kiểm chứng trong ngành bán lẻ và hàng tiêu dùng.</p></div><div class="ep-detail-body" data-pillar-body="2"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M11 8h2v3h6a1 1 0 0 1 1 1v4h-2v-3H6v3H4v-4a1 1 0 0 1 1-1h6V8z"/></svg></span></span></span><h3 class="ep-detail-t">Năng lực quản trị</h3><p class="ep-detail-b">Phát triển năng lực lãnh đạo cho ban giám hiệu và đội ngũ quản lý, xây cấu trúc vận hành và hệ thống KPI rõ ràng.</p></div><div class="ep-detail-body" data-pillar-body="3"><span class="ep-dial"><svg class="ep-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" cx="100" cy="100" r="86"/></svg><span class="ep-glyph"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 3.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.7-.7V10H4a1 1 0 0 1 0-2h12V4a1 1 0 0 1 .3-.7z"/><path d="M7.7 11.3a1 1 0 0 1 .3.7v2h12a1 1 0 0 1 0 2H8v2a1 1 0 0 1-1.7.7l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0z"/></svg></span></span></span><h3 class="ep-detail-t">Kết nối doanh nghiệp</h3><p class="ep-detail-b">Kết nối vào mạng lưới doanh nghiệp và lãnh đạo cấp cao để tăng cơ hội thực tập, việc làm và cùng thiết kế chương trình học sát thực tế.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet white cs-quote ep-bridge" id="cau-noi">
+  <div class="wrap">
+    <div class="ep-banner reveal"><img src="Courses/_web/gallery/dmc-02758.jpg" alt="" loading="lazy"></div>
+    <div class="ep-bridge-grid">
+      <figure class="tpl-bigquote reveal"><p class="overline">Cầu nối nhà trường và doanh nghiệp</p><span class="cs-q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5.2C4 8.6 6.2 5.8 10 5v2.6c-2 .6-3 2-3.1 4.2H10V18H4zm10 0v-5.2c0-4.2 2.2-7 6-7.8v2.6c-2 .6-3 2-3.1 4.2H20V18h-6z"/></svg></span><blockquote>Từ giảng đường đến cơ hội nghề nghiệp thực tế</blockquote><span class="cs-q-rule" aria-hidden="true"></span></figure>
+      <div class="ep-split-copy reveal">
+        <div class="ep-body">
+          <p>Giá trị giáo dục cần được thể hiện qua khả năng ứng dụng kiến thức và năng lực của người học trong môi trường thực tế.</p>
+          <p>Talent Connect Plus kết nối tổ chức giáo dục với hệ sinh thái doanh nghiệp, tạo điều kiện để người học tiếp cận trải nghiệm nghề nghiệp và phát triển năng lực đáp ứng yêu cầu của thị trường lao động.</p>
+        </div>
+        <ol class="ep-pts"><li class="ep-pt"><span class="ep-pt-n">01</span><div><h3 class="ep-pt-t">Sẵn sàng nghề nghiệp</h3><p class="uc-body">Giúp người học chuẩn bị những năng lực cần thiết để bước vào thị trường lao động.</p></div></li><li class="ep-pt"><span class="ep-pt-n">02</span><div><h3 class="ep-pt-t">Học thật - Làm thật</h3><p class="uc-body">Đưa trải nghiệm thực tế từ doanh nghiệp vào hành trình học tập.</p></div></li><li class="ep-pt"><span class="ep-pt-n">03</span><div><h3 class="ep-pt-t">Hệ sinh thái doanh nghiệp</h3><p class="uc-body">Xây dựng mạng lưới doanh nghiệp đồng hành trong phát triển và đánh giá năng lực người học.</p></div></li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet indigo cs-quote ep-studio" id="creative-studio">
+  <div class="wrap">
+    <figure class="tpl-bigquote reveal"><p class="overline">Creative Studio</p><span class="cs-q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5.2C4 8.6 6.2 5.8 10 5v2.6c-2 .6-3 2-3.1 4.2H10V18H4zm10 0v-5.2c0-4.2 2.2-7 6-7.8v2.6c-2 .6-3 2-3.1 4.2H20V18h-6z"/></svg></span><blockquote>Chuyển hóa mọi ý tưởng giáo dục thành những câu chuyện giá trị.</blockquote><span class="cs-q-rule" aria-hidden="true"></span></figure>
+    <div class="grid-3 card-grid sol-grid ep-cards"><article class="card reveal"><div class="img"><img src="Courses/_web/gallery/dmc-03147.jpg" alt="" loading="lazy"></div><h3>Sản xuất nội dung</h3><p>Phát triển nội dung phục vụ hoạt động truyền thông và các mục tiêu giáo dục.</p></article><article class="card reveal"><div class="img"><img src="Courses/_web/gallery/dmc-02831.jpg" alt="" loading="lazy"></div><h3>Phát triển tài nguyên học tập</h3><p>Xây dựng các tài liệu và tài nguyên hỗ trợ trải nghiệm học tập.</p></article><article class="card reveal"><div class="img"><img src="Courses/_web/gallery/dmc-03217.jpg" alt="" loading="lazy"></div><h3>Kể chuyện thương hiệu</h3><p>Truyền tải giá trị, bản sắc và câu chuyện thương hiệu giáo dục một cách nhất quán.</p></article></div>
+  </div>
+</section>
+
+<section class="sheet white cs-journey ep-journey" id="hanh-trinh">
+  <div class="cs-pin"><div class="cs-dawn" aria-hidden="true"></div><div class="wrap">
+    <h2 class="s-title cs-jtitle">Hành trình đồng hành</h2>
+    <div class="cs-stage" id="cs-stage">
+      <svg class="cs-map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="mt-face" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="620"><stop offset="0" stop-color="#d9dfff"/><stop offset=".5" stop-color="#e9edff" stop-opacity=".7"/><stop offset="1" stop-color="#eef1ff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="mt-shade" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="560"><stop offset="0" stop-color="#4f66fc" stop-opacity=".08"/><stop offset="1" stop-color="#4f66fc" stop-opacity="0"/></linearGradient>
+          <clipPath id="cs-sky"><path clip-rule="evenodd" d="M-2000 -2000 H3200 V3000 H-2000 Z M830 40 L1310 740 L350 740 Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#cs-sky)"><g transform="translate(830 46)"><g class="cs-sun"><circle r="52"/></g></g></g>
+        <g class="cs-peak" id="cs-peak"><path d="M830 40 L1310 740 L350 740 Z" fill="url(#mt-face)"/>
+        <path d="M830 40 L1310 740 L890 740 Z" fill="url(#mt-shade)"/></g>
+        <path class="cs-trail-base" d="M350 740 L830 40"/>
+        <path class="cs-trail" id="cs-trail" d="M350 740 L830 40"/>
+        <g class="cs-mark" data-i="0" transform="translate(456 586)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="1" transform="translate(518 495)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="2" transform="translate(580 404)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="3" transform="translate(643 313)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="4" transform="translate(705 222)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="5" transform="translate(768 131)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g><g class="cs-mark" data-i="6" transform="translate(830 40)"><circle class="cs-mark-pulse" r="10"/><circle class="cs-mark-halo" r="16"/><circle class="cs-mark-dot" r="8"/></g>
+        <circle class="cs-climber" id="cs-climber" r="14" cx="350" cy="740"/>
+      </svg>
+      <ol class="cs-steps"><li class="cs-step" data-i="0" style="--x:37.967%;--y:91.562%"><b class="cs-step-t"><span class="cs-step-n">01</span>Understand Purpose</b><p class="cs-step-d">Làm rõ tầm nhìn, mục tiêu tăng trưởng, định vị thương hiệu và ưu tiên chiến lược của tổ chức giáo dục.</p></li><li class="cs-step r" data-i="1" style="--x:43.167%;--y:77.344%"><b class="cs-step-t"><span class="cs-step-n">02</span>Probe Reality</b><p class="cs-step-d">Phân tích thị trường, người học, năng lực cạnh tranh, hoạt động tuyển sinh và hệ thống vận hành hiện tại.</p></li><li class="cs-step" data-i="2" style="--x:48.367%;--y:63.125%"><b class="cs-step-t"><span class="cs-step-n">03</span>Work with Knowledge</b><p class="cs-step-d">Kết nối dữ liệu, insight và kinh nghiệm chuyên gia để định hình chiến lược thương hiệu, marketing, tuyển sinh và phát triển tổ chức.</p></li><li class="cs-step r" data-i="3" style="--x:53.567%;--y:48.906%"><b class="cs-step-t"><span class="cs-step-n">04</span>Act in Context</b><p class="cs-step-d">Hiện thực hóa chiến lược thông qua các hoạt động phát triển thương hiệu, truyền thông, tuyển sinh và nâng cao năng lực quản trị.</p></li><li class="cs-step" data-i="4" style="--x:58.767%;--y:34.688%"><b class="cs-step-t"><span class="cs-step-n">05</span>Reflect &amp; Refine</b><p class="cs-step-d">Theo dõi KPI, phân tích hiệu quả triển khai và điều chỉnh giải pháp dựa trên dữ liệu và phản hồi thực tế.</p></li><li class="cs-step r" data-i="5" style="--x:63.967%;--y:20.469%"><b class="cs-step-t"><span class="cs-step-n">06</span>Define Strength</b><p class="cs-step-d">Phát huy bản sắc thương hiệu, chuẩn hóa quy trình và phát triển đội ngũ để tổ chức chủ động vận hành và tăng trưởng.</p></li><li class="cs-step" data-i="6" style="--x:69.167%;--y:6.250%"><b class="cs-step-t"><span class="cs-step-n">07</span>Sustain the Shift</b><p class="cs-step-d">Thiết lập nền tảng vận hành, cơ chế đo lường và năng lực tổ chức để duy trì hiệu quả và phát triển dài hạn.</p></li></ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="sheet white cta-sheet ep-cta">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div class="cta-copy">
+        <h2>Sẵn sàng đưa trường của bạn lên vị thế mới?</h2>
+        <p>Kinh nghiệm quản trị, thương hiệu và tăng trưởng từ doanh nghiệp, nay dành cho nhà trường. TCP giúp tổ chức giáo dục xây thương hiệu mạnh, tăng trưởng tuyển sinh và quản trị chuyên nghiệp. Hãy bắt đầu bằng một buổi tư vấn chiến lược.</p>
+        <div class="row"><a class="btn btn-inv-secondary btn-md" href="#ket-noi">Đặt lịch tư vấn chiến lược 30 phút</a><a class="btn btn-inv-primary btn-md" href="#ket-noi">Trở thành Đối tác Giáo dục với TCP</a></div>
+      </div>
+      <div class="cta-mark" aria-hidden="true"><span class="sun"></span><img class="peak" src="Images/_web/cta-mountain.png" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet twilight has-pattern" data-pattern="on-dark" id="ket-noi">
+  <div class="wrap split contact">
+    <div class="reveal contact-copy">
+      <div class="s-head on-dark"><h2 class="s-title">Kết nối cùng<br><span class="hl">Talent Connect Plus</span></h2></div>
+      <p class="lead">Để lại thông tin, chúng tôi sẽ liên&nbsp;hệ bạn trong thời gian sớm&nbsp;nhất.</p>
+      <div class="proof">
+        <div class="avatars"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-que-hoa.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-quynh-trang.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-lisa.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Ftestimonial-nguyen.png&w=96&q=75" alt="" loading="lazy"><span>+1.200</span></div>
+        <p><b>1.200+ học viên</b> và <b>50+ doanh nghiệp</b><br>đã đồng hành cùng chúng tôi</p>
+      </div>
+    </div>
+    <form class="form-card reveal" id="lead-form" novalidate>
+      <div class="form-head"><h3>Gửi yêu cầu tư vấn</h3></div>
+      <div class="field"><label class="field-label" for="f-name">Họ và tên <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="f-name" name="name" placeholder="Nhập họ và tên" autocomplete="name" required></div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="f-phone">Số điện thoại <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="f-phone" name="phone" type="tel" placeholder="Nhập số điện thoại" autocomplete="tel" required></div>
+        <div class="field"><label class="field-label" for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="f-email" name="email" type="email" placeholder="Nhập email" autocomplete="email" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="f-title">Chức danh</label><input class="text-field" id="f-title" placeholder="Nhập chức danh" autocomplete="organization-title"></div>
+        <div class="field"><label class="field-label" for="f-company">Công ty</label><input class="text-field" id="f-company" placeholder="Nhập tên công ty" autocomplete="organization"></div>
+      </div>
+      <div class="field"><label class="field-label" for="f-industry">Lĩnh vực</label><select class="text-field select" id="f-industry"><option value="">Chọn lĩnh vực</option>
+          <option>Ngân hàng &amp; Dịch vụ tài chính</option>
+          <option>Hàng tiêu dùng &amp; Bán lẻ</option>
+          <option>Công nghệ sinh học (Nông nghiệp/ Dược phẩm)</option>
+          <option>Công nghệ thông tin &amp; Truyền thông</option>
+          <option>Cơ khí &amp; Điện</option>
+          <option>Dầu khí / Năng lượng tái tạo</option>
+          <option>Vận tải &amp; Chuỗi cung ứng</option>
+          <option>Chăm sóc khách hàng</option>
+          <option>Bất động sản &amp; Xây dựng</option>
+          <option>Dệt may / Giày da</option>
+          <option>Khác</option></select></div>
+      <div class="field"><label class="field-label" for="f-needs">Hãy giúp chúng tôi hiểu hơn về nhu cầu của bạn</label><textarea class="text-field" id="f-needs" name="needs" rows="4" placeholder="Ví dụ: Tôi quan tâm đến chương trình đào tạo cho đội ngũ quản lý cấp trung…"></textarea></div>
+      <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span>Tôi đồng ý với các <a href="#">điều khoản dịch vụ</a> và <a href="#">chính sách riêng tư</a> của Talent Connect Plus</span></label>
+      <button type="submit" class="btn btn-primary">Gửi thông tin</button>
+      <p class="form-note" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="sheet footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand"><a href="#top" class="f-logo" aria-label="Talent Connect Plus - Trang chủ"><svg class="logo" viewBox="0 0 598.04 127.19" aria-hidden="true"><use href="#tcp-logo-h"/></svg></a>
+        <p>Kết nối trí tuệ,<br>Kiến tạo tăng trưởng.</p>
+        <div class="socials"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21z"/></svg></a><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.6 9.2h3v10.3h-3zM6.1 4.5a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5zM9.9 9.2h2.9v1.4h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.8h-3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-3z"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.6a2.5 2.5 0 0 0-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.4 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.4zM10 15.1V8.9l5.3 3.1z"/></svg></a><a href="#" aria-label="Spotify"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path fill="none" style="stroke:var(--bg)" stroke-width="1.7" stroke-linecap="round" d="M7 9.4c3.4-1 7.3-.7 10.2.9M7.6 12.4c2.8-.8 5.9-.5 8.3.8M8.2 15.2c2.2-.6 4.5-.4 6.4.6"/></svg></a></div></div>
+      <nav class="f-col" aria-label="Chương trình"><p class="f-head">Chương trình</p><a href="#">People Management Acceleration</a><a href="#">Data &amp; AI Fluency For Growth</a><a href="#">Marketing &amp; Commercial Excellence</a><a href="#">Leadership Readiness for Growth</a></nav>
+      <nav class="f-col" aria-label="Giải pháp"><p class="f-head">Giải pháp</p><a href="consulting.html">Consulting</a><a href="edu-partner.html">EduPartner</a><a href="sach.html">Sách Đỉnh</a></nav>
+      <nav class="f-col" aria-label="Content Hub"><p class="f-head">Content Hub</p><a href="homepage-option-2.html#tri-thuc">Podcast</a><a href="homepage-option-2.html#tri-thuc">Event</a><a href="c-sherpa-note.html">C-Sherpa Notes</a></nav>
+      <div class="f-col"><p class="f-head">Liên hệ</p><a href="tel:0968043078">0968 043 078</a><a href="mailto:support@talentconnectplus.edu.vn">support@talentconnectplus.edu.vn</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Bản quyền thuộc về Talent Connect Plus</span>
+      <nav aria-label="Pháp lý"><a href="#">Điều khoản &amp; Sử dụng</a><a href="#">Chính sách bảo mật</a></nav>
+      <a href="#top" class="icon-btn f-up" aria-label="Lên đầu trang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating contact: Zalo, call, and a jump to the lead form -->
+<div class="fab" aria-label="Liên hệ nhanh">
+  <a class="fab-btn fab-zalo" href="https://zalo.me/0968043078" target="_blank" rel="noopener" aria-label="Chat qua Zalo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0068ff"/><path d="M20 8.5c-7.5 0-13.5 5-13.5 11.2 0 3.4 1.8 6.4 4.6 8.5l-1 4.3 4.6-2.4c1.6.5 3.4.8 5.3.8 7.5 0 13.5-5 13.5-11.2S27.5 8.5 20 8.5z" fill="#fff"/><text x="20" y="23.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#0068ff">Zalo</text></svg></a>
+  <a class="fab-btn fab-round" href="tel:0968043078" aria-label="Gọi 0968 043 078"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3a6 6 0 0 1 6 6M15 7a2 2 0 0 1 2 2"/></svg></a>
+  <a class="fab-btn fab-round" href="#ket-noi" aria-label="Gửi yêu cầu tư vấn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 8 16l1.2-4z"/></svg></a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  function triPattern(host, { size = 28, rgb = '79,102,252', base = 0.02, peak = 0.3, radius = 120, attack = 0.35, release = 0.03 } = {}) {
+    const cv = document.createElement('canvas'); cv.className = 'tri-canvas'; cv.setAttribute('aria-hidden', 'true'); host.prepend(cv);
+    const ctx = cv.getContext('2d'), h3 = size * Math.sqrt(3) / 2, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tris = [], mx = -1e4, my = -1e4, raf = 0;
+    function build() {
+      const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      tris = [];
+      for (let r = 0; r * h3 < h; r++) for (let x = -size + (r % 2) * size / 2; x < w; x += size)
+        tris.push({ x, y: r * h3, cx: x + size / 2, cy: r * h3 + h3 * 2 / 3, a: base });
+      draw();
+    }
+    function draw() {
+      raf = 0; let moving = false;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (const t of tris) {
+        const k = Math.max(0, 1 - Math.hypot(t.cx - mx, t.cy - my) / radius), target = base + (peak - base) * k * k;
+        t.a += still ? target - t.a : (target - t.a) * (target > t.a ? attack : release);
+        if (Math.abs(target - t.a) > 0.002) moving = true; else t.a = target;
+        ctx.fillStyle = `rgba(${rgb},${t.a.toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(t.x, t.y + h3); ctx.lineTo(t.x + size / 2, t.y); ctx.lineTo(t.x + size, t.y + h3); ctx.closePath(); ctx.fill();
+      }
+      if (moving) raf = requestAnimationFrame(draw);
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; kick(); });
+    host.addEventListener('pointerleave', () => { mx = my = -1e4; kick(); });
+    new ResizeObserver(build).observe(host);
+  }
+  const PATTERNS = {
+    reveal: { rgb: '128,145,253', base: 0, peak: 0.12 },   // hero: a faint glow under the cursor
+    deep: { peak: 0.45 },
+    light: {},
+    'on-dark': { rgb: '128,145,253' }
+  };
+  document.querySelectorAll('[data-pattern]').forEach(el => triPattern(el, PATTERNS[el.dataset.pattern] || {}));
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Stacked sheets: each section sits above the next so its rounded bottom overlaps it
+  const sheets = [...document.querySelectorAll('.sheet:not([hidden])')];
+  sheets.forEach((s, i) => { s.style.zIndex = sheets.length - i; });
+
+  // Header: always the frosted white pill (no transparent state at the top of the page)
+  const nav = document.querySelector('.nav');
+  nav.classList.add('scrolled');
+
+  // Dropdowns: open on hover (desktop mouse) and on click; a short delay on leave lets the pointer cross the gap into the panel
+  // Training mega menu: build the pillar tabs from the pillar columns; hover, focus or click a tab to show its courses
+  document.querySelectorAll('.mega-tabs').forEach(panel => {
+    const panes = [...panel.children], tabs = document.createElement('div');
+    tabs.className = 'mt-tabs'; tabs.setAttribute('role', 'tablist');
+    const pick = i => panes.forEach((p, k) => { p.classList.toggle('is-active', k === i); tabs.children[k].classList.toggle('is-active', k === i); tabs.children[k].setAttribute('aria-selected', k === i); });
+    panes.forEach((p, i) => {
+      p.classList.add('mt-pane');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mt-tab'; b.setAttribute('role', 'tab');
+      b.innerHTML = `<span>${p.querySelector('.mega-label').textContent}<small>${p.querySelectorAll('.mega-link').length} ${panel.dataset.unit || 'khóa học'}</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+      ['mouseenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => pick(i)));
+      tabs.appendChild(b);
+    });
+    panel.prepend(tabs); pick(0);
+    if (!panel.dataset.unit) {   // Training: a link to the full catalogue under the pillar tabs
+      const all = document.createElement('a'); all.className = 'mt-all btn-text'; all.href = 'training.html';
+      all.innerHTML = 'Xem tất cả chương trình <span class="arr" aria-hidden="true">→</span>'; tabs.appendChild(all);
+    }
+  });
+  document.querySelectorAll('.dd').forEach(dd => {
+    const btn = dd.querySelector('button');
+    const set = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    const desktop = () => matchMedia('(min-width: 1024px)').matches;
+    let leaveT;
+    dd.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || !desktop()) return;
+      clearTimeout(leaveT);
+      document.querySelectorAll('.dd.open').forEach(o => o !== dd && (o.classList.remove('open'), o.querySelector('button').setAttribute('aria-expanded', 'false')));
+      set(true);
+    });
+    dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && desktop()) leaveT = setTimeout(() => set(false), 180); });
+    btn.addEventListener('click', () => {
+      const open = !dd.classList.contains('open');
+      document.querySelectorAll('.dd.open').forEach(o => o !== dd && (o.classList.remove('open'), o.querySelector('button').setAttribute('aria-expanded', 'false')));
+      set(open);
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(o => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); }); });
+
+  // Mobile drawer
+  const burger = document.getElementById('burger');
+  let closingT;
+  const setMenu = open => {
+    if (!open && nav.classList.contains('open')) { nav.classList.add('closing'); clearTimeout(closingT); closingT = setTimeout(() => nav.classList.remove('closing'), 620); }   // keep the header in its open look while the circle shrinks
+    if (open) nav.classList.remove('closing');
+    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu'); document.body.style.overflow = open ? 'hidden' : ''; };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+  // Mobile menu: Training / Content Hub open in place to show their pillars; a pillar drills into its course list with a back button
+  const navLinks = document.getElementById('nav-links');
+  const svg = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const icoNext = svg('m9 6 6 6-6 6'), icoDown = svg('m6 9 6 6 6-6'), icoBack = svg('M15 6l-6 6 6 6');
+  const mStack = document.createElement('div'); mStack.className = 'm-stack';
+  const panels = [];
+  let mCur = 0;
+  const mShow = (to, dir) => {
+    panels.forEach((p, i) => { const on = i === to; p.classList.toggle('is-current', on); p.classList.remove('enter-fwd', 'enter-back'); p.inert = !on; });
+    if (dir) { void panels[to].offsetWidth; panels[to].classList.add(dir); }
+    mStack.scrollTop = 0; mCur = to;
+  };
+  const mPanel = (title, back) => {
+    const p = document.createElement('div'); p.className = 'm-panel';
+    if (back) {
+      p.innerHTML = `<button type="button" class="m-back">${icoBack}Menu</button><p class="m-title">${title}</p>`;
+      p.querySelector('.m-back').addEventListener('click', () => mShow(0, 'enter-back'));
+    }
+    const list = document.createElement('div'); list.className = 'm-list'; p.appendChild(list);
+    mStack.appendChild(p); panels.push(p); return list;
+  };
+  const mainList = mPanel('Menu', false);
+  [...navLinks.children].forEach(ch => {
+    if (ch.classList.contains('dd')) {
+      const label = ch.querySelector('.nav-link').firstChild.textContent.trim(), unit = ch.querySelector('.dd-panel').dataset.unit || 'khóa học';
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'm-row m-toggle'; t.setAttribute('aria-expanded', 'false');
+      t.innerHTML = `<span>${label}</span>${icoDown}`;
+      const sub = document.createElement('div'); sub.className = 'm-sub'; sub.innerHTML = '<div><div class="m-sub-in"></div></div>';
+      const inner = sub.querySelector('.m-sub-in');
+      t.addEventListener('click', () => { const open = !sub.classList.contains('open'); sub.classList.toggle('open', open); t.setAttribute('aria-expanded', open); t.style.borderBottomColor = open ? 'transparent' : ''; });
+      ch.querySelectorAll('.dd-panel > div:not(.mt-tabs)').forEach(col => {
+        const name = col.querySelector('.mega-label').textContent, links = [...col.querySelectorAll('.mega-link')];
+        const leafList = mPanel(name, true), leaf = panels.length - 1;
+        links.forEach(a => { const c = a.cloneNode(true); c.className = 'm-row m-leaf'; c.innerHTML = `<span>${a.innerHTML}</span>`; leafList.appendChild(c); });
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'm-row m-pillar';
+        b.innerHTML = `<span>${name}<small>${links.length} ${unit}</small></span>${icoNext}`;
+        b.addEventListener('click', () => mShow(leaf, 'enter-fwd')); inner.appendChild(b);
+      });
+      mainList.append(t, sub);
+    } else if (ch.matches('a.nav-link')) {
+      const c = ch.cloneNode(true); c.className = 'm-row'; c.innerHTML = `<span>${ch.textContent}</span>`; mainList.appendChild(c);
+    } else if (ch.classList.contains('nav-m-extra')) panels[0].appendChild(ch.cloneNode(true));
+  });
+  panels.forEach(p => [...p.querySelectorAll(':scope > .m-list > *')].forEach((r, i) => r.style.setProperty('--i', i)));
+  navLinks.appendChild(mStack);
+  mShow(0);
+  const mReset = () => setTimeout(() => {   // once the card has folded back into the pill: top level, dropdowns closed
+    if (nav.classList.contains('open')) return;
+    mShow(0); mStack.querySelectorAll('.m-sub.open').forEach(s => s.classList.remove('open'));
+    mStack.querySelectorAll('.m-toggle').forEach(t => { t.setAttribute('aria-expanded', 'false'); t.style.borderBottomColor = ''; });
+  }, 520);
+  burger.addEventListener('click', mReset);
+  const mOrigin = () => { const r = burger.getBoundingClientRect(); navLinks.style.setProperty('--mx', `${r.left + r.width / 2}px`); navLinks.style.setProperty('--my', `${r.top + r.height / 2}px`); };
+  mOrigin(); addEventListener('resize', mOrigin);
+  mStack.addEventListener('click', e => { if (e.target.closest('a')) mReset(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') mReset(); });
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); document.querySelectorAll('.dd.open').forEach(o => o.classList.remove('open')); } });
+  matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenu(false));   // leaving the burger layout closes the menu
+
+  // Cart
+  const toast = document.getElementById('toast'); let toastT;
+  const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 2200); };
+  let cartN = 0; const cart = document.getElementById('cart'), count = document.getElementById('cart-count');
+  document.querySelectorAll('[data-add-cart]').forEach(b => b.addEventListener('click', () => {
+    cartN++; count.hidden = false; count.textContent = cartN; cart.setAttribute('aria-label', `Giỏ hàng, ${cartN} khóa học`);
+    cart.classList.remove('bump'); void cart.offsetWidth; cart.classList.add('bump');
+    say('Đã thêm vào giỏ hàng');
+  }));
+
+  // Lead form
+  const form = document.getElementById('lead-form'), msg = document.getElementById('form-msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let bad = null;
+    form.querySelectorAll('[required]').forEach(f => {
+      const ok = f.type === 'checkbox' ? f.checked : f.value.trim() && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value)) && (f.type !== 'tel' || /^[0-9 +().-]{8,}$/.test(f.value));
+      f.classList.toggle('is-error', !ok); f.setAttribute('aria-invalid', !ok);
+      if (!ok && !bad) bad = f;
+    });
+    if (bad) { msg.className = 'form-note err'; msg.textContent = (bad.type === 'checkbox' ? 'Vui lòng đồng ý với điều khoản dịch vụ và chính sách riêng tư.' : 'Vui lòng kiểm tra lại các trường bắt buộc.'); bad.focus(); return; }
+    msg.className = 'form-note ok'; msg.textContent = 'Cảm ơn bạn! Chúng tôi sẽ liên hệ trong vòng 24h làm việc.'; form.reset();
+  });
+  form.querySelectorAll('input').forEach(f => f.addEventListener(f.type === 'checkbox' ? 'change' : 'input', () => f.classList.remove('is-error')));
+
+  // Count-up stats
+  const fmt = n => n.toLocaleString('vi-VN');
+  const countUp = el => {
+    const end = +el.dataset.count; if (still) return;
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+
+  // Entrance + counters
+  const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || still) reveals.forEach(el => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const sib = [...en.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+      en.target.style.transitionDelay = `${Math.min(sib.indexOf(en.target), 5) * 70}ms`;
+      en.target.classList.add('in'); io.unobserve(en.target);
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+
+
+  // Case studies slider: arrows and dots scroll one card at a time; the active dot follows swipes too
+  const cTrack = document.getElementById('cs-cases');
+  if (cTrack) {
+    const slides = [...cTrack.children], dotsEl = document.getElementById('cs-dots'), prev = document.querySelector('[data-case="-1"]'), next = document.querySelector('[data-case="1"]');
+    if (still) cTrack.style.scrollBehavior = 'auto';
+    const goTo = i => cTrack.scrollTo({ left: slides[Math.max(0, Math.min(slides.length - 1, i))].offsetLeft - cTrack.offsetLeft });
+    const dots = slides.map((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Case study ${i + 1}`); b.addEventListener('click', () => goTo(i)); dotsEl.append(b); return b; });
+    const current = () => Math.round(cTrack.scrollLeft / (slides[0].offsetWidth + 24));
+    const sync = () => { const c = current(); dots.forEach((d, i) => d.setAttribute('aria-current', i === c)); prev.disabled = c === 0; next.disabled = c === slides.length - 1;
+      slides.forEach((s, i) => { s.setAttribute('aria-label', `${i + 1} / ${slides.length}`); s.toggleAttribute('inert', i !== c); }); };
+    prev.addEventListener('click', () => goTo(current() - 1)); next.addEventListener('click', () => goTo(current() + 1));
+    cTrack.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') goTo(current() - 1); if (e.key === 'ArrowRight') goTo(current() + 1); });
+    cTrack.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true }); sync();
+  }
+  // Journey: the section pins; each scroll step walks the climber to the next checkpoint, and the flag rises at the summit
+  const jSec = document.getElementById('hanh-trinh'), stage = document.getElementById('cs-stage');
+  if (stage) {
+    const trailEl = document.getElementById('cs-trail'), climber = document.getElementById('cs-climber');
+    const marks = [...stage.querySelectorAll('.cs-mark')], steps = [...jSec.querySelectorAll('.cs-step')];
+    const len = trailEl.getTotalLength();
+    const at = marks.map(m => {   // trail length at each checkpoint
+      const [x, y] = m.getAttribute('transform').match(/[\d.]+/g).map(Number);
+      let best = 0, bd = Infinity;
+      for (let s = 0; s <= len; s += 2) { const p = trailEl.getPointAtLength(s), d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = s; } }
+      return best;
+    });
+    trailEl.style.strokeDasharray = len;
+    let drawn = 0, target = 0, raf = 0, active = -2;
+    const peak = document.getElementById('cs-peak');
+    const draw = l => { const pt = trailEl.getPointAtLength(l); trailEl.style.strokeDashoffset = len - l; peak.style.opacity = .5 + .5 * l / len;   // the mountain firms up from 50% as the climb goes on
+      climber.setAttribute('cx', pt.x); climber.setAttribute('cy', pt.y); };
+    const tick = () => {   // ease the climber towards the current checkpoint
+      drawn += (target - drawn) * .09;
+      if (Math.abs(target - drawn) < .5) drawn = target;
+      draw(drawn); climber.classList.toggle('is-resting', drawn === target);
+      raf = drawn === target ? 0 : requestAnimationFrame(tick);
+    };
+    const setStep = n => {
+      if (n === active) return; active = n;
+      target = n < 0 ? 0 : at[n];
+      [marks, steps].forEach(list => list.forEach((el, i) => { el.classList.toggle('on', i <= n); el.classList.toggle('is-current', i === n); }));
+      jSec.classList.toggle('at-top', n === at.length - 1);
+      if (still) { drawn = target; draw(drawn); climber.classList.add('is-resting'); } else if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const dawn = jSec.querySelector('.cs-dawn'), summit = marks[marks.length - 1];
+    const placeDawn = () => {   // centre the dawn glow on the summit, wherever the layout puts it
+      const p = dawn.getBoundingClientRect(), r = summit.getBoundingClientRect();
+      dawn.style.setProperty('--sx', `${r.left + r.width / 2 - p.left}px`); dawn.style.setProperty('--sy', `${r.top + r.height / 2 - p.top}px`);
+    };
+    placeDawn(); addEventListener('resize', placeDawn);
+    const wide = matchMedia('(min-width:1024px)');
+    window.__epSetStep = setStep;
+    if (still) { jSec.classList.add('static'); setStep(at.length - 1); }
+    else if (!wide.matches) setStep(at.length - 1);
+  }
+
+  // intro: three title phrases drive a three-photo slideshow; auto every 3s while on screen, paused under the pointer
+  const iv = document.getElementById('intro-slides');
+  if (iv) {
+    const imgs = [...iv.querySelectorAll('.ep-intro-photo')], dots = [...iv.querySelectorAll('.ep-dots button')], phr = [...document.querySelectorAll('.ep-phrase')];
+    let ii = 0, iT, iSeen = false, iHover = false;
+    const iShow = i => { ii = (i + imgs.length) % imgs.length; [imgs, dots, phr].forEach(l => l.forEach((el, k) => el.classList.toggle('is-on', k === ii))); dots.forEach((d, k) => d.setAttribute('aria-current', k === ii)); iRun(); };
+    const iRun = () => { clearTimeout(iT); if (still || !iSeen || iHover) return; iT = setTimeout(() => iShow(ii + 1), 3000); };
+    dots.forEach((d, i) => d.addEventListener('click', () => iShow(i)));
+    phr.forEach((el, i) => { el.addEventListener('mouseenter', () => iShow(i)); el.addEventListener('click', () => iShow(i)); });
+    const grid = iv.closest('.ep-intro-grid');
+    grid.addEventListener('mouseenter', () => { iHover = true; clearTimeout(iT); });
+    grid.addEventListener('mouseleave', () => { iHover = false; iRun(); });
+    new IntersectionObserver(([en]) => { iSeen = en.isIntersecting; iRun(); }, { threshold: 0.4 }).observe(iv);
+  }
+  // 4 pillars (temple): a column, the arrows or the arrow keys open a pillar; untouched, it steps on every 6s while on screen
+  const pCols = [...document.querySelectorAll('.ep-col')];
+  if (pCols.length) {
+    const pBodies = [...document.querySelectorAll('[data-pillar-body]')], pRings = [...document.querySelectorAll('.ep-ring')], pPanel = document.getElementById('pillar-panel');
+    let pi = 0, pT, pAuto = !still, pSeen = false;
+    const pShow = (i, focus) => {
+      i = (i + pCols.length) % pCols.length;       pi = i;
+      pCols.forEach((c, k) => { const on = k === i; c.classList.toggle('is-on', on); c.setAttribute('aria-selected', on); c.tabIndex = on ? 0 : -1; });
+      pPanel.setAttribute('aria-labelledby', pCols[i].id);
+      if (focus) pCols[i].focus();
+      pBodies.forEach((x, k) => x.classList.toggle('is-on', k === i));
+      document.getElementById('pillar-count').textContent = i + 1;
+      pRun();
+    };
+    const pRun = () => { clearTimeout(pT); pRings.forEach(r => r.classList.remove('run')); if (!pAuto || !pSeen) return; const r = pRings[pi]; void r.getBoundingClientRect(); r.classList.add('run'); pT = setTimeout(() => pShow(pi + 1), 6000); };
+    const pStop = () => { pAuto = false; clearTimeout(pT); pRings.forEach(r => r.classList.remove('run')); };
+    pCols.forEach((c, i) => {
+      c.addEventListener('click', () => { pStop(); pShow(i); });
+      c.addEventListener('mouseenter', () => { pStop(); pShow(i); });
+      c.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pStop(); pShow(pi + d, true); } });
+    });
+    document.querySelectorAll('[data-pillar]').forEach(b => b.addEventListener('click', () => { pStop(); pShow(pi + +b.dataset.pillar); }));
+    let sx = null;   // swipe on the card (stacked layout)
+    pPanel.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sx = e.clientX; });
+    pPanel.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { pStop(); pShow(pi + (dx < 0 ? 1 : -1)); } });
+    new IntersectionObserver(([en]) => { pSeen = en.isIntersecting; pSeen ? pRun() : clearTimeout(pT); }, { threshold: 0.4 }).observe(pPanel);
+  }
+  // CTA symbol (homepage): build it once it is well into view
+  const mark = document.querySelector('.cta-mark');
+  if (mark) {
+    const play = () => { mark.classList.add('play'); setTimeout(() => mark.classList.add('settled'), still ? 0 : 2000); };
+    if (!('IntersectionObserver' in window) || still) play();
+    else { const mo = new IntersectionObserver(([en]) => { if (en.isIntersecting) { play(); mo.disconnect(); } }, { threshold: 0.6 }); mo.observe(mark); }
+  }
+  // EduPartner journey: no pin - the climb follows the stage as it scrolls up through the viewport
+  const epStage = document.getElementById('cs-stage');
+  if (epStage && !still) {
+    const epWide = matchMedia('(min-width:1024px)');
+    const climb = () => {
+      if (!epWide.matches) return;
+      const r = epStage.getBoundingClientRect(), n = epStage.querySelectorAll('.cs-mark').length;
+      const p = (innerHeight * .8 - r.top) / r.height;   // 0 when the stage top reaches 80% of the viewport, 1 one stage-height later
+      window.__epSetStep && window.__epSetStep(p < 0 ? -1 : Math.min(n - 1, Math.floor(p * n)));
+    };
+    addEventListener('scroll', climb, { passive: true }); addEventListener('resize', climb); requestAnimationFrame(climb);
+  }
+
+})();
+</script>
+</body>
+</html>
