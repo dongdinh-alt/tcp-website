@@ -103,6 +103,29 @@ CSS = r"""
 .sr-empty h2{font-family:var(--font-display);font-size:24px;font-weight:600;line-height:30px;color:var(--ink)}
 .sr-empty p{font-size:16px;line-height:24px;color:var(--ink-muted)}
 .sr-empty .sr-chips{justify-content:center;margin:12px 0 0}
+.sr-tab{white-space:nowrap;flex:none}   /* a label never breaks onto two lines */
+@media(max-width:767px){
+.sr-main{padding-top:48px}
+.sr-tabs{top:68px;gap:20px;margin:0 -16px 20px;padding:0 16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}   /* one row that scrolls sideways, edge to edge */
+.sr-tabs::-webkit-scrollbar{display:none}
+.sr-tab{gap:6px;padding:14px 0 12px;font-size:15px;line-height:20px}
+.sr-tab span{min-width:20px;height:20px;padding:0 6px;font-size:11px;line-height:20px}
+.sr-chips{margin:-4px 0 20px}
+.sr-group + .sr-group{margin-top:32px}
+.sr-group-head{margin-bottom:4px}
+.sr-group-head h2{font-size:22px;line-height:28px}
+.sr-more{font-size:14px;line-height:20px}
+.sr-row{grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0}   /* compact row: thumbnail + text, the arrow goes */
+.sr-thumb{aspect-ratio:1/1;border-radius:var(--r-md)}
+.sr-go{display:none}
+.sr-body{gap:4px}
+.sr-kind{flex-wrap:wrap;gap:4px 6px;font-size:12px;line-height:16px}
+.sr-kind .ev-type{height:22px;padding:0 8px;font-size:11px}
+.sr-title{font-size:16px;line-height:22px;letter-spacing:-.1px}
+.sr-desc{font-size:14px;line-height:20px}
+.sr-empty{padding:48px 0 24px}
+.sr-empty h2{font-size:20px;line-height:26px}
+}
 """
 
 SEARCH_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
