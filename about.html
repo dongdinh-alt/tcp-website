@@ -162,7 +162,7 @@
         </div>
       </div>
       <a class="nav-link" href="about.html" aria-current="page">Về chúng tôi</a>
-      <div class="nav-m-extra"><a class="nav-link" href="certificate.html">Tra cứu chứng chỉ</a><a class="btn btn-primary btn-md" href="#ket-noi">Kết nối ngay</a></div>
+      <div class="nav-m-extra"><a class="btn btn-primary btn-md" href="#ket-noi">Kết nối ngay</a></div>
     </nav>
     <div class="nav-tools">
       <a href="#" class="nav-lang" lang="en" aria-label="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>EN</a>
@@ -380,6 +380,7 @@
     if (!panel.dataset.unit) {   // Training: a link to the full catalogue under the pillar tabs
       const all = document.createElement('a'); all.className = 'mt-all btn-text'; all.href = 'training.html';
       all.innerHTML = 'Xem tất cả chương trình <span class="arr" aria-hidden="true">→</span>'; tabs.appendChild(all);
+      const cert = all.cloneNode(); cert.href = 'certificate.html'; cert.innerHTML = 'Tra cứu chứng chỉ <span class="arr" aria-hidden="true">→</span>'; tabs.appendChild(cert);   // second link: certificate lookup
     }
   });
   document.querySelectorAll('.dd').forEach(dd => {
@@ -452,6 +453,7 @@
       if (!ch.querySelector('.dd-panel').dataset.unit) {   // Training: the full catalogue after the pillars, like the desktop mega menu
         const all = document.createElement('a'); all.className = 'm-row m-all'; all.href = 'training.html';
         all.innerHTML = `<span>Xem tất cả khóa học</span>${icoNext}`; inner.appendChild(all);
+        const cert = all.cloneNode(); cert.href = 'certificate.html'; cert.innerHTML = `<span>Tra cứu chứng chỉ</span>${icoNext}`; inner.appendChild(cert);   // then the certificate lookup
       }
       mainList.append(t, sub);
     } else if (ch.matches('a.nav-link')) {

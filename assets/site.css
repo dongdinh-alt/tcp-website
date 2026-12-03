@@ -286,6 +286,7 @@ img{display:block;max-width:100%}
 .mt-tab.is-active{background:var(--surface-indigo);color:var(--primary)}
 .mt-tab.is-active svg{color:var(--primary);transform:translateX(2px)}
 .mt-all{margin:8px 12px 4px;padding-top:12px;border-top:1px solid var(--hairline);font-size:15px}
+.mt-all + .mt-all{margin-top:0;padding-top:4px;border-top:0}   /* second link (Tra cứu chứng chỉ) sits right under the first */
 .mt-pane{grid-column:2;grid-row:1;display:none;grid-template-columns:1fr;align-content:start;gap:2px;padding:4px 8px 4px 20px}
 .mt-pane.is-active{display:grid;animation:mtIn .25s ease both}
 .mt-pane .mega-label{display:none}
@@ -798,7 +799,8 @@ img{display:block;max-width:100%}
   .m-row.m-pillar{font-size:15px;font-weight:500;line-height:21px;padding:11px 0;color:var(--ink)}
   .m-sub-in > .m-row:last-child{border-bottom:0}
   .m-row.m-leaf{font-size:15px;font-weight:500;line-height:21px;padding:12px 0}
-  .m-row.m-all{font-size:15px;font-weight:600;line-height:21px;padding:12px 0;color:var(--primary-bright)}   /* "see all" link closing the Training list */
+  .m-row.m-all{font-size:15px;font-weight:600;line-height:21px;padding:12px 0;color:var(--primary);transition:color var(--dur-fast)}   /* Training links (see all, certificate lookup): DS text-button colours, like the desktop menu */
+  .m-row.m-all:hover,.m-row.m-all:active{color:var(--primary-bright)}
   .m-row.m-all svg{color:currentColor}
   .m-back{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0;padding:7px 14px 7px 8px;border:0;border-radius:var(--r-full);background:var(--surface-indigo);font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-secondary);cursor:pointer}
   .m-title{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;letter-spacing:-.4px;color:var(--ink);margin:14px 0 4px}

@@ -287,7 +287,8 @@
 .crt-doc img{width:100%;height:auto;box-shadow:0 12px 32px rgba(11,11,64,.08)}
 .crt-side{display:flex;flex-direction:column;gap:24px;padding:8px 8px 8px 0}
 .crt-side h1{margin-top:8px;font-family:var(--font-display);font-size:28px;font-weight:600;line-height:34px;letter-spacing:-.5px;color:var(--ink);text-wrap:balance}
-.crt-verified{align-self:flex-start;margin-top:12px}
+.crt-verified{gap:6px;margin-top:12px}
+.crt-verified svg{flex:none;margin-left:-2px}
 .crt-actions{display:flex;flex-direction:column;gap:12px}
 .crt-actions .btn{width:100%}
 .crt-share{display:flex;align-items:center;gap:12px;font-size:15px;line-height:22px;color:var(--ink-secondary)}
@@ -369,7 +370,7 @@ body *{visibility:hidden}
         </div>
       </div>
       <a class="nav-link" href="about.html">Về chúng tôi</a>
-      <div class="nav-m-extra"><a class="nav-link" href="certificate.html">Tra cứu chứng chỉ</a><a class="btn btn-primary btn-md" href="#ket-noi">Kết nối ngay</a></div>
+      <div class="nav-m-extra"><a class="btn btn-primary btn-md" href="#ket-noi">Kết nối ngay</a></div>
     </nav>
     <div class="nav-tools">
       <a href="#" class="nav-lang" lang="en" aria-label="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>EN</a>
@@ -404,7 +405,7 @@ body *{visibility:hidden}
     fb: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H8v3h2.5V21h3z"/></svg>',
     li: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H3.8V20h3.1V8.6zM5.3 3.6a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13.5c0-3.1-1.7-4.6-4-4.6-1.8 0-2.6 1-3.1 1.7V8.6H10V20h3.1v-5.6c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.2v-6.5z"/></svg>',
     mail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+    seal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>',
     none: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 9l6 4M15 9l-6 4"/></svg>',
   };
   const crtCrumbs = (...items) => `<nav class="crumbs" aria-label="Breadcrumb" data-ab><a href="${crtHome}">Trang chủ</a>${items.map(([t, h]) => `<span aria-hidden="true">/</span>${h ? `<a href="${h}">${crtEsc(t)}</a>` : `<span aria-current="page">${crtEsc(t)}</span>`}`).join('')}</nav>`;
@@ -468,7 +469,7 @@ body *{visibility:hidden}
       <article class="crt-detail" data-ab>
         <div class="crt-doc"><img src="assets/cert-sample.jpg" alt="Chứng chỉ ${crtEsc(k.title)} cấp cho ${crtEsc(s.name)}" width="1584" height="1120"></div>
         <div class="crt-side">
-          <div><p class="overline">${k.cat}</p><h1>${crtEsc(k.title)}</h1><span class="badge badge-primary crt-verified">${crtIco.check}Chứng chỉ hợp lệ</span></div>
+          <div><p class="overline">${k.cat}</p><h1>${crtEsc(k.title)}</h1><span class="tag tag-wash crt-verified">${crtIco.seal}Chứng chỉ hợp lệ</span></div>
           <div class="crt-actions"><button type="button" class="btn btn-primary btn-md" data-crt="print">${crtIco.download}Tải xuống PDF</button><button type="button" class="btn btn-secondary btn-md" data-crt="copy">${crtIco.link}Sao chép đường dẫn</button></div>
           <div class="crt-share"><span>Chia sẻ qua:</span><a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=${link}" target="_blank" rel="noopener" aria-label="Chia sẻ qua Facebook">${crtIco.fb}</a><a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${link}" target="_blank" rel="noopener" aria-label="Chia sẻ qua LinkedIn">${crtIco.li}</a><a class="icon-btn" href="mailto:?subject=${encodeURIComponent('Chứng chỉ ' + k.title)}&body=${link}" aria-label="Chia sẻ qua email">${crtIco.mail}</a></div>
           <dl class="crt-fields"><div><dt>ID chứng chỉ</dt><dd class="crt-id">${c.id}</dd></div><div><dt>Ngày cấp</dt><dd>${crtDate(c.date)}</dd></div><div><dt>Tên khóa học</dt><dd>${crtEsc(k.title)}</dd></div><div><dt>Họ tên học viên</dt><dd>${crtEsc(s.name)}</dd></div></dl>
@@ -595,6 +596,7 @@ body *{visibility:hidden}
     if (!panel.dataset.unit) {   // Training: a link to the full catalogue under the pillar tabs
       const all = document.createElement('a'); all.className = 'mt-all btn-text'; all.href = 'training.html';
       all.innerHTML = 'Xem tất cả chương trình <span class="arr" aria-hidden="true">→</span>'; tabs.appendChild(all);
+      const cert = all.cloneNode(); cert.href = 'certificate.html'; cert.innerHTML = 'Tra cứu chứng chỉ <span class="arr" aria-hidden="true">→</span>'; tabs.appendChild(cert);   // second link: certificate lookup
     }
   });
   document.querySelectorAll('.dd').forEach(dd => {
@@ -667,6 +669,7 @@ body *{visibility:hidden}
       if (!ch.querySelector('.dd-panel').dataset.unit) {   // Training: the full catalogue after the pillars, like the desktop mega menu
         const all = document.createElement('a'); all.className = 'm-row m-all'; all.href = 'training.html';
         all.innerHTML = `<span>Xem tất cả khóa học</span>${icoNext}`; inner.appendChild(all);
+        const cert = all.cloneNode(); cert.href = 'certificate.html'; cert.innerHTML = `<span>Tra cứu chứng chỉ</span>${icoNext}`; inner.appendChild(cert);   // then the certificate lookup
       }
       mainList.append(t, sub);
     } else if (ch.matches('a.nav-link')) {
