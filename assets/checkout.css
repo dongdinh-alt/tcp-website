@@ -1,0 +1,138 @@
+/* Checkout flow: checkout.html, payment.html, result.html (behaviour in assets/checkout.js).
+   Focused layout from the Figma flow: logo-only header, no footer, form or status on the left, order summary on the right. */
+
+/* colours: Danger is the DS token; Success is the DS "Success" swatch (var(--success)) */
+body.ck{--success:var(--success);--danger-tint:rgba(223,53,0,.07);--success-tint:rgba(26,127,75,.1);background:var(--surface-indigo)}
+.ck-top{height:72px;display:flex;align-items:center;justify-content:center;background:#fff;border-bottom:1px solid var(--hairline)}
+.ck-top .logo{height:30px;width:auto;color:var(--primary);display:block}
+.ck-main{max-width:1192px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+.ck-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.ck-back{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-muted);transition:color var(--dur-fast)}
+.ck-back:hover{color:var(--primary)}
+.ck-h1{margin-top:4px;font-family:var(--font-display);font-size:36px;font-weight:600;line-height:40px;letter-spacing:-0.8px;color:var(--ink)}
+.ck-card{padding:28px;border-radius:var(--r-xl);background:#fff;box-shadow:var(--shadow-card)}
+.ck-card[hidden]{display:none}
+.ck-card > h2{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.ck-card .ck-sub{margin-top:6px;font-size:16px;line-height:24px;color:var(--ink-muted)}
+.ck-card h3{margin-top:24px;font-family:var(--font-display);font-size:16px;font-weight:600;line-height:22px;color:var(--ink)}
+.ck-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ck-fields .is-wide{grid-column:1 / -1}
+.ck-fields .field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ck-card textarea.text-field{height:96px;padding:12px 16px;resize:vertical}
+/* DS checkbox: 20px, 4px radius, 1.5px Border Strong; checked fills Primary Bright */
+.ck-check{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:16px;line-height:24px;color:var(--ink);cursor:pointer}
+.ck-check input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--border-strong);border-radius:var(--r-xs);background:#fff center/14px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+.ck-check input:checked{background-color:var(--primary-bright);border-color:var(--primary-bright);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E")}
+.ck-check input:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
+
+/* Summary */
+.ck-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:12px}
+.ck-sum{padding:24px;border-radius:var(--r-xl);background:#fff;box-shadow:var(--shadow-card)}
+.ck-sum-title{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.ck-group{margin-top:20px}
+.ck-group .ct-group-head{padding-bottom:8px}
+.ck-group .ct-group-head h3{font-size:16px;line-height:22px}
+.ck-line{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:start;padding:8px 0}
+.ck-line img{width:84px;height:48px;object-fit:cover;border-radius:var(--r-md);background:var(--surface-indigo)}
+.ck-line b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink)}
+.ck-line span{display:block;margin-top:2px;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.ck-line span:empty{display:none}
+.ck-line-price{display:flex;flex-direction:column;align-items:flex-end;font-size:14px;line-height:20px;color:var(--ink);white-space:nowrap}
+.ck-line-price s{font-size:12px;line-height:16px;color:var(--ink-subtle)}
+.ck-line-price em{font-style:normal;color:var(--primary-bright)}
+.ck-totals{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline)}
+.ck-totals div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:16px;line-height:24px;color:var(--ink-secondary)}
+.ck-totals div + div{margin-top:8px}
+.ck-totals dd{font-weight:600;color:var(--ink)}
+.ck-totals .is-off dt,.ck-totals .is-off dd{color:var(--success)}
+.ck-totals .is-total dt{font:600 16px/22px var(--font-display);color:var(--ink)}
+.ck-totals .is-total dd{font:600 24px/28px var(--font-display);letter-spacing:-0.4px;color:var(--secondary)}
+.ck-ship-note{margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-indigo);border-left:3px solid var(--primary-bright);font-size:14px;line-height:20px;color:var(--ink-secondary)}
+.ck-note{margin-top:14px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.ck-note a{color:var(--primary);font-weight:600}
+/* result page receipt */
+.ck-receipt-dl{margin-top:16px}
+.ck-dl.ck-receipt-dl div{grid-template-columns:108px minmax(0,1fr);gap:12px;font-size:14px;line-height:20px}
+.ck-receipt-lines{margin-top:16px;padding-top:12px;border-top:1px solid var(--hairline)}
+.ck-totals .is-paid dt{font:600 16px/22px var(--font-display);color:var(--ink)}
+.ck-totals .is-paid dd{font:700 20px/28px var(--font-display);color:var(--ink)}
+.ck-receipt-notes .ck-note{margin-top:16px}
+.ck-receipt-notes .ck-ship-note{margin-top:12px}
+
+/* Voucher */
+.ck-voucher-form,.ck-voucher-on{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 16px;border:1px solid var(--hairline);border-radius:var(--r-lg);background:#fff;color:var(--primary-bright);transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
+.ck-voucher-form:focus-within{border-color:var(--primary-bright);box-shadow:0 0 0 1px var(--primary-bright)}
+.ck-voucher-form input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:400 16px/24px var(--font-body);color:var(--ink);text-transform:uppercase}
+.ck-voucher-form input::placeholder{text-transform:none;color:var(--ink-subtle)}
+.ck-voucher-on span{flex:1;font-size:16px;line-height:24px;color:var(--ink)}
+.ck-voucher-on button{width:40px;height:40px;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--danger);cursor:pointer;transition:background var(--dur-fast)}
+.ck-voucher-on button:hover{background:var(--danger-tint)}
+.ck-v-msg{margin:6px 16px 0;font-size:13px;font-weight:500;line-height:18px;color:var(--danger)}
+.ck-v-msg:empty{display:none}
+.ck-pay{width:100%}   /* DS default button: 48px, Button-lg */
+.ck-msg{font-size:13px;font-weight:500;line-height:18px;text-align:center;color:var(--danger)}
+.ck-msg:empty{display:none}
+.ck-terms{font-size:13px;line-height:18px;text-align:center;color:var(--ink-muted)}
+.ck-terms a{color:var(--primary);text-decoration:underline;text-underline-offset:2px}
+
+/* QR payment */
+.ck-pay-head h1{margin-top:8px;font-family:var(--font-display);font-size:24px;font-weight:600;line-height:28px;letter-spacing:-0.4px;color:var(--ink)}
+.ck-pay-head p{margin-top:10px;font-size:16px;line-height:24px;color:var(--ink-secondary)}
+.ck-pay-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:center;margin-top:28px}
+.ck-qr-box{position:relative;padding:28px 20px 20px;border:1px solid var(--hairline);border-radius:var(--r-xl);text-align:center}
+.ck-timer{position:absolute;top:-13px;left:50%;transform:translateX(-50%);height:26px;padding:0 12px;border:1px solid var(--hairline);border-radius:var(--r-full);background:var(--primary-wash);font:600 14px/24px var(--font-display);color:var(--primary);white-space:nowrap}
+.ck-qr{width:168px;height:168px;margin:0 auto 16px}
+.ck-qr svg{width:100%;height:100%;display:block}
+.ck-qr-box .btn{width:100%;justify-content:center}
+.ck-expired{display:none;position:absolute;inset:0;border-radius:var(--r-xl);background:rgba(255,255,255,.94);flex-direction:column;align-items:center;justify-content:center;gap:12px;font:600 16px/22px var(--font-display);color:var(--ink)}
+.ck-qr-box.is-expired .ck-expired{display:flex}
+.ck-qr-box.is-expired .ck-timer{background:var(--danger-tint);color:var(--danger)}
+.ck-bank{display:flex;flex-direction:column;gap:10px}
+.ck-bank-row{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:12px}
+.ck-bank-row dt{font-size:16px;line-height:24px;color:var(--ink-secondary)}
+.ck-bank-row dd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:4px 8px 4px 16px;border:1px solid var(--hairline);border-radius:var(--r-lg);font:500 16px/24px var(--font-display);color:var(--ink)}
+.ck-copy{flex:none;gap:4px}   /* DS btn-secondary btn-sm */
+.ck-copy.is-done{background:var(--success-tint);color:var(--success)}
+.ck-warn{display:flex;align-items:center;gap:10px;margin-top:24px;padding:12px 16px;border-radius:var(--r-lg);background:var(--danger-tint);font:600 14px/20px var(--font-display);color:var(--danger)}
+.ck-recap h2{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.ck-recap h3{margin-top:16px}
+.ck-recap hr{margin:24px 0;border:0;border-top:1px solid var(--hairline)}
+.ck-dl{margin-top:8px}
+.ck-dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:4px 0;font-size:16px;line-height:24px}
+.ck-dl dt{color:var(--ink-muted)}
+.ck-dl dd{min-width:0;color:var(--ink);overflow-wrap:anywhere}   /* long emails wrap instead of spilling out of the card */
+
+/* Result */
+.ck-result{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 48px;text-align:center}
+.ck-state{display:block;width:80px;height:80px;margin-bottom:8px}
+.ck-lottie > img,.ck-lottie > svg{display:block;width:100%!important;height:100%!important}   /* result icon: Lottie check / cross (assets/success-check.json, failed-cross.json), static SVG until it loads */   /* status illustrations: assets/status-success.svg, status-failed.svg */
+.ck-result h1{font-family:var(--font-display);font-size:36px;font-weight:600;line-height:40px;letter-spacing:-0.8px;color:var(--ink)}
+.ck-result > p:not(.overline){max-width:560px;font-size:16px;line-height:24px;color:var(--ink-secondary)}
+.ck-result .btn{margin-top:10px}
+.ck-thanks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px}
+.ck-thanks[hidden]{display:none}
+.ck-thanks img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-md)}
+.ck-thanks h2{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
+.ck-thanks p{margin-top:8px;font-size:16px;line-height:24px;color:var(--ink-secondary)}
+.ck-foot-note{font-size:13px;line-height:18px;text-align:center;color:var(--ink-muted)}
+.ck-foot-note a{color:var(--primary);font-weight:600}
+.ck-foot-note .ck-policy{display:inline-block;font-weight:500;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+
+/* responsive: one column on tablet and phone, summary under the form */
+@media(max-width:991px){
+.ck-main{grid-template-columns:minmax(0,1fr)}
+.ck-side{position:static}
+}
+@media(max-width:767px){
+.ck-main{padding:24px 16px 64px;gap:20px}
+.ck-h1,.ck-result h1{font-size:28px;line-height:34px;letter-spacing:-0.6px}
+.ck-card{padding:20px}
+.ck-fields{grid-template-columns:minmax(0,1fr)}
+.ck-pay-body{grid-template-columns:minmax(0,1fr);gap:24px}
+.ck-qr-box{width:100%;max-width:280px;margin:0 auto}
+.ck-bank-row{grid-template-columns:minmax(0,1fr);gap:6px}
+.ck-bank-row dd{min-width:0;overflow-wrap:anywhere}
+.ck-result{padding:32px 20px}
+.ck-thanks{grid-template-columns:minmax(0,1fr)}
+.ck-dl div{gap:8px}
+}

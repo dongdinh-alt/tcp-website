@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+input{text-overflow:ellipsis}input::placeholder{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}   /* long placeholders end in … instead of being cut */
 
 :root{
   /* Colors — TCP palette */
@@ -29,6 +30,8 @@
   --hairline:#e8e8e8;
   --border-strong:#b1b5c0;
   --danger:#df3500;
+  --success:#1a7f4b;   /* positive states: added to cart, savings, paid */
+  --warning:#f5a524;   /* ratings, attention */
   --media-fill:#eeeff3;
 
   /* Translucent */
@@ -50,6 +53,9 @@
   --shadow-card:rgba(0,0,0,0) 0 0 0 0,rgba(0,0,0,0) 0 0 0 0,rgba(13,15,21,.04) 0 4px 8px 0;
   --shadow-menu:0 22px 40px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04);
   --shadow-overlay:rgba(0,0,0,.35) 0 5px 15px 0;
+  --shadow-hover:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04);   /* raised card on hover (ink tint) */
+  --shadow-hover-deep:0 20px 40px rgba(11,11,64,.12),0 4px 10px rgba(11,11,64,.06);   /* raised card on hover (navy tint, content pages) */
+  --shadow-accent:0 6px 18px rgba(242,85,44,.35);   /* Secondary orange glow under accent buttons */
 
   /* Type */
   --font-display:'Plus Jakarta Sans',system-ui,sans-serif;
@@ -57,6 +63,13 @@
   --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
 
   /* Radius */
+  /* Motion */
+  --ease:cubic-bezier(.22,1,.36,1);   /* default: quick start, soft landing */
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);   /* slight overshoot for playful pops */
+  --dur-fast:.2s;   /* hovers, colour changes */
+  --dur-base:.3s;   /* small moves, panels */
+  --dur-slow:.6s;   /* card zooms, section reveals */
+
   --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-cta:32px;--r-full:9999px;
 }
 
@@ -179,6 +192,8 @@ h3.sub{font-family:var(--font-display);font-size:22px;font-weight:600;line-heigh
 .chip:hover,.chip.is-hover{border-color:var(--ink)}
 .chip.is-selected{background:var(--primary-bright);color:#fff;border-color:var(--primary-bright)}
 .chip svg{width:14px;height:14px}
+.chip.chip-sm{height:32px;padding:0 12px;gap:4px;font-size:14px;line-height:20px}   /* small chip: same shape as the sm button */
+.chip.chip-sm svg{width:12px;height:12px}
 .badge{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:var(--r-full);font-family:var(--font-display);font-size:12px;font-weight:700;line-height:1}
 .badge-accent{background:var(--secondary);color:#fff}
 .badge-primary{background:var(--primary);color:#fff}
@@ -333,7 +348,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 
 /* Cards */
 .card{width:260px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:16px;transition:background-color .25s,border-color .2s,box-shadow .2s}
-.card:hover,.card.is-hover{background-color:rgba(255,255,255,.92);box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.card:hover,.card.is-hover{background-color:rgba(255,255,255,.92);box-shadow:var(--shadow-hover)}
 .card .img{height:140px;border-radius:var(--r-md);background:var(--gradient-hero)}
 .card h5{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
 .card p{font-size:16px;line-height:24px;color:var(--ink-muted)}
@@ -397,7 +412,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .ic-cta{margin-top:12px}
 .course-card,.expert-card{width:280px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:12px 12px 16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .expert-card{width:240px}
-.course-card:hover,.course-card.is-hover,.expert-card:hover,.expert-card.is-hover{box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.course-card:hover,.course-card.is-hover,.expert-card:hover,.expert-card.is-hover{box-shadow:var(--shadow-hover)}
 .cc-media{position:relative;height:160px;border-radius:var(--r-md);overflow:hidden;background:var(--gradient-hero)}
 .course-card .cc-media{height:auto;aspect-ratio:16/10}
 .course-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%}
@@ -415,7 +430,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .sherpa-demo .cc-media.photo{height:auto;aspect-ratio:4/3;border-radius:var(--r-xl)}
 .sherpa-demo .cc-media.photo::before{display:none}
 .sherpa-demo .cc-media.photo img{object-position:center 30%}
-.sherpa-demo .cc-go{position:absolute;right:12px;bottom:25px;z-index:2;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);color:#fff;box-shadow:0 6px 18px rgba(242,85,44,.35)}
+.sherpa-demo .cc-go{position:absolute;right:12px;bottom:25px;z-index:2;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);color:#fff;box-shadow:var(--shadow-accent)}
 .sherpa-demo .cc-body{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 76px);padding:10px 16px 12px;gap:2px;border-radius:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 6px 18px rgba(11,11,64,.14)}
 .course-card:hover .cc-media img,.course-card.is-hover .cc-media img,.expert-card:hover .cc-media img,.expert-card.is-hover .cc-media img{transform:scale(1.06)}
 .cc-media .badge{position:absolute;top:10px;left:10px}
@@ -439,7 +454,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .topic-tile{width:200px;display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);box-shadow:var(--shadow-card);transition:box-shadow .2s}
 .topic-tile b{font-family:var(--font-display);font-size:16px;font-weight:600;line-height:22px;color:var(--ink)}
 .topic-tile .tt-count{font-size:13px;line-height:18px;color:var(--ink-muted);margin-top:-8px}
-.topic-tile:hover,.topic-tile.is-hover{box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04)}
+.topic-tile:hover,.topic-tile.is-hover{box-shadow:var(--shadow-hover)}
 .topic-tile:hover .uc-icon,.topic-tile.is-hover .uc-icon{background:var(--secondary);color:#fff;border-color:transparent}
 .impact-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);overflow:hidden}
 .impact-stat{display:flex;flex-direction:column;gap:12px;padding:24px}
@@ -448,7 +463,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .impact-stat .stat-num i{font-style:normal;color:var(--primary)}
 .impact-stat .stat-label{margin-top:0}
 /* testimonial: one card type. Big quote, then a byline under a solid hairline divider (person left, course right) */
-.t-card{display:flex;flex-direction:row;align-items:stretch;gap:32px;width:100%;max-width:880px;min-height:300px;background:#fff;border:0;border-radius:var(--r-xl);padding:0 32px 0 0;overflow:hidden;box-shadow:0 12px 32px rgba(13,15,21,.08),0 2px 6px rgba(13,15,21,.04);margin:0}
+.t-card{display:flex;flex-direction:row;align-items:stretch;gap:32px;width:100%;max-width:880px;min-height:300px;background:#fff;border:0;border-radius:var(--r-xl);padding:0 32px 0 0;overflow:hidden;box-shadow:var(--shadow-hover);margin:0}
 .t-photo{flex:none;width:300px;align-self:stretch;overflow:hidden}
 .t-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .t-photo:has(.t-ini){background:var(--gradient-twilight)}
@@ -637,6 +652,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .section.visible,.hero.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.section,.hero{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../../assets/select.css">
 </head>
 <body>
 
@@ -728,7 +744,8 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="color-token"><div class="color-swatch" style="background:#b1b5c0"></div><div class="color-info"><div class="color-name">Border Strong</div><div class="color-hex">#b1b5c0</div><div class="color-role">Outline buttons, hover borders</div></div></div>
       <div class="color-token"><div class="color-swatch" style="background:#df3500"></div><div class="color-info"><div class="color-name">Danger</div><div class="color-hex">#df3500</div><div class="color-role">Errors, destructive badges</div></div></div>
       <div class="color-token"><div class="color-swatch" style="background:#eeeff3"></div><div class="color-info"><div class="color-name">Media Fill</div><div class="color-hex">#eeeff3</div><div class="color-role">Image placeholders</div></div></div>
-      <div class="color-token"><div class="color-swatch" style="background:#1a7f4b"></div><div class="color-info"><div class="color-name">Success</div><div class="color-hex">#1a7f4b</div><div class="color-role">“Added to cart” button state</div></div></div>
+      <div class="color-token"><div class="color-swatch" style="background:var(--success)"></div><div class="color-info"><div class="color-name">Success <code>--success</code></div><div class="color-hex">#1a7f4b</div><div class="color-role">Positive states: “Added to cart”, savings, paid</div></div></div>
+      <div class="color-token"><div class="color-swatch" style="background:var(--warning)"></div><div class="color-info"><div class="color-name">Warning <code>--warning</code></div><div class="color-hex">#f5a524</div><div class="color-role">Rating stars, attention notes. Urgent text (seats left) uses Danger</div></div></div>
       <div class="color-token"><div class="color-swatch" style="background:#2b35a8"></div><div class="color-info"><div class="color-name">Avatar Ring</div><div class="color-hex">#2b35a8</div><div class="color-role">2px ring around the stacked student avatars on the contact band</div></div></div>
       <div class="color-token"><div class="color-swatch" style="background:#000000"></div><div class="color-info"><div class="color-name">Black</div><div class="color-hex">#000000</div><div class="color-role">Hero backdrop behind the slide video and photos</div></div></div>
     </div>
@@ -826,6 +843,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <h3 class="sub" id="typography-scale">Scale</h3>
     <div class="type-table">
       <div class="type-row"><span class="type-meta">Display</span><span class="type-sample" style="font-size:48px;font-weight:700;line-height:54px;letter-spacing:-1.2px">Drive results</span><span class="type-specs">48px / 700 / 54px / −1.2px</span></div>
+      <div class="type-row"><span class="type-meta">Display-sm</span><span class="type-sample" style="font-size:40px;font-weight:700;line-height:48px;letter-spacing:-1px">Detail page title</span><span class="type-specs">40px / 700 / 48px / −1px · event, article, course, book pages</span></div>
       <div class="type-row"><span class="type-meta">Headline</span><span class="type-sample" style="font-size:36px;font-weight:600;line-height:40px;letter-spacing:-.8px">Critical use cases</span><span class="type-specs">36px / 600 / 40px / −0.8px</span></div>
       <div class="type-row"><span class="type-meta">Group</span><span class="type-sample" style="font-size:24px;font-weight:600;line-height:28px;letter-spacing:-.4px">Solutions by team</span><span class="type-specs">24px / 600 / 28px / −0.4px</span></div>
       <div class="type-row"><span class="type-meta">Eyebrow</span><span class="type-sample" style="font-size:22px;font-weight:500;line-height:24px;color:var(--ink-muted)">Solutions by use case</span><span class="type-specs">22px / 500 / 24px</span></div>
@@ -835,6 +853,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="type-row"><span class="type-meta">Button-lg</span><span class="type-sample" style="font-size:18px;font-weight:500;line-height:24px">Get started</span><span class="type-specs">18px / 500 / 24px</span></div>
       <div class="type-row"><span class="type-meta">Nav</span><span class="type-sample" style="font-size:16px;font-weight:600;line-height:22px;letter-spacing:-.04px">Platform · Solutions · Pricing</span><span class="type-specs">16px / 600 / 22px / −0.04px</span></div>
       <div class="type-row"><span class="type-meta">Body</span><span class="type-sample" style="font-size:16px;line-height:24px;color:var(--ink-muted)">Secondary supporting copy</span><span class="type-specs">16px / 400 / 24px</span></div>
+      <div class="type-row"><span class="type-meta">Body-sm</span><span class="type-sample" style="font-size:15px;line-height:22px;color:var(--ink-muted)">Stat labels, menu links, card meta</span><span class="type-specs">15px / 400–600 / 22px</span></div>
       <div class="type-row"><span class="type-meta">Label</span><span class="type-sample" style="font-size:14px;font-weight:600;line-height:20px;color:var(--ink-muted)">Support &amp; Services</span><span class="type-specs">14px / 600 / 20px</span></div>
       <div class="type-row"><span class="type-meta">Micro</span><span class="type-sample" style="font-size:13px;line-height:18px;color:var(--ink-muted)">© Talent Connect Plus · Legal</span><span class="type-specs">13px / 400 / 18px</span></div>
     </div>
@@ -877,6 +896,9 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="shadow-box" style="box-shadow:var(--shadow-card);border:1px solid var(--hairline)"><strong>shadow-card</strong><span>rgba(13,15,21,.04) 0 4px 8px, cards at rest</span></div>
       <div class="shadow-box" style="box-shadow:var(--shadow-menu)"><strong>shadow-menu</strong><span>0 22px 40px / .08, mega menus</span></div>
       <div class="shadow-box" style="box-shadow:var(--shadow-overlay)"><strong>shadow-overlay</strong><span>rgba(0,0,0,.35) 0 5px 15px, modals</span></div>
+      <div class="shadow-box" style="box-shadow:var(--shadow-hover)"><strong>shadow-hover</strong><span>0 12px 32px / .08 ink, cards on hover</span></div>
+      <div class="shadow-box" style="box-shadow:var(--shadow-hover-deep)"><strong>shadow-hover-deep</strong><span>0 20px 40px / .12 navy, content-page cards on hover</span></div>
+      <div class="shadow-box" style="box-shadow:var(--shadow-accent)"><strong>shadow-accent</strong><span>0 6px 18px Secondary / .35, accent buttons</span></div>
     </div>
   </section>
 
@@ -907,6 +929,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 
     <h3 class="sub" id="layout-motion">Motion <span class="cmp-note" style="font-family:var(--font-body)">Hover a card to preview</span></h3>
     <div class="motion-row">
+      <div class="motion-item"><b>Tokens</b><code>--ease cubic-bezier(.22,1,.36,1) · --ease-spring cubic-bezier(.34,1.56,.64,1)<br>--dur-fast .2s · --dur-base .3s · --dur-slow .6s</code><div class="motion-dot" style="transition:transform var(--dur-slow) var(--ease)"></div></div>
       <div class="motion-item"><b>Press</b><code>transform: scale(.97) · 150ms</code><div class="motion-dot" style="transition:transform .15s"></div></div>
       <div class="motion-item"><b>Hover</b><code>buttons scale(1.03) · color 150–200ms ease</code><div class="motion-dot" style="transition:transform .2s ease"></div></div>
       <div class="motion-item"><b>Entrance</b><code>translateY(20px) → 0 · 600ms cubic-bezier(.22,1,.36,1)</code><div class="motion-dot" style="transition:transform .6s cubic-bezier(.22,1,.36,1)"></div></div>
@@ -916,8 +939,8 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <h3 class="sub" id="layout-ambient">Ambient backgrounds <span class="cmp-note" style="font-family:var(--font-body)">Slow, decorative, dark bands only · off under reduced motion</span></h3>
     <div class="ambient-row">
       <figure class="ambient-item">
-        <div class="ambient-demo amb-aurora"></div>
-        <figcaption><b>Aurora</b><span>Primary Bright streaks drifting across a Primary or Primary Deep band, strongest at the top. Two layers: a 300% repeating gradient at .6 opacity over 60s, and a 200% copy blended with screen at .4 over 40s in reverse; blur 14px, saturate 1.7, radial mask.</span><code>Used on: homepage impact band, About GIVE values</code></figcaption>
+        <div class="ambient-demo amb-aurora" data-aurora></div>
+        <figcaption><b>Aurora</b><span>Northern-light curtains hanging from the top of a Primary or Primary Deep band: a wavy, bright lower edge, fine vertical rays in the folds, the old streak palette, #7a8cff at the edge through Primary Bright #4f66fc to #3d52e8 at the tips. WebGL (assets/aurora.js, add <code>data-aurora</code>); half-resolution, draws only on screen, still frame with reduced motion; the CSS streaks remain as the no-WebGL fallback.</span><code>Used on: homepage impact band, About GIVE values</code></figcaption>
       </figure>
       <figure class="ambient-item">
         <div class="ambient-demo amb-dots"><canvas class="ds-dots" aria-hidden="true"></canvas></div>
@@ -1049,7 +1072,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         <div class="icon-demo dark"><span class="t-caption">On dark</span><div class="row"><span class="uc-icon on-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><span class="uc-icon on-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="uc-icon on-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"/></svg></span></div><div class="line"><span class="uc-icon on-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>0968 043 078</div></div>
         <div class="icon-demo light"><span class="t-caption">Gray · utility</span><div class="line"><span class="uc-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>0968 043 078</div><div class="line"><span class="uc-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>support@talentconnectplus.edu.vn</div><div class="line"><span class="uc-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>5 Trương Quốc Dung, Phú Nhuận</div></div>
       </div>
-      <div class="component-desc">One shape for every variant: a 40px circle, a 1px border, and a 20px line glyph on the 24px grid with a 1.8 stroke and round caps and joins. <b>On light</b>: Primary Wash #eef3ff fill, Primary #1f1f6d glyph (13:1), transparent border. <b>On dark</b>: 12% white fill, 1px #ffffff1f (Hairline Glass) border, white glyph. <b>Gray</b>: Surface Subtle #f8f8fa fill, 1px #e8e8e8 border, Ink Secondary #3b3e48 glyph. <b>Active</b>: Secondary #f2552c fill, white glyph, used only when the parent card is hovered or selected.</div>
+      <div class="component-desc">One shape for every variant: a 40px circle, a 1px border, and a 20px line glyph on the 24px grid with a 1.8 stroke and round caps and joins. Stroke follows size: 1.8 for 20–24px glyphs, 2 for 18px arrows, 2.2 for 16px check marks, so small icons keep the same visual weight. <b>On light</b>: Primary Wash #eef3ff fill, Primary #1f1f6d glyph (13:1), transparent border. <b>On dark</b>: 12% white fill, 1px #ffffff1f (Hairline Glass) border, white glyph. <b>Gray</b>: Surface Subtle #f8f8fa fill, 1px #e8e8e8 border, Ink Secondary #3b3e48 glyph. <b>Active</b>: Secondary #f2552c fill, white glyph, used only when the parent card is hovered or selected.</div>
       <ul class="icon-rules">
         <li>Pick the variant from the surface: On light on white, 50% glass and Surface Indigo; On dark on Primary Deep, Indigo Twilight and photos.</li>
         <li>Use On light for brand content: use cases, topic tiles, impact stats, feature lists.</li>
@@ -1180,8 +1203,10 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         <div class="state"><span class="state-label">Hover</span><button class="chip is-hover">Ecommerce</button></div>
         <div class="state"><span class="state-label">Selected</span><button class="chip is-selected" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Media</button></div>
         <div class="state"><span class="state-label">Removable</span><span class="chip">Healthcare <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
+        <div class="state"><span class="state-label">Small</span><button class="chip chip-sm">First Time Manager</button></div>
+        <div class="state"><span class="state-label">Small · selected</span><button class="chip chip-sm is-selected" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Workshop</button></div>
       </div>
-      <div class="component-desc">Same shape as the md button: 40px tall, 0 16px padding, 16px/600, white with a 1px #e8e8e8 border that turns Ink on hover. Selected chips fill with Primary Bright #4f66fc (white text, 4.5:1) and show a leading check, so the state never depends on color alone.</div>
+      <div class="component-desc">Same shape as the md button: 40px tall, 0 16px padding, 16px/600, white with a 1px #e8e8e8 border that turns Ink on hover. Selected chips fill with Primary Bright #4f66fc (white text, 4.5:1) and show a leading check, so the state never depends on color alone. <b>Small</b> (<code>.chip-sm</code>) matches the sm button: 32px tall, 0 12px padding, 14/20 600, 12px icon. Phones (&lt; 768px) use the small size for every chip.</div>
     </div>
 
     <div class="component-card" id="c-badge">
@@ -1212,7 +1237,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         </div>
         <div class="field"><span class="state-label">Textarea</span><label class="field-label" for="f6">How can we help?</label><textarea id="f6" class="text-field" placeholder="Tell us about your goals"></textarea></div>
       </div>
-      <div class="component-desc">48px tall, 0 16px padding, 12px radius, 16px text, 1px #e8e8e8 border (#b1b5c0 on hover). Focus: #4f66fc border plus a 1px ring. Error: #df3500 ring and a 13px/500 message. Labels: 14px/600 Ink, 8px above the field. Disabled fields are #f7f7fb with #a3a6b0 text.</div>
+      <div class="component-desc">48px tall, 0 16px padding, 12px radius, 16px text, 1px #e8e8e8 border (#b1b5c0 on hover). Focus: #4f66fc border plus a 1px ring. Error: #df3500 ring and a 13px/500 message. Labels: 14px/600 Ink, 8px above the field. Disabled fields are #f7f7fb with #a3a6b0 text. Selects never show the browser's own list: they open a designed panel (white, 1px hairline, 12px radius, shadow-menu, 6px padding) with 40px options on 6px radius, Surface Indigo hover, the selected option in Primary 600 with a Primary Bright check, uppercase group labels for optgroups, a search box once a list has more than 12 options, and full keyboard support (assets/select.js).</div>
     </div>
 
     <div class="component-card" id="c-search-selection-controls">
@@ -1643,5 +1668,7 @@ document.querySelectorAll('.ds-dots').forEach(pc => {
 });
 </script>
 
+<script src="../../assets/select.js"></script>
+<script src="../../assets/aurora.js"></script>
 </body>
 </html>

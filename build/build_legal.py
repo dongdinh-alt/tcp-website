@@ -1,5 +1,5 @@
 # Builds the legal pages from build/legal-source.json (content of talentconnectplus.edu.vn/dieu-khoan-su-dung and /chinh-sach-bao-mat):
-#   terms.html   - Điều khoản & Sử dụng
+#   terms.html   - Điều khoản sử dụng
 #   privacy.html - Chính sách bảo mật
 # Layout: each numbered section is one row, number + heading on the left, body on the right. Shell: event-detail.html.
 # Run from the project folder:  python3 build/build_legal.py
@@ -13,7 +13,7 @@ CSS = r"""
 .lg-hero h1{font-family:var(--font-display);font-size:48px;font-weight:700;line-height:54px;letter-spacing:-1.2px;color:var(--ink)}
 .lg-meta{margin-top:12px;font-size:15px;line-height:22px;color:var(--ink-muted)}
 .lg-switch{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border:1px solid var(--hairline);border-radius:var(--r-full);background:#fff}
-.lg-switch a{padding:9px 18px;border-radius:var(--r-full);font:600 15px/21px var(--font-display);color:var(--ink-secondary);transition:background .2s,color .2s}
+.lg-switch a{padding:9px 18px;border-radius:var(--r-full);font:600 15px/21px var(--font-display);color:var(--ink-secondary);transition:background var(--dur-fast),color var(--dur-fast)}
 .lg-switch a:hover{background:var(--surface-indigo);color:var(--ink)}
 .lg-switch a[aria-current]{background:var(--primary);color:#fff}
 .lg-main{padding-top:72px}
@@ -29,6 +29,9 @@ CSS = r"""
 .lg-body li::marker{color:var(--primary-bright)}
 .lg-body strong,.lg-body b{font-weight:600;color:var(--ink)}
 .lg-body a{color:var(--primary);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--primary-tint)}
+.lg-body{overflow-wrap:anywhere}
+@media(max-width:991px){.lg-sec{grid-template-columns:minmax(0,1fr);gap:16px;padding:40px 0}}
+@media(max-width:767px){.lg-hero{padding:96px 0 40px}.lg-sec h2{font-size:22px;line-height:28px}.lg-body{font-size:16px;line-height:26px}}
 """
 
 
@@ -45,12 +48,23 @@ def sections(raw):
     return out
 
 
+# Page names and headings use sentence case like the rest of the site (the source keeps the original WordPress title case;
+# capitalised defined terms inside the legal text are left as written).
+NAMES = {'terms.html': 'Điều khoản sử dụng', 'privacy.html': 'Chính sách bảo mật'}
+KEEP = {'Talent', 'Connect', 'Plus', 'TCP'}
+
+
+def sentence(t):
+    w = t.split(' ')
+    return ' '.join([w[0]] + [x if x in KEEP or not x[:1].isupper() else x[:1].lower() + x[1:] for x in w[1:]])
+
+
 def build(doc, docs):
-    title = html.unescape(doc['title'])
+    title = NAMES.get(doc['file'], html.unescape(doc['title']))
     y, m, d = doc['modified'].split('-')
     cur = ' aria-current="page"'
-    switch = ''.join(f'<a href="{o["file"]}"{cur if o is doc else ""}>{html.unescape(o["title"])}</a>' for o in docs)
-    rows = ''.join(f'<section class="lg-sec" id="muc-{n}"><div><span class="lg-num">{n}</span><h2>{html.escape(t)}</h2></div><div class="lg-body">{b}</div></section>' for n, t, b in sections(doc['content']))
+    switch = ''.join(f'<a href="{o["file"]}"{cur if o is doc else ""}>{NAMES.get(o["file"], html.unescape(o["title"]))}</a>' for o in docs)
+    rows = ''.join(f'<section class="lg-sec" id="muc-{n}"><div><span class="lg-num">{n}</span><h2>{html.escape(sentence(t))}</h2></div><div class="lg-body">{b}</div></section>' for n, t, b in sections(doc['content']))
     main = f'''
 <section class="sheet indigo lg-hero" id="dieu-khoan">
   <div class="wrap">

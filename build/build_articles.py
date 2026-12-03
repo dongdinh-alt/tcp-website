@@ -113,7 +113,7 @@ CSS = r"""
 .nt-head{display:flex;flex-direction:column;gap:12px;max-width:760px;margin-bottom:40px}
 .nt-head h1{font-family:var(--font-display);font-size:48px;font-weight:700;line-height:54px;letter-spacing:-1.2px;color:var(--ink)}
 .nt-desc{font-size:18px;line-height:28px;color:var(--ink-secondary)}
-.nt-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:16px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:#fff;box-shadow:0 24px 48px rgba(11,11,64,.08);transition:box-shadow .3s,border-color .3s}
+.nt-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:16px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:#fff;box-shadow:0 24px 48px rgba(11,11,64,.08);transition:box-shadow var(--dur-base),border-color var(--dur-base)}
 .nt-feature:hover{border-color:var(--primary-tint);box-shadow:0 28px 56px rgba(11,11,64,.14)}
 .nt-feature .nt-media{aspect-ratio:auto;border-radius:var(--r-md)}   /* the featured image keeps its own shape */
 .nt-feature .nt-media img{height:auto}
@@ -125,15 +125,15 @@ CSS = r"""
 .nt-list-head .s-head{margin-bottom:0}
 .nt-count{font-size:15px;line-height:22px;color:var(--ink-muted)}
 .nt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.nt-card{display:flex;flex-direction:column;gap:16px;padding:12px 12px 20px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:#fff;box-shadow:var(--shadow-card);transition:box-shadow .3s,border-color .3s}
-.nt-card:hover{border-color:var(--primary-tint);box-shadow:0 20px 40px rgba(11,11,64,.12),0 4px 10px rgba(11,11,64,.06)}
+.nt-card{display:flex;flex-direction:column;gap:16px;padding:12px 12px 20px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:#fff;box-shadow:var(--shadow-card);transition:box-shadow var(--dur-base),border-color var(--dur-base)}
+.nt-card:hover{border-color:var(--primary-tint);box-shadow:var(--shadow-hover-deep)}
 .nt-media{display:block;overflow:hidden;aspect-ratio:16/10;border-radius:var(--r-md);background:var(--media-fill,var(--primary-wash))}
-.nt-media img{width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.22,1,.36,1)}   /* thumbnails carry designed-in titles: show the whole image, never crop it */
+.nt-media img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--ease)}   /* thumbnails carry designed-in titles: show the whole image, never crop it */
 .nt-card:hover .nt-media img,.nt-feature:hover .nt-media img{transform:scale(1.06)}
 .nt-body{display:flex;flex-direction:column;gap:8px;padding:0 8px;flex:1}
 .nt-meta{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:500;color:var(--ink-muted)}
 .nt-meta i{width:3px;height:3px;border-radius:50%;background:var(--ink-subtle)}
-.nt-title{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:27px;letter-spacing:-0.3px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.nt-title{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:27px;letter-spacing:-0.3px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color var(--dur-fast)}
 .nt-card:hover .nt-title,.nt-feature:hover .nt-title{color:var(--primary)}
 .nt-excerpt{font-size:15px;line-height:23px;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nt-card .btn-text{margin-top:auto;padding-top:8px;font-size:16px}
@@ -155,7 +155,7 @@ CSS = r"""
 .ar-prose h4{margin-top:24px;font-family:var(--font-display);font-size:18px;font-weight:600;line-height:26px;color:var(--ink)}
 .ar-prose h2 + p,.ar-prose h3 + p,.ar-prose h4 + p{margin-top:12px}
 .ar-prose strong,.ar-prose b{font-weight:600;color:var(--ink)}
-.ar-prose a{color:var(--primary);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--primary-tint);transition:color .2s,text-decoration-color .2s}
+.ar-prose a{color:var(--primary);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--primary-tint);transition:color var(--dur-fast),text-decoration-color var(--dur-fast)}
 .ar-prose a:hover{color:var(--primary-bright);text-decoration-color:currentColor}
 .ar-prose ul,.ar-prose ol{margin-top:16px;padding-left:24px}
 .ar-prose li{padding-left:4px}
@@ -172,7 +172,7 @@ CSS = r"""
 .ar-box{padding:24px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:#fff}
 .ar-box-label{font-family:var(--font-display);font-size:12px;font-weight:700;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-muted)}
 .ar-toc ol{list-style:none;margin-top:12px;border-left:1px solid var(--hairline)}
-.ar-toc a{position:relative;display:block;padding:7px 0 7px 16px;font-size:14px;line-height:20px;color:var(--ink-secondary);transition:color .2s}
+.ar-toc a{position:relative;display:block;padding:7px 0 7px 16px;font-size:14px;line-height:20px;color:var(--ink-secondary);transition:color var(--dur-fast)}
 .ar-toc a:hover{color:var(--primary)}
 .ar-toc a.is-active{color:var(--primary);font-weight:600}
 .ar-toc a.is-active::before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--primary-bright)}
@@ -182,6 +182,27 @@ CSS = r"""
 .ar-sub{padding:24px}
 .ar-sub .ed-form-head h2{font-size:20px;line-height:26px}
 .ar-more-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* responsive */
+@media(max-width:991px){
+.ar-hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+.ar-more-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nt-feature{grid-template-columns:minmax(0,1fr);gap:20px}
+.nt-feature .nt-body{padding:0 8px 8px}
+}
+@media(max-width:767px){
+.nt-hero{padding:96px 0 48px}
+.ar-prose{font-size:17px;line-height:28px}
+.ar-hero .crumbs [aria-current]{max-width:180px}
+.ar-more-list,.nt-grid{grid-template-columns:minmax(0,1fr)}
+.nt-grid{gap:12px}
+.nt-card{flex-direction:row;align-items:flex-start;gap:12px;padding:10px}   /* phone: thumbnail beside the title, excerpt hidden */
+.nt-card .nt-media{flex:0 0 120px}
+.nt-card .nt-body{gap:4px;padding:0}
+.nt-card .nt-title{font-size:16px;line-height:22px;letter-spacing:-.1px;-webkit-line-clamp:3}
+.nt-card .nt-excerpt,.nt-card .btn-text{display:none}
+.nt-feature .nt-title{font-size:26px;line-height:32px}
+}
 """
 
 

@@ -62,8 +62,9 @@ def index():
 CSS = r"""
 /* ── Search results page ── */
 .sr-hero{margin-top:0;padding:128px 0 56px}
-.sr-hero h1{font-family:var(--font-display);font-size:40px;font-weight:700;line-height:48px;letter-spacing:-1px;color:var(--ink)}
-.sr-form{display:flex;align-items:center;gap:12px;max-width:760px;margin-top:24px;padding:8px 8px 8px 20px;border:1px solid var(--hairline);border-radius:var(--r-full);background:#fff;box-shadow:0 12px 32px rgba(11,11,64,.08);transition:border-color .2s,box-shadow .2s}
+@media(max-width:767px){.sr-hero{padding:96px 0 40px}}
+.sr-hero h1{font-family:var(--font-display);font-size:48px;font-weight:700;line-height:54px;letter-spacing:-1.2px;color:var(--ink)}
+.sr-form{display:flex;align-items:center;gap:12px;max-width:760px;margin-top:24px;padding:8px 8px 8px 20px;border:1px solid var(--hairline);border-radius:var(--r-full);background:#fff;box-shadow:0 12px 32px rgba(11,11,64,.08);transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
 .sr-form:focus-within{border-color:var(--primary-tint);box-shadow:0 0 0 4px var(--primary-wash),0 12px 32px rgba(11,11,64,.08)}
 .sr-form svg{flex:none;color:var(--ink-muted)}
 .sr-form input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font:500 18px/26px var(--font-display);color:var(--ink)}
@@ -72,7 +73,7 @@ CSS = r"""
 .sr-count b{color:var(--ink);font-weight:600}
 .sr-main{padding-top:64px}   /* clears the hero sheet's rounded bottom, which overlaps this section */
 .sr-tabs{position:sticky;top:84px;z-index:5;display:flex;gap:28px;margin-bottom:32px;border-bottom:1px solid var(--hairline);background:var(--canvas)}
-.sr-tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:18px 0 16px;border:0;background:none;font:600 16px/22px var(--font-display);color:var(--ink-muted);cursor:pointer;transition:color .2s}
+.sr-tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:18px 0 16px;border:0;background:none;font:600 16px/22px var(--font-display);color:var(--ink-muted);cursor:pointer;transition:color var(--dur-fast)}
 .sr-tab:hover{color:var(--ink)}
 .sr-tab span{min-width:24px;height:22px;padding:0 7px;border-radius:var(--r-full);background:var(--surface-indigo);font-size:12px;line-height:22px;text-align:center;color:var(--ink-muted)}
 .sr-tab.is-active{color:var(--primary)}
@@ -82,21 +83,21 @@ CSS = r"""
 .sr-group + .sr-group{margin-top:48px}
 .sr-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
 .sr-group-head h2{font-family:var(--font-display);font-size:24px;font-weight:600;line-height:30px;letter-spacing:-0.4px;color:var(--ink)}
-.sr-more{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:600 15px/22px var(--font-display);color:var(--primary);cursor:pointer;transition:color .2s}
+.sr-more{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:600 15px/22px var(--font-display);color:var(--primary);cursor:pointer;transition:color var(--dur-fast)}
 .sr-more:hover{color:var(--primary-bright)}
 .sr-list{display:flex;flex-direction:column}
 .sr-row{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--hairline)}
 .sr-row:last-child{border-bottom:0}
 .sr-thumb{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r-md);background:var(--media-fill,var(--surface-indigo))}
-.sr-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.sr-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .sr-row:hover .sr-thumb img{transform:scale(1.06)}
 .sr-body{display:flex;flex-direction:column;gap:6px;min-width:0}
 .sr-kind{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--ink-muted)}
 .sr-kind .ev-type{height:24px}
-.sr-title{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:27px;letter-spacing:-0.3px;color:var(--ink);transition:color .2s}
+.sr-title{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:27px;letter-spacing:-0.3px;color:var(--ink);transition:color var(--dur-fast)}
 .sr-row:hover .sr-title{color:var(--primary)}
 .sr-desc{font-size:15px;line-height:23px;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sr-go{flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);color:var(--primary);transition:background .2s,border-color .2s,color .2s}
+.sr-go{flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);color:var(--primary);transition:background var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
 .sr-row:hover .sr-go{background:var(--primary);border-color:var(--primary);color:#fff}
 .sr-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:72px 0 40px;text-align:center}
 .sr-empty h2{font-family:var(--font-display);font-size:24px;font-weight:600;line-height:30px;color:var(--ink)}
@@ -172,7 +173,7 @@ PAGES = ['homepage-option-2.html', 'about.html', 'consulting.html', 'events.html
          'a-cup-of-leadership.html', 'course-detail.html', 'course-template.html', 'training.html',
          'sach.html', 'sach-dinh.html', 'edu-partner.html']
 # shared site features loaded on every page: (stylesheet, scripts). Scripts go just before the page script, in this order.
-SHARED = [('assets/search.css', ['assets/search-data.js', 'assets/search.js']), ('assets/cart.css', ['assets/cart.js'])]
+SHARED = [('assets/search.css', ['assets/search-data.js', 'assets/search.js']), ('assets/cart.css', ['assets/cart.js']), ('assets/select.css', ['assets/select.js'])]
 
 
 def inject(page):

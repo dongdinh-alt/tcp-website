@@ -3,6 +3,7 @@
 // - [data-add-cart] buttons add an item. The item is read from the button's data-* (data-title, data-price, data-was, data-img,
 //   data-url, data-kind) or, when those are missing, from the surrounding card or the course page's buy bar.
 // - Adding opens the drawer with the new line highlighted; the header cart icon shows the count and opens the drawer.
+//   Phones (< 768px) skip the drawer: the icon and adding both go straight to cart.html.
 // - cart.html renders the full page into #cart-page (see build/build_cart.py).
 (() => {
   const KEY = 'tcp-cart-v1';
@@ -78,7 +79,18 @@
     </li>`;
   const undoBar = () => lastRemoved ? `<div class="ct-undo" role="status">Đã xóa “${esc(lastRemoved.item.title)}”<button type="button" data-undo>Hoàn tác</button></div>` : '';
   const trust = () => `<ul class="ct-trust"><li>${I.lock}Thanh toán bảo mật</li><li>${I.doc}Đã gồm VAT · Xuất hóa đơn theo yêu cầu</li><li>${I.phone}Hỗ trợ <a href="tel:0968043078">0968 043 078</a></li></ul>`;
-  window.TCPCart.line = line; window.TCPCart.undoBar = undoBar; window.TCPCart.trust = trust;
+  // Lines grouped by product type: courses are accessed online right away, books are shipped
+  const GROUPS = [
+    ['course', 'Khóa học', 'Truy cập ngay', 'is-access', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'],
+    ['book', 'Sách', 'Vận chuyển', 'is-ship', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg>'],
+  ];
+  const groupOf = it => it.kind === 'Sách' ? 'book' : 'course';
+  const groups = big => GROUPS.map(([k, name, label, cls, ic]) => {
+    const list = items.filter(i => groupOf(i) === k); if (!list.length) return '';
+    const n = list.reduce((a, i) => a + i.qty, 0);
+    return `<section class="ct-group"><div class="ct-group-head"><h3>${name} <span>(${n})</span></h3><span class="ct-badge ${cls}">${ic}${label}</span></div><ul class="ct-list">${list.map(it => line(it, big)).join('')}</ul></section>`;
+  }).join('');
+  window.TCPCart.line = line; window.TCPCart.groups = groups; window.TCPCart.undoBar = undoBar; window.TCPCart.trust = trust;
   // quantity, remove and undo work the same in the drawer and on the cart page
   document.addEventListener('click', e => {
     const row = e.target.closest('.ct-item'), q = e.target.closest('[data-qty]');
@@ -118,11 +130,11 @@
       foot.innerHTML = ''; foot.hidden = true; return;
     }
     foot.hidden = false;
-    body.innerHTML = `${undoBar()}<ul class="ct-list">${items.map(it => line(it)).join('')}</ul>`;
+    body.innerHTML = `${undoBar()}${groups(false)}`;
     if (fresh) { const r = body.querySelector(`.ct-item[data-id="${CSS.escape(fresh)}"]`); if (r) { r.classList.add('is-new'); r.insertAdjacentHTML('afterbegin', '<span class="ct-added">Vừa thêm vào giỏ</span>'); } }
     foot.innerHTML = `
       <dl class="ct-sum"><div><dt>Tạm tính</dt><dd>${money(t.sub)}</dd></div>${t.save ? `<div class="is-save"><dt>Tiết kiệm</dt><dd>−${money(t.save)}</dd></div>` : ''}<div class="is-total"><dt>Tổng cộng</dt><dd>${money(t.total)}</dd></div></dl>
-      <div class="ct-ctas"><a class="btn btn-primary btn-md" href="cart.html#thanh-toan">Thanh toán</a><a class="btn btn-secondary btn-md" href="cart.html">Xem giỏ hàng</a></div>`;   // VAT note and trust row only on the cart page, at checkout
+      <div class="ct-ctas"><a class="btn btn-primary btn-md" href="checkout.html">Thanh toán</a><a class="btn btn-secondary btn-md" href="cart.html">Xem giỏ hàng</a></div>`;   // VAT note and trust row only on the cart page, at checkout
   };
   subs.add(() => { if (!drawer.hidden) renderDrawer(); });
   const focusables = () => [...drawer.querySelectorAll('a[href], button:not([disabled]), input')].filter(el => el.offsetParent);
@@ -145,7 +157,8 @@
     if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const a = f[0], z = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   });
-  if (icon) icon.addEventListener('click', e => { if (location.pathname.endsWith('cart.html')) return; e.preventDefault(); openDrawer(); });
+  const phone = matchMedia('(max-width: 767px)');   // phones use the full cart page, not the drawer
+  if (icon) icon.addEventListener('click', e => { if (location.pathname.endsWith('cart.html') || phone.matches) return; e.preventDefault(); openDrawer(); });
   window.TCPCart.open = openDrawer; window.TCPCart.close = closeDrawer;
 
   // Add to cart. Capture phase, so the older per-page counter scripts never run on these clicks.
@@ -155,6 +168,7 @@
     const id = add(fromButton(b));
     if (icon) { icon.classList.remove('bump'); void icon.offsetWidth; icon.classList.add('bump'); }
     if (document.getElementById('cart-page')) return;   // the cart page re-renders itself
+    if (phone.matches) { location.href = 'cart.html'; return; }
     openDrawer(id);
   }, true);
 })();

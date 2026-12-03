@@ -257,7 +257,7 @@ window.TCP_SEARCH = [
 "title": "Đồng kiến tạo chiến lược",
 "sub": "Consulting Solutions",
 "desc": "Cùng đội ngũ lãnh đạo làm rõ định hướng, chuyển chiến lược thành mục tiêu và lộ trình thực thi cụ thể cho từng khối.",
-"url": "consulting.html#linh-vuc",
+"url": "consulting.html#giai-phap",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03057-scaled.jpg",
 "kw": "consulting tu van"
 },
@@ -267,7 +267,7 @@ window.TCP_SEARCH = [
 "title": "Tái cấu trúc tổ chức",
 "sub": "Consulting Solutions",
 "desc": "Thiết kế lại mô hình vận hành, cơ cấu và vai trò để tổ chức ra quyết định nhanh hơn và sẵn sàng cho giai đoạn tăng trưởng mới.",
-"url": "consulting.html#linh-vuc",
+"url": "consulting.html#giai-phap",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03057-scaled.jpg",
 "kw": "consulting tu van"
 },
@@ -277,7 +277,7 @@ window.TCP_SEARCH = [
 "title": "Phát triển đội ngũ lãnh đạo",
 "sub": "Consulting Solutions",
 "desc": "Xây dựng khung năng lực và đội ngũ kế cận, giúp chiến lược được thực thi bởi những con người phù hợp ở mỗi vị trí then chốt.",
-"url": "consulting.html#linh-vuc",
+"url": "consulting.html#giai-phap",
 "img": "https://talentconnectplus.edu.vn/wp-content/uploads/2026/04/DSC03057-scaled.jpg",
 "kw": "consulting tu van"
 },
