@@ -30,7 +30,10 @@
 .pc-facts{display:flex;gap:32px;margin-top:20px;list-style:none;font-size:14px;line-height:20px;color:var(--ink-inverse-soft)}
 .pc-facts b{display:block;font-family:var(--font-display);font-size:28px;font-weight:700;line-height:34px;letter-spacing:-0.6px;color:#fff}
 .pc-stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:stretch}
-.pc-player{position:relative;aspect-ratio:16/9;border-radius:var(--r-xl);overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.pc-slot{position:relative;aspect-ratio:16/9}
+.pc-dock{height:100%}
+.pc-dock-bar{display:none}
+.pc-player{position:relative;height:100%;aspect-ratio:16/9;border-radius:var(--r-xl);overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .pc-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
 .pc-player::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,64,0) 55%,rgba(11,11,64,.45))}
 .pc-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -64,6 +67,12 @@
 .pc-eps-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
 .pc-eps-head .s-head{margin-bottom:0}
 .pc-filter{display:flex;gap:8px}
+/* search (design-system search pill) and the filter chips share one row above the list */
+.pc-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.pc-search{max-width:440px}
+.pc-search input::-webkit-search-cancel-button{cursor:pointer}
+.pc-empty{padding:48px 16px;border-bottom:1px solid var(--hairline);text-align:center;font-size:16px;line-height:24px;color:var(--ink-muted)}
+.pc-empty b{color:var(--ink)}
 .pc-list{list-style:none;border-top:1px solid var(--hairline)}
 .pc-ep{display:grid;grid-template-columns:96px minmax(0,1fr) 88px 48px;align-items:center;gap:24px;width:100%;padding:24px 16px;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;font:inherit;cursor:pointer;transition:background var(--dur-base) ease}
 .pc-ep:hover{background:var(--surface-indigo)}
@@ -82,12 +91,23 @@
 .pc-ep.is-on .pc-num{color:var(--primary-bright)}
 .pc-ep.is-on .pc-ep-go{background:var(--primary-bright);color:#fff}
 .pc-ep[hidden]{display:none}
+/* desktop mini player: once a playing video scrolls out of view it floats bottom-left, 400px wide, until its slot is back or it is closed */
+.pc-hero.has-dock{z-index:95}   /* the hero is its own layer (isolation), so it is lifted above the later sections while its player floats */
+.pc-dock.is-docked{position:fixed;left:24px;bottom:24px;width:416px;height:auto;padding:8px;border-radius:var(--r-xl);background:var(--canvas);box-shadow:0 24px 60px rgba(11,11,64,.28),0 2px 8px rgba(11,11,64,.08);animation:pcDockIn .4s var(--ease) both}
+.pc-dock.is-docked .pc-player{height:auto;border-radius:var(--r-lg);box-shadow:none}
+.pc-dock.is-docked .pc-dock-bar{display:flex;align-items:center;gap:4px;padding:10px 4px 2px 8px}
+.pc-dock-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pc-dock-tag{font-size:12px;font-weight:700;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--primary-bright)}
+.pc-dock-title{font-family:var(--font-display);font-size:15px;font-weight:600;line-height:21px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-dock-btn{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:var(--primary);cursor:pointer;transition:background var(--dur-fast)}
+.pc-dock-btn:hover{background:var(--surface-indigo)}
+@keyframes pcDockIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 /* Entrances (same as the About page): pieces rise in as their section reaches the viewport */
 .ab-js [data-ab]{opacity:0}
 .ab-js [data-ab].ab-in{animation:abRise .9s var(--ease) var(--d,0ms) both}
 @keyframes abRise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
-  .pc-hero::before,.pc-hero::after,.pc-now.is-playing .pc-eq i{animation:none}
+  .pc-hero::before,.pc-hero::after,.pc-now.is-playing .pc-eq i,.pc-dock.is-docked{animation:none}
   .ab-js [data-ab]{opacity:1}
   .ab-js [data-ab].ab-in{animation:none}
 }
@@ -95,6 +115,9 @@
 @media(max-width:767px){
 .pc-hero{padding:96px 0 56px}
 .pc-eps-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:20px}
+.pc-tools{flex-direction:column;align-items:stretch}
+.pc-search{max-width:none;min-width:0}
+.pc-filter{flex-wrap:wrap}
 .pc-ep{grid-template-columns:44px minmax(0,1fr) 36px;gap:12px;padding:14px 4px}   /* number · title · play; duration drops out */
 .pc-num{font-size:24px;line-height:28px;letter-spacing:-.5px}
 .pc-num small{margin-bottom:2px;font-size:10px;line-height:14px}
@@ -154,14 +177,19 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="homepage-option-2.html">Trang chủ</a><span aria-hidden="true">/</span><a href="homepage-option-2.html#tri-thuc">Content Hub</a><span aria-hidden="true">/</span><span aria-current="page">A Cup of Leadership</span></nav>
         <p class="pc-over">Podcast · C-Sherpa Insider</p>
         <h1>A Cup of Leadership</h1>
-        <p class="pc-desc">Chuỗi nội dung đặc biệt với 52 câu chuyện “thực chiến” từ kinh nghiệm lãnh đạo của 52 CEOs kỳ cựu.</p>
+        <p class="pc-desc">Nội dung độc quyền</p>
       </div>
     </div>
 
     <div class="pc-stage" data-ab>
-      <div class="pc-player" id="pc-player">
-        <img class="pc-poster" id="pc-poster" src="https://i.ytimg.com/vi/UnB9GsQeH6Y/maxresdefault.jpg" alt="">
-        <button type="button" class="pc-play" id="pc-play" aria-label="Phát tập này"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+      <div class="pc-slot" id="pc-slot">
+        <div class="pc-dock" id="pc-dock">
+        <div class="pc-player" id="pc-player">
+          <img class="pc-poster" id="pc-poster" src="https://i.ytimg.com/vi/UnB9GsQeH6Y/maxresdefault.jpg" alt="">
+          <button type="button" class="pc-play" id="pc-play" aria-label="Phát tập này"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+        </div>
+          <div class="pc-dock-bar"><div class="pc-dock-text"><span class="pc-dock-tag" id="pc-dock-tag">Tập 34</span><span class="pc-dock-title" id="pc-dock-title">Thách thức quản trị ngành fitness Việt Nam</span></div><button type="button" class="pc-dock-btn" id="pc-dock-up" aria-label="Về trình phát"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><button type="button" class="pc-dock-btn" id="pc-dock-close" aria-label="Đóng và dừng video"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        </div>
       </div>
       <aside class="pc-now" aria-live="polite">
         <p class="pc-now-label"><span class="pc-eq" aria-hidden="true"><i></i><i></i><i></i></span>Đang phát</p>
@@ -180,12 +208,16 @@
   <div class="wrap">
     <div class="pc-eps-head" data-ab>
       <div class="s-head"><p class="eyebrow">Danh sách tập</p><h2 class="s-title">Tất cả các tập</h2></div>
+    </div>
+    <div class="pc-tools" data-ab>
+      <form class="search pc-search" role="search" onsubmit="return false"><input type="search" id="pc-q" aria-label="Tìm tập" placeholder="Tìm theo từ khóa, tên C-Sherpa hoặc số tập" autocomplete="off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></form>
       <div class="pc-filter" role="group" aria-label="Lọc tập"><button type="button" class="chip is-selected" data-f="all" aria-pressed="true">Tất cả</button><button type="button" class="chip" data-f="main" aria-pressed="false">Tập chính</button><button type="button" class="chip" data-f="special" aria-pressed="false">Ngoại truyện &amp; đặc biệt</button></div>
     </div>
     <ol class="pc-list" id="pc-list" data-ab></ol>
+    <p class="pc-empty" id="pc-empty" hidden></p>
   </div>
 </section>
-<script type="application/json" id="pc-data">[{"n": 34, "tag": "Tập 34", "sherpa": "Huỳnh Quang Huy", "title": "Thách thức quản trị ngành fitness Việt Nam", "dur": "54:01", "yt": "UnB9GsQeH6Y", "special": false}, {"n": 33, "tag": "Ngoại truyện #3", "sherpa": "Giang Nguyễn", "title": "Dám nghĩ lớn để sáng tạo Việt đổi ngôi", "dur": "46:47", "yt": "UNR-rrEDmRc", "special": true}, {"n": 32, "tag": "Tập 32", "sherpa": "Nam Nguyễn", "title": "Khi đỉnh cao cũng là một dạng “nghịch cảnh”", "dur": "50:14", "yt": "J3tLMa6xhhI", "special": false}, {"n": 31, "tag": "Tập 31", "sherpa": "Trần Thanh Phong", "title": "“Nếu cuộc đời không rực rỡ… thì sao?”", "dur": "54:58", "yt": "40nbm6CaTQI", "special": false}, {"n": 30, "tag": "Tập 30", "sherpa": "Thanh Trần", "title": "Cú chạm đáy để tái sinh của co-founder couple TX", "dur": "56:27", "yt": "_NYRu0Ninmc", "special": false}, {"n": 29, "tag": "Tập 29", "sherpa": "Lương Quang Thi", "title": "“Đừng khởi nghiệp chỉ vì đam mê”", "dur": "33:37", "yt": "Xy0yE8W3tns", "special": false}, {"n": 28, "tag": "Tập 28", "sherpa": "Lê Danh Hoàng", "title": "Sứ mệnh xây dựng MNC có trụ sở Việt Nam", "dur": "57:03", "yt": "Kyspt-CKaSg", "special": false}, {"n": 27, "tag": "Tập 27", "sherpa": "Vũ Trọng Nghĩa", "title": "Giải pháp là “vitamin” hay “thuốc giảm đau”?", "dur": "1:05:54", "yt": "H7DkEZ-kzEY", "special": false}, {"n": 26, "tag": "Tập 26", "sherpa": "Phạm Quang Hậu", "title": "Cổ đông 0 đồng – đặc quyền hay trách nhiệm?", "dur": "53:17", "yt": "BXw9HN8CX0s", "special": false}, {"n": 25, "tag": "Tập 25", "sherpa": "Thông Đỗ", "title": "3 lần “ch.ết hụt” của founder gốc công nghệ", "dur": "55:57", "yt": "aEQpPxePf_Y", "special": false}, {"n": 24, "tag": "Khai xuân", "sherpa": "Phan Quốc Công", "title": "30 năm chuyện chưa kể", "dur": "1:06:46", "yt": "pD6DuaRr4p4", "special": true}, {"n": 23, "tag": "Tập 23", "sherpa": "Mạnh Khôi – Thế Anh", "title": "“Bắt mạch” thị trường vốn cho doanh nghiệp", "dur": "1:06:16", "yt": "ZlYvt40kmsk", "special": false}, {"n": 22, "tag": "Tập 22", "sherpa": "Đỗ Tuấn Hải", "title": "Sự tử tế là “nhựa sống” nuôi dưỡng doanh nghiệp", "dur": "46:40", "yt": "VkxqT1ljCIo", "special": false}, {"n": 21, "tag": "Ngoại truyện #2", "sherpa": "Phùng Thanh Sơn", "title": "Khi lãnh đạo hướng nội “phá kén”", "dur": "38:46", "yt": "qyYPpMDdfZg", "special": true}, {"n": 20, "tag": "Tập 20", "sherpa": "Phan Bích Tâm", "title": "Nghệ thuật “dệt” kết nối của lãnh đạo", "dur": "44:39", "yt": "xgbOV54-KiM", "special": false}, {"n": 19, "tag": "Tập 19", "sherpa": "Jack Nguyễn", "title": "Dấu ấn lãnh đạo Việt trên bản đồ công nghệ B2B", "dur": "1:07:19", "yt": "GCnL77Ozo0c", "special": false}]</script>
+<script type="application/json" id="pc-data">[{"n": 51, "tag": "Ngoại truyện #6", "sherpa": "Trần Hùng Thiện", "title": "Bảo vệ niềm vui bản thân", "dur": "50:18", "yt": "YPTRkjbM4N4", "special": true}, {"n": 50, "tag": "Tập 50", "sherpa": "Linh Phan", "title": "Đằng sau hai chữ “tự do” của solopreneur là gì?", "dur": "58:07", "yt": "6IUXedTObcQ", "special": false}, {"n": 49, "tag": "Tập 49", "sherpa": "Jang Kều", "title": "Vận hành quỹ xã hội bằng phương pháp đồng kiến tạo", "dur": "51:03", "yt": "DIFEXDM0vhQ", "special": false}, {"n": 48, "tag": "Tập 48", "sherpa": "Hải Nhân", "title": "Khai phá “mảnh đất” mang tên Digital Innovation", "dur": "52:15", "yt": "pmN7dAWFb6k", "special": false}, {"n": 47, "tag": "Tập 47", "sherpa": "Đinh Mộng Kha", "title": "Đừng tự tưởng tượng ra vấn đề", "dur": "47:31", "yt": "HwewjpyMg0M", "special": false}, {"n": 46, "tag": "Tập 46", "sherpa": "Nguyễn Thị Mỹ Hương", "title": "Sống nhiều cuộc đời trong một cuộc đời", "dur": "47:15", "yt": "TewSVMkA6Og", "special": false}, {"n": 45, "tag": "Tập 45", "sherpa": "Thanh Ái", "title": "Từ nhu cầu bỏ ngỏ đến thương hiệu chăm sóc mẹ bầu", "dur": "40:49", "yt": "BTrVKnIxTKY", "special": false}, {"n": 44, "tag": "Ngoại truyện #5", "sherpa": "Đặng Phạm Minh Loan", "title": "Nói dễ, làm được không dễ", "dur": "54:11", "yt": "xv1W8itZbC8", "special": true}, {"n": 43, "tag": "Tập 43", "sherpa": "Vũ Anh Thư", "title": "Khi thời trang bền vững gặp bài toán quản trị", "dur": "54:20", "yt": "7GaDFLvJGSk", "special": false}, {"n": 42, "tag": "Tập 42", "sherpa": "Tuấn Tài & Đức Phát", "title": "Dưới tảng băng e-commerce", "dur": "53:11", "yt": "xBKasz1GmpE", "special": false}, {"n": 41, "tag": "Tập 41", "sherpa": "Nga Đào", "title": "PMAX Total Marketing Partner: rethink agency’s role", "dur": "1:01:15", "yt": "YeUxJg0vkMo", "special": false}, {"n": 40, "tag": "Tập 40", "sherpa": "Tôn Quang Vũ", "title": "Vẽ lại đường giá trị cho ngành tang lễ", "dur": "52:08", "yt": "2g_AuaKdH5I", "special": false}, {"n": 39, "tag": "Tập 39", "sherpa": "Hồ Trung Dũng", "title": "Ngách chỉ là một khái niệm tương đối", "dur": "49:56", "yt": "etxCzLxkSeM", "special": false}, {"n": 38, "tag": "Ngoại truyện #4", "sherpa": "Justin Malcolm", "title": "AI thay quy trình, người chạm cảm xúc", "dur": "59:36", "yt": "TSMBwDSzlug", "special": true}, {"n": 37, "tag": "Tập 37", "sherpa": "Huỳnh Lâm Hồ", "title": "Dịch chuyển ngành bán lẻ omnichannel thời AI", "dur": "52:32", "yt": "IONkhPSvsyg", "special": false}, {"n": 36, "tag": "Tập 36", "sherpa": "Hoàng Nguyễn", "title": "Cá nhân hóa quy mô lớn ngành kim cương", "dur": "43:17", "yt": "AUnaviqgEP8", "special": false}, {"n": 35, "tag": "Tập 35", "sherpa": "Chi Nguyễn", "title": "Sự tự do – đặc quyền của ngành siêu xa xỉ", "dur": "46:47", "yt": "KQnPl-Kdpyg", "special": false}, {"n": 34, "tag": "Tập 34", "sherpa": "Huỳnh Quang Huy", "title": "Thách thức quản trị ngành fitness Việt Nam", "dur": "54:01", "yt": "UnB9GsQeH6Y", "special": false}, {"n": 33, "tag": "Ngoại truyện #3", "sherpa": "Giang Nguyễn", "title": "Dám nghĩ lớn để sáng tạo Việt đổi ngôi", "dur": "46:47", "yt": "UNR-rrEDmRc", "special": true}, {"n": 32, "tag": "Tập 32", "sherpa": "Nam Nguyễn", "title": "Khi đỉnh cao cũng là một dạng “nghịch cảnh”", "dur": "50:14", "yt": "J3tLMa6xhhI", "special": false}, {"n": 31, "tag": "Tập 31", "sherpa": "Trần Thanh Phong", "title": "“Nếu cuộc đời không rực rỡ… thì sao?”", "dur": "54:58", "yt": "40nbm6CaTQI", "special": false}, {"n": 30, "tag": "Tập 30", "sherpa": "Thanh Trần", "title": "Cú chạm đáy để tái sinh của co-founder couple TX", "dur": "56:27", "yt": "_NYRu0Ninmc", "special": false}, {"n": 29, "tag": "Tập 29", "sherpa": "Lương Quang Thi", "title": "“Đừng khởi nghiệp chỉ vì đam mê”", "dur": "33:37", "yt": "Xy0yE8W3tns", "special": false}, {"n": 28, "tag": "Tập 28", "sherpa": "Lê Danh Hoàng", "title": "Sứ mệnh xây dựng MNC có trụ sở Việt Nam", "dur": "57:03", "yt": "Kyspt-CKaSg", "special": false}, {"n": 27, "tag": "Tập 27", "sherpa": "Vũ Trọng Nghĩa", "title": "Giải pháp là “vitamin” hay “thuốc giảm đau”?", "dur": "1:05:54", "yt": "H7DkEZ-kzEY", "special": false}, {"n": 26, "tag": "Tập 26", "sherpa": "Phạm Quang Hậu", "title": "Cổ đông 0 đồng – đặc quyền hay trách nhiệm?", "dur": "53:17", "yt": "BXw9HN8CX0s", "special": false}, {"n": 25, "tag": "Tập 25", "sherpa": "Thông Đỗ", "title": "3 lần “ch.ết hụt” của founder gốc công nghệ", "dur": "55:57", "yt": "aEQpPxePf_Y", "special": false}, {"n": 24, "tag": "Khai xuân", "sherpa": "Phan Quốc Công", "title": "30 năm chuyện chưa kể", "dur": "1:06:46", "yt": "pD6DuaRr4p4", "special": true}, {"n": 23, "tag": "Tập 23", "sherpa": "Mạnh Khôi – Thế Anh", "title": "“Bắt mạch” thị trường vốn cho doanh nghiệp", "dur": "1:06:16", "yt": "ZlYvt40kmsk", "special": false}, {"n": 22, "tag": "Tập 22", "sherpa": "Đỗ Tuấn Hải", "title": "Sự tử tế là “nhựa sống” nuôi dưỡng doanh nghiệp", "dur": "46:40", "yt": "VkxqT1ljCIo", "special": false}, {"n": 21, "tag": "Ngoại truyện #2", "sherpa": "Phùng Thanh Sơn", "title": "Khi lãnh đạo hướng nội “phá kén”", "dur": "38:46", "yt": "qyYPpMDdfZg", "special": true}, {"n": 20, "tag": "Tập 20", "sherpa": "Phan Bích Tâm", "title": "Nghệ thuật “dệt” kết nối của lãnh đạo", "dur": "44:39", "yt": "xgbOV54-KiM", "special": false}, {"n": 19, "tag": "Tập 19", "sherpa": "Jack Nguyễn", "title": "Dấu ấn lãnh đạo Việt trên bản đồ công nghệ B2B", "dur": "1:07:19", "yt": "GCnL77Ozo0c", "special": false}, {"n": 18, "tag": "Tập 18", "sherpa": "Sumeet Wadhwa", "title": "Khép năm cũ trọn vẹn, mở năm mới vững tin", "dur": "45:15", "yt": "LjTf_dQybKY", "special": false}, {"n": 17, "tag": "Tập 17", "sherpa": "Nguyễn Trọng Tấn", "title": "Như thế nào là “liều có chiến lược”?", "dur": "57:04", "yt": "vS639y7pCk4", "special": false}, {"n": 16, "tag": "Tập 16", "sherpa": "Tăng Gia Hải Lam", "title": "Nghệ thuật cân bằng cho – nhận khi lãnh đạo", "dur": "57:04", "yt": "a-cLfFJHVQE", "special": false}, {"n": 15, "tag": "Ngoại truyện #1", "sherpa": "Huỳnh Bửu Quang", "title": "30 năm “nhất nghệ tinh” của lãnh đạo Deutsche Bank", "dur": "47:37", "yt": "P8GJRM6ryMY", "special": true}, {"n": 14, "tag": "Tập 14", "sherpa": "Trần Mai Phương", "title": "Tăng trưởng “nóng” với cái đầu lạnh", "dur": "37:20", "yt": "mtn192g5m44", "special": false}, {"n": 13, "tag": "Tập 13", "sherpa": "Phạm Hoàng Long", "title": "“Trẻ là đặc quyền, không phải giới hạn”", "dur": "59:46", "yt": "UKZeFSEz1_w", "special": false}, {"n": 12, "tag": "Tập 12", "sherpa": "Nguyễn Trà My", "title": "Bản lĩnh trẻ, khí chất Việt", "dur": "53:28", "yt": "LcJH6Na-ESU", "special": false}, {"n": 11, "tag": "Tập 11", "sherpa": "Phùng Thị Bích Ngọc", "title": "Go global từ những bước unlearn", "dur": "54:49", "yt": "Ksg61BeGfMU", "special": false}, {"n": 10, "tag": "Tập 10", "sherpa": "Phạm Nhã Uyên", "title": "Khi nhà lãnh đạo “vượt sướng”", "dur": "41:31", "yt": "0wihTexVpz0", "special": false}, {"n": 9, "tag": "Tập 9", "sherpa": "Nguyễn Ngọc Phong Dinh", "title": "30 năm lãnh đạo truyền cảm hứng", "dur": "52:20", "yt": "J0_GJ4KKi-Y", "special": false}, {"n": 8, "tag": "Tập 8", "sherpa": "Kim Lê Huy", "title": "Sẵn sàng dấn thân, đi trước làm cùng", "dur": "1:07:01", "yt": "MuKZRvLPGnA", "special": false}, {"n": 7, "tag": "Tập 7", "sherpa": "Dương Anh Tú", "title": "“Đọc vị” thời đại và uyển chuyển vươn mình", "dur": "1:05:46", "yt": "vbPFSkAfVPw", "special": false}, {"n": 6, "tag": "Tập 6", "sherpa": "Trần Thị Lan Anh", "title": "Lãnh đạo với “why”, “lãnh đạn” với “how”", "dur": "55:53", "yt": "nQhM9dQ-j_E", "special": false}, {"n": 5, "tag": "Tập 5", "sherpa": "Nguyễn Đặng Quỳnh Anh", "title": "Lãnh đạo tạo vận may từ giá trị thật", "dur": "46:00", "yt": "-tDDMWKw5UA", "special": false}, {"n": 4, "tag": "Tập 4", "sherpa": "Trần Bảo Anh", "title": "Đương đầu chinh phục “ghế nóng” khi còn trẻ", "dur": "42:09", "yt": "Kt0VTN0ZqtA", "special": false}, {"n": 3, "tag": "Tập 3", "sherpa": "Nguyễn Nhật Quỳnh", "title": "Hành trình lãnh đạo “đạp gió rẽ sóng”", "dur": "51:19", "yt": "zFpvUmqZVio", "special": false}, {"n": 2, "tag": "Tập 2", "sherpa": "Tạ Huy Vũ", "title": "Khắc họa bản lĩnh CEO Việt qua triết lý 4F", "dur": "48:07", "yt": "w5W9BvLGmtE", "special": false}, {"n": 1, "tag": "Tập 1", "sherpa": "Lê Huỳnh Phương Thục", "title": "Trò chuyện cùng C-Sherpa Lê Huỳnh Phương Thục", "dur": "49:42", "yt": "g3GsFPXA7-U", "special": false}]</script>
 
 <section class="sheet twilight has-pattern" data-pattern="on-dark" id="ket-noi">
   <div class="wrap split contact">
@@ -501,9 +533,11 @@
   const rows = [...pcList.querySelectorAll('.pc-ep')];
   let cur = 0, live = false;
   const poster = (img, id) => { img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }; img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`; };
+  const idle = pcPlayer.innerHTML;   // poster + play button, restored when the mini player is closed
   const embed = () => {
     const e = pcData[cur]; live = true; pcPlayer.classList.add('is-live'); pcNow.classList.add('is-playing');
     pcPlayer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${e.yt}?autoplay=1&rel=0&modestbranding=1" title="${e.tag}: ${e.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    syncDock();   // embed only runs on a click, after the dock code below has set up
   };
   const show = (i, play) => {
     cur = i; const e = pcData[i];
@@ -513,6 +547,7 @@
     pcNow.classList.add('swap');
     setTimeout(() => {
       $id('pc-tag').textContent = e.tag; $id('pc-title').textContent = e.title; $id('pc-guest').textContent = e.sherpa;
+      $id('pc-dock-tag').textContent = e.tag; $id('pc-dock-title').textContent = e.title;
       pcNow.classList.remove('swap');
     }, still ? 0 : 250);
     if (play || live) { embed(); return; }
@@ -523,10 +558,42 @@
   rows.forEach((r, i) => r.addEventListener('click', () => { show(i, true); $id('podcast').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }));
   $id('pc-prev').addEventListener('click', () => show(Math.min(pcData.length - 1, cur + 1)));
   $id('pc-next').addEventListener('click', () => show(Math.max(0, cur - 1)));
+  // filter chips + search (keyword, C-Sherpa name or episode number; accents optional), applied together
+  const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  const hay = pcData.map(e => plain(`${e.tag} tap ${e.n} ${e.title} ${e.sherpa}`));
+  const pcQ = $id('pc-q'), pcEmpty = $id('pc-empty');
+  let kind = 'all';
+  const applyList = () => {
+    const q = plain(pcQ.value.trim()), num = q.replace(/^(tap|#)\s*/, '');
+    let shown = 0;
+    rows.forEach((r, i) => {
+      const okKind = kind === 'all' || r.dataset.kind === kind;
+      const okQ = !q || (/^\d+$/.test(num) ? pcData[i].n === +num : q.split(/\s+/).every(w => hay[i].includes(w)));
+      r.parentElement.hidden = !(okKind && okQ); if (okKind && okQ) shown++;
+    });
+    pcEmpty.hidden = shown > 0;
+    if (!shown) { pcEmpty.textContent = ''; pcEmpty.append('Không tìm thấy tập nào phù hợp với “', Object.assign(document.createElement('b'), { textContent: pcQ.value.trim() }), '”.'); }
+  };
   document.querySelectorAll('.pc-filter .chip').forEach(c => c.addEventListener('click', () => {
     document.querySelectorAll('.pc-filter .chip').forEach(o => { const on = o === c; o.classList.toggle('is-selected', on); o.setAttribute('aria-pressed', on); });
-    rows.forEach(r => { r.parentElement.hidden = !(c.dataset.f === 'all' || r.dataset.kind === c.dataset.f); });
+    kind = c.dataset.f; applyList();
   }));
+  pcQ.addEventListener('input', applyList);
+
+  // Desktop mini player: a playing video that scrolls out of view floats bottom-left (same iframe, only its box moves, so playback never restarts)
+  const dock = $id('pc-dock'), slot = $id('pc-slot'), wide = matchMedia('(min-width: 1024px)');
+  let slotSeen = true;
+  const syncDock = () => {
+    const on = live && !slotSeen && wide.matches;
+    dock.classList.toggle('is-docked', on); $id('podcast').classList.toggle('has-dock', on);
+  };
+  new IntersectionObserver(([en]) => { slotSeen = en.isIntersecting; syncDock(); }, { threshold: 0.15 }).observe(slot);
+  wide.addEventListener('change', syncDock);
+  $id('pc-dock-up').addEventListener('click', () => $id('podcast').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }));
+  $id('pc-dock-close').addEventListener('click', () => {
+    live = false; pcPlayer.innerHTML = idle; pcPlayer.classList.remove('is-live'); pcNow.classList.remove('is-playing');
+    poster($id('pc-poster'), pcData[cur].yt); syncDock();
+  });
   const fromHash = pcData.findIndex(e => location.hash === `#tap-${e.n}`);
   poster($id('pc-poster'), pcData[0].yt);
   show(fromHash > -1 ? fromHash : 0);

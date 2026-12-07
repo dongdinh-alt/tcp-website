@@ -7,7 +7,7 @@ import build_articles as ba
 
 CSS = r"""
 /* ── 404 ── */
-.nf{position:relative;overflow:hidden;padding:168px 0 104px;text-align:center;border-radius:0 0 32px 32px;background:radial-gradient(640px 420px at 50% 0%,rgba(79,102,252,.10),rgba(79,102,252,0) 70%),#fff}   /* white sheet over the dark page, like every other page top */
+.nf{position:relative;overflow:hidden;padding:168px 0 104px;text-align:center;border-radius:0 0 var(--r-section) var(--r-section);background:radial-gradient(640px 420px at 50% 0%,rgba(79,102,252,.10),rgba(79,102,252,0) 70%),#fff}   /* white sheet over the dark page, like every other page top */
 .nf-wrap{display:flex;flex-direction:column;align-items:center}
 .nf-code{position:relative;font-family:var(--font-display);font-size:160px;font-weight:800;line-height:1;letter-spacing:-6px;background:var(--gradient-twilight);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nf-code::after{content:'';position:absolute;top:10px;right:-22px;width:28px;height:28px;border-radius:50%;background:var(--secondary)}   /* the brand sun beside the number */

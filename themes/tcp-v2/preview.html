@@ -70,7 +70,7 @@ input{text-overflow:ellipsis}input::placeholder{text-overflow:ellipsis;white-spa
   --dur-base:.3s;   /* small moves, panels */
   --dur-slow:.6s;   /* card zooms, section reveals */
 
-  --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-cta:32px;--r-full:9999px;
+  --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:12px;--r-cta:32px;--r-section:28px;--r-full:9999px;
 }
 
 ::selection{background:rgba(79,102,252,.18);color:var(--ink)}
@@ -143,7 +143,7 @@ h3.sub{font-family:var(--font-display);font-size:22px;font-weight:600;line-heigh
 .cmp-note{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-muted)}
 
 /* ── HERO ── */
-.hero{margin:0 -40px;padding:112px 40px 104px;background:var(--gradient-hero);border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero{margin:0 -40px;padding:112px 40px 104px;background:var(--gradient-hero);border-radius:0 0 var(--r-section) var(--r-section);position:relative;overflow:hidden}
 .hero::after{content:'';position:absolute;left:-120px;top:60px;width:560px;height:560px;background:radial-gradient(circle at 40% 40%,#fff 0%,rgba(255,255,255,.4) 30%,transparent 60%);filter:blur(40px);pointer-events:none}
 .hero-inner{position:relative;z-index:1;max-width:600px}
 .hero-label{font-family:var(--font-display);font-size:22px;font-weight:500;line-height:24px;color:var(--ink-muted);margin-bottom:20px}
@@ -324,7 +324,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .depth-desc{font-size:14px;color:var(--ink-muted);line-height:20px;margin-top:2px}
 .depth-value{font-size:13px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
 .sheets{position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--hairline)}
-.sheet{padding:72px 28px 48px;border-radius:0 0 32px 32px;position:relative;margin-top:-32px}
+.sheet{padding:72px 28px 48px;border-radius:0 0 var(--r-section) var(--r-section);position:relative;margin-top:-32px}
 .sheet:first-child{margin-top:0;padding-top:40px}
 .sheet h4{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px}
 .sheet p{font-size:14px;line-height:20px;margin-top:6px}
@@ -521,14 +521,14 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .pager a.on{background:var(--secondary);color:#fff}
 
 /* Page modules */
-.mod-hero{width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;background:var(--gradient-hero);border-radius:0 0 32px 32px;padding:48px 32px}
+.mod-hero{width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;background:var(--gradient-hero);border-radius:0 0 var(--r-section) var(--r-section);padding:48px 32px}
 .mod-hero h4{font-family:var(--font-display);font-size:34px;font-weight:700;letter-spacing:-0.85px;line-height:37px;color:var(--ink)}
 .mod-hero p{font-size:16px;line-height:24px;color:var(--ink-secondary);margin-top:14px}
 .mod-hero .ribbon{height:200px;border-radius:var(--r-xl);background:radial-gradient(ellipse at 70% 30%,#4f66fc,transparent 60%),radial-gradient(ellipse at 30% 80%,#fff,transparent 60%),#8091fd;opacity:.9}
 .logo-strip{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
 .logo-strip span{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.5px;color:var(--ink-subtle)}
 .stat-band{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
-.cta-band{width:100%;border-radius:32px;background:var(--gradient-twilight);padding:56px 32px;text-align:center;color:#fff}
+.cta-band{width:100%;border-radius:var(--r-section);background:var(--gradient-twilight);padding:56px 32px;text-align:center;color:#fff}
 .cta-band h4{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:39px}
 .cta-band p{font-size:18px;line-height:26px;color:var(--ink-inverse-soft);margin:14px auto 0;max-width:460px}
 .cta-band .row{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
@@ -597,7 +597,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .guide-card--dont .guide-list li::before{content:'✕';position:absolute;left:0;color:var(--danger);font-weight:700}
 
 /* ── FOOTER ── */
-.footer{margin:96px 0 0;padding:40px;background:var(--gradient-twilight);border-radius:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer{margin:96px 0 0;padding:40px;background:var(--gradient-twilight);border-radius:var(--r-section);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 .footer-left{font-family:var(--font-display);font-size:22px;font-weight:600;color:#fff}
 .footer-right{display:flex;gap:20px;flex-wrap:wrap}
 .footer-link{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink-inverse-soft)}
@@ -704,12 +704,12 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <div class="hero-inner">
       <div class="hero-label">TCP theme · version 2 · light</div>
       <h1 class="hero-title">Solutions that drive results</h1>
-      <p class="hero-subtitle">Talent Connect Plus, version 2: ink type on white, Indigo Twilight primary buttons, Primary Bright active states and stacked sheets with 32px bottom corners.</p>
+      <p class="hero-subtitle">Talent Connect Plus, version 2: ink type on white, Indigo Twilight primary buttons, Primary Bright active states and stacked sheets with 28px bottom corners.</p>
       <div class="hero-tags">
         <span class="tag">21 solid colors · 19 alpha tokens</span>
         <span class="tag">Plus Jakarta Sans · 11 steps</span>
         <span class="tag">4px grid</span>
-        <span class="tag">0 0 32px 32px sheets</span>
+        <span class="tag">0 0 28px 28px sheets</span>
       </div>
       <div class="hero-actions">
         <a href="DESIGN.md" class="btn btn-primary" download>Download spec</a>
@@ -884,10 +884,10 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="shape-item"><div class="shape-box" style="border-radius:6px"></div><span class="shape-label">menu item</span><span class="shape-value">6px</span></div>
       <div class="shape-item"><div class="shape-box" style="border-radius:8px"></div><span class="shape-label">image</span><span class="shape-value">8px</span></div>
       <div class="shape-item"><div class="shape-box" style="border-radius:12px"></div><span class="shape-label">field</span><span class="shape-value">12px</span></div>
-      <div class="shape-item"><div class="shape-box" style="border-radius:16px"></div><span class="shape-label">card</span><span class="shape-value">16px</span></div>
+      <div class="shape-item"><div class="shape-box" style="border-radius:12px"></div><span class="shape-label">card</span><span class="shape-value">12px</span></div>
       <div class="shape-item"><div class="shape-box" style="border-radius:32px"></div><span class="shape-label">cta</span><span class="shape-value">32px</span></div>
       <div class="shape-item"><div class="shape-box" style="border-radius:9999px"></div><span class="shape-label">pill</span><span class="shape-value">9999px</span></div>
-      <div class="shape-item"><div class="shape-box" style="border-radius:0 0 32px 32px"></div><span class="shape-label">section</span><span class="shape-value">0 0 32 32</span></div>
+      <div class="shape-item"><div class="shape-box" style="border-radius:0 0 28px 28px"></div><span class="shape-label">section</span><span class="shape-value">0 0 28 28</span></div>
     </div>
 
     <h3 class="sub" id="spacing-shadows">Shadows</h3>
@@ -954,7 +954,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <div class="section-header">
       <div class="section-label">Elevation</div>
       <h2 class="section-title">Depth &amp; surfaces</h2>
-      <p class="section-desc">Mostly flat. Depth comes from stacked section sheets with a 32px radius on the bottom corners only, not from shadows.</p>
+      <p class="section-desc">Mostly flat. Depth comes from stacked section sheets with a 28px radius on the bottom corners only, not from shadows.</p>
     </div>
     <div>
       <div class="depth-row"><div class="depth-swatch" style="background:#fff"></div><div class="depth-info"><div class="depth-name">Canvas</div><div class="depth-desc">Base page and default section</div></div><div class="depth-value">Level 0</div></div>
@@ -1062,7 +1062,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         <div class="state on-deep"><span class="state-label">Glass · on Primary Deep</span><div class="card glass"><div class="img"></div><h5>Media</h5><p>Unite customer data across touchpoints.</p><a class="btn-text on-dark" href="#">Learn more <span class="arr">→</span></a></div></div>
         <div class="state on-deep"><span class="state-label">Glass · hover</span><div class="card glass is-hover"><div class="img"></div><h5>Education</h5><p>Grow enrolment with one view of every learner.</p><a class="btn-text on-dark" href="#">Learn more <span class="arr">→</span></a></div></div>
       </div>
-      <div class="component-desc">16px radius and 20px padding, with 16px between items and 8px image corners. Light: rgba(255,255,255,.5) fill, 1px #e8e8e8 border, shadow-card. On hover the fill rises from 50% to 92% white and a soft lift shadow appears; the border and title colour stay put. Glass: 6% white fill with a 1px #ffffff3d border, rising to 14% white on hover.</div>
+      <div class="component-desc">12px radius and 20px padding, with 16px between items and 8px image corners. Light: rgba(255,255,255,.5) fill, 1px #e8e8e8 border, shadow-card. On hover the fill rises from 50% to 92% white and a soft lift shadow appears; the border and title colour stay put. Glass: 6% white fill with a 1px #ffffff3d border, rising to 14% white on hover.</div>
     </div>
 
     <div class="component-card" id="c-icon-tile">
@@ -1116,7 +1116,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         <div class="state"><span class="state-label">Rest</span><article class="img-card"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=75&auto=format&fit=crop" alt="" loading="lazy"><div class="ic-body"><p class="ic-eyebrow">Phát triển lãnh đạo</p><h4 class="ic-title">Training</h4><p class="ic-desc">Các chương trình tinh hoa dành cho mọi cấp độ quản lý nhằm bồi đắp năng lực vững vàng và định hình tầm vóc lãnh đạo.</p><div class="ic-cta"><div><a href="#" class="btn btn-inv-secondary btn-md">Khám phá chương trình <span aria-hidden="true">→</span></a></div></div></div></article></div>
         <div class="state"><span class="state-label">Hover</span><article class="img-card is-hover"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&q=75&auto=format&fit=crop" alt="" loading="lazy"><div class="ic-body"><p class="ic-eyebrow">A Cup of Leadership · Tea from Pro</p><h4 class="ic-title">Podcast</h4><p class="ic-desc">Những cuộc trò chuyện thẳng thắn cùng 52 CEO và các chuyên gia về hành trình lãnh đạo, được đúc kết từ thực chiến.</p><div class="ic-cta"><div><a href="#" class="btn btn-inv-secondary btn-md">Nghe podcast <span aria-hidden="true">→</span></a></div></div></div></article></div>
       </div>
-      <div class="component-desc">300×400, 16px radius, full-bleed photo under a Primary Deep fade (0 → 75% → 95%). Eyebrow 13px/600 in Primary Bright on Dark #8091fd, title 24px/600 −0.4px, description 15px at 80% white, clamped to 3 lines. A white md button always sits under the text; on hover only the photo scales to 1.06. Falls back to Indigo Twilight when there's no image.</div>
+      <div class="component-desc">300×400, 12px radius, full-bleed photo under a Primary Deep fade (0 → 75% → 95%). Eyebrow 13px/600 in Primary Bright on Dark #8091fd, title 24px/600 −0.4px, description 15px at 80% white, clamped to 3 lines. A white md button always sits under the text; on hover only the photo scales to 1.06. Falls back to Indigo Twilight when there's no image.</div>
     </div>
 
     <div class="component-card" id="c-course-card">
@@ -1124,7 +1124,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="component-preview" style="align-items:flex-start">
         <div class="course-demo"><div class="state"><span class="state-label">Rest</span><article class="course-card"><div class="cc-media"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"><span class="badge badge-accent">Best seller</span></div><div class="cc-body"><p class="overline">Data Analysis</p><h3 class="cc-title">Từ Đọc Hiểu Dữ Liệu Đến Dẫn Dắt Cuộc Chơi Chiến Lược</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Trần Hùng Thiện</b></span></p><p class="cc-meta"><span>Phân tích dữ liệu</span><span>Số lượng: 37</span></p><p class="cc-price">2.100.000₫</p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" aria-label="Thêm vào giỏ hàng: Từ Đọc Hiểu Dữ Liệu Đến Dẫn Dắt Cuộc Chơi Chiến Lược"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article></div><div class="state"><span class="state-label">Hover</span><article class="course-card is-hover"><div class="cc-media"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"><span class="badge badge-accent">Ưu đãi</span></div><div class="cc-body"><p class="overline">People Management</p><h3 class="cc-title">Trở Thành Quản Lý Thực Thụ</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Phùng Thị Bích Ngọc</b></span></p><p class="cc-meta"><span>First Time Manager</span><span>Quản lý mới 3–12 tháng</span></p><p class="cc-price">11.700.000₫ <s>14.700.000₫</s></p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" aria-label="Thêm vào giỏ hàng: Trở Thành Quản Lý Thực Thụ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article></div><div class="state"><span class="state-label">Rest · data</span><article class="course-card"><div class="cc-media"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><div class="cc-body"><p class="overline">Data Analysis</p><h3 class="cc-title">Thông Thạo Dữ Liệu Cho Người Không Chuyên</h3><p class="cc-sherpa"><span>C-Sherpa: <b>Lưu Đức Lộc</b></span></p><p class="cc-meta"><span>Số lượng: 25</span></p><p class="cc-price">3.900.000₫</p></div><div class="cc-ctas"><a href="#" class="btn btn-secondary btn-md">Xem chi tiết</a><button type="button" class="btn btn-primary btn-md btn-round" aria-label="Thêm vào giỏ hàng: Thông Thạo Dữ Liệu Cho Người Không Chuyên"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M17 17H6V3H4"/><path d="m6 5 6 .43M19.14 12l-.14 1H6"/><path d="M15 6h6M18 3v6"/></svg></button></div></article></div></div>
       </div>
-      <div class="component-desc">The content-card shell (50% white, hairline, 16px radius, 4% shadow) with 12px padding, fluid width in a 3-column grid with 24px gaps. A 16:10 photo with 8px corners and an orange Accent badge (“Best seller”, “Ưu đãi”), then three groups. Heading: 12px/700 uppercase Secondary #f2552c overline over an 18px/600 title clamped to 2 lines. Details, 8px below: the 14px C-Sherpa line and 13px Ink Muted meta joined by a · separator. Price: 20px/700 above a hairline, pushed to the bottom so prices and CTAs line up across a row; a discounted course adds the original price struck through in 14px/500 Ink Muted. CTAs: a secondary md button plus a 40px round primary cart button. On hover a soft lift shadow appears and the photo scales to 1.06; the border and title colour stay put.</div>
+      <div class="component-desc">The content-card shell (50% white, hairline, 12px radius, 4% shadow) with 12px padding, fluid width in a 3-column grid with 24px gaps. A 16:10 photo with 8px corners and an orange Accent badge (“Best seller”, “Ưu đãi”), then three groups. Heading: 12px/700 uppercase Secondary #f2552c overline over an 18px/600 title clamped to 2 lines. Details, 8px below: the 14px C-Sherpa line and 13px Ink Muted meta joined by a · separator. Price: 20px/700 above a hairline, pushed to the bottom so prices and CTAs line up across a row; a discounted course adds the original price struck through in 14px/500 Ink Muted. CTAs: a secondary md button plus a 40px round primary cart button. On hover a soft lift shadow appears and the photo scales to 1.06; the border and title colour stay put.</div>
     </div>
 
     <div class="component-card" id="c-c-sherpa-card">
@@ -1163,7 +1163,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="component-preview">
         <figure class="t-card"><div class="t-photo"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-que-hoa.png&w=640&q=75" alt="" loading="lazy"></div><div class="t-main"><blockquote>Anh Thọ không chỉ chia sẻ về kỹ thuật, mà còn chia sẻ trải nghiệm của cá nhân anh, từ đó, anh cũng khuyến khích học viên chia sẻ trải nghiệm của bản thân, tạo ra một môi trường an toàn mà mọi người có thể chia sẻ và học hỏi lẫn nhau.</blockquote><figcaption class="t-who"><div class="t-person"><b>Chị Nguyễn Thị Quế Hoa</b><span>Học viên</span></div><div class="t-meta"><b>First Time Manager</b><span>Trở Thành Quản Lý Thực Thụ</span></div></figcaption></div></figure>
       </div>
-      <div class="component-desc">One card type for every testimonial: a white card up to 880px wide, 16px radius, no border, lifted by a soft shadow. A square photo (300×300, or 260px on the course page) fills the left side edge to edge, flush with the card's top, bottom and left; with no photo it becomes an Indigo Twilight tile with the white initial at 72px. On the right, 32px from the edges: the quote in Plus Jakarta Sans italic 22px/400/32px −0.3px in Ink Secondary, wrapped in curly quotes, no clamp. Below a 1px solid hairline divider: name 18px/700 Ink and role 15px/500 Ink Muted on the left, the course right-aligned in 15px/500 Ink (optional second line in Ink Muted). In the homepage carousel the focused card is solid and the row fades to 0% towards the screen edges; on the course page one card shows at a time with prev/next arrows below.</div>
+      <div class="component-desc">One card type for every testimonial: a white card up to 880px wide, 12px radius, no border, lifted by a soft shadow. A square photo (300×300, or 260px on the course page) fills the left side edge to edge, flush with the card's top, bottom and left; with no photo it becomes an Indigo Twilight tile with the white initial at 72px. On the right, 32px from the edges: the quote in Plus Jakarta Sans italic 22px/400/32px −0.3px in Ink Secondary, wrapped in curly quotes, no clamp. Below a 1px solid hairline divider: name 18px/700 Ink and role 15px/500 Ink Muted on the left, the course right-aligned in 15px/500 Ink (optional second line in Ink Muted). In the homepage carousel the focused card is solid and the row fades to 0% towards the screen edges; on the course page one card shows at a time with prev/next arrows below.</div>
     </div>
 
     <div class="component-card" id="c-lead-form-card">
@@ -1178,7 +1178,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
           <p class="form-note">Chúng tôi sẽ liên hệ lại trong vòng 24h làm việc.</p>
         </form>
       </div>
-      <div class="component-desc">380px solid white card, 16px radius, 24px padding, overlay shadow, sitting on the Indigo Twilight band with the on-dark triangle pattern. Three required 48px text fields (Secondary orange asterisk), a Primary text toggle for the optional fields, a full-width large primary button (scales up slightly on hover), and a 12px centred note.</div>
+      <div class="component-desc">380px solid white card, 12px radius, 24px padding, overlay shadow, sitting on the Indigo Twilight band with the on-dark triangle pattern. Three required 48px text fields (Secondary orange asterisk), a Primary text toggle for the optional fields, a full-width large primary button (scales up slightly on hover), and a 12px centred note.</div>
     </div>
 
     <!-- CHIPS -->
@@ -1301,7 +1301,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="component-preview bare">
         <div class="mod-hero"><div><h4>Solutions that drive results</h4><p>Deliver customer value with solutions tailored to your use case, industry and team.</p><div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><a class="btn btn-primary" href="#">Get started</a><a class="btn btn-glass" href="#">Talk with us</a></div></div><div class="ribbon"></div></div>
       </div>
-      <div class="component-desc">Two columns: copy on the left (48px display on the page, 34px in this sample) and a 3D render on the right that bleeds off the edge. The sheet is padded 144px 0 128px with 0 0 32px 32px corners.</div>
+      <div class="component-desc">Two columns: copy on the left (48px display on the page, 34px in this sample) and a 3D render on the right that bleeds off the edge. The sheet is padded 144px 0 128px with 0 0 28px 28px corners.</div>
     </div>
 
     <div class="component-card" id="c-logo-strip-stat-band">
@@ -1333,13 +1333,13 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="component-header"><div><div class="component-name">Stacked section sheets</div><div class="component-role">The page rhythm</div></div><span class="component-class">.sheet</span></div>
       <div class="sheets">
         <div class="sheet" style="background:var(--gradient-hero);z-index:6"><h4 style="color:var(--ink)">Hero</h4><p style="color:var(--ink-muted)">Indigo Haze · padding 144 / 128</p></div>
-        <div class="sheet" style="background:#fff;z-index:5"><h4 style="color:var(--ink)">Use cases</h4><p style="color:var(--ink-muted)">#ffffff · 0 0 32px 32px</p></div>
+        <div class="sheet" style="background:#fff;z-index:5"><h4 style="color:var(--ink)">Use cases</h4><p style="color:var(--ink-muted)">#ffffff · 0 0 28px 28px</p></div>
         <div class="sheet" style="background:#0b0b40;z-index:4"><h4 style="color:#fff">Industries</h4><p style="color:var(--ink-inverse-soft)">Primary Deep #0b0b40 · glass cards</p></div>
         <div class="sheet" style="background:#f7f7fb;z-index:3"><h4 style="color:var(--ink)">Teams</h4><p style="color:var(--ink-muted)">Surface Indigo #f7f7fb</p></div>
         <div class="sheet" style="background:var(--gradient-twilight);z-index:2"><h4 style="color:#fff">Closing CTA</h4><p style="color:var(--ink-inverse-soft)">Indigo Twilight</p></div>
         <div class="sheet" style="background:#0d0f15;z-index:1;border-radius:0"><h4 style="color:#fff">Footer</h4><p style="color:var(--border-strong)">Ink #0d0f15</p></div>
       </div>
-      <div class="component-desc">Each full-width band has 32px bottom corners and tucks 32px under the band above it. Background order: Indigo Haze → white → Primary Deep → Surface Indigo → white → Indigo Twilight → Ink footer.</div>
+      <div class="component-desc">Each full-width band has 28px bottom corners (--r-section) and tucks 32px under the band above it. Background order: Indigo Haze → white → Primary Deep → Surface Indigo → white → Indigo Twilight → Ink footer.</div>
     </div>
 
     <div class="component-card" id="cmp-pattern">
@@ -1357,7 +1357,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="component-preview bare">
         <div class="cta-band has-pattern" data-pattern="on-dark"><h4>Unlock data-driven insights</h4><p>See how teams like yours turn product data into growth.</p><div class="row"><a class="btn btn-inv-primary" href="#">Get started</a><a class="btn btn-inv-secondary" href="#">Explore demo</a></div></div>
       </div>
-      <div class="component-desc">Indigo Twilight fill with 32px corners and the on-dark triangle pattern (#8091fd at 2%). The 44px/600 white headline and 18px #ffffffcc copy are centred above the inverse CTA pair.</div>
+      <div class="component-desc">Indigo Twilight fill with 28px corners (--r-section) and the on-dark triangle pattern (#8091fd at 2%). The 44px/600 white headline and 18px #ffffffcc copy are centred above the inverse CTA pair.</div>
     </div>
 
     <div class="component-card" id="c-footer">
@@ -1451,10 +1451,10 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         <div class="guide-label">Do</div>
         <ul class="guide-list">
           <li>Fill primary buttons with Indigo Twilight (#1f1f6d → #4f66fc); every button scales up slightly (1.03) on hover</li><li>Fill every active or selected state (nav, chips, tabs, checkboxes, toggles) with Primary Bright #4f66fc; pagination, badges and active icon tiles use Secondary #f2552c</li>
-          <li>Round only the bottom corners of full-width bands (0 0 32px 32px) so they stack like sheets</li>
+          <li>Round only the bottom corners of full-width bands (0 0 28px 28px) so they stack like sheets; section-sized frames (course hero, CTA band, book panel) use the same 28px</li>
           <li>Set 44–56px headings in Plus Jakarta Sans 600–700 with −1 to −1.4px tracking</li>
           <li>Open each section with a 22px/500 #686d7c eyebrow</li>
-          <li>Cards: rgba(255,255,255,.5), 1px #e8e8e8 border, 16px radius, 4% shadow</li>
+          <li>Cards: rgba(255,255,255,.5), 1px #e8e8e8 border, 12px radius, 4% shadow</li>
           <li>Use 48px / 32px-radius buttons in heroes and 40px pills elsewhere</li>
           <li>On #0b0b40, switch to glass cards with #ffffff1f (Hairline Glass) borders</li>
           <li>Use Indigo Twilight (#1f1f6d → #4f66fc) for closing CTA bands</li>

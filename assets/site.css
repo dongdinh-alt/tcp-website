@@ -51,7 +51,7 @@ input{text-overflow:ellipsis}input::placeholder{text-overflow:ellipsis;white-spa
   --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
 
   /* Radius */
-  --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-cta:32px;--r-full:9999px;--ease:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--dur-fast:.2s;--dur-base:.3s;--dur-slow:.6s;
+  --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:12px;--r-cta:32px;--r-section:28px;--r-full:9999px;--ease:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--dur-fast:.2s;--dur-base:.3s;--dur-slow:.6s;
 }
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-size:18px;font-weight:500;line-height:24px;height:48px;padding:0 20px;border-radius:var(--r-cta);cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:opacity .15s,transform .15s,background .15s,border-color .15s,color .15s}
@@ -110,6 +110,11 @@ input{text-overflow:ellipsis}input::placeholder{text-overflow:ellipsis;white-spa
 .text-field.is-error{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
 .text-field:disabled{background:var(--surface-indigo);color:var(--ink-subtle)}
 textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24px}
+.search{position:relative;flex:1;min-width:220px}   /* search pill (design system: Inputs) */
+.search input{width:100%;height:48px;padding:0 48px 0 20px;border:1px solid var(--hairline);border-radius:var(--r-full);background:var(--surface-indigo);font-family:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,background .15s}
+.search input::placeholder{color:var(--ink-muted)}
+.search input:focus,.search.is-focus input{border-color:var(--primary-bright);background:#fff}
+.search svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--ink-muted);pointer-events:none}
 .select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10' fill='none' stroke='%230d0f15' stroke-width='1.6'%3E%3Cpath d='m2 3.5 3 3 3-3'/%3E%3C/svg%3E") right 16px center no-repeat;padding-right:40px}
 .card{width:260px;background:var(--glass-light);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:16px;transition:background-color .25s,border-color var(--dur-fast),box-shadow var(--dur-fast)}
 .card:hover,.card.is-hover{background-color:rgba(255,255,255,.92);box-shadow:var(--shadow-hover)}
@@ -224,7 +229,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .mega-link{display:block;font-family:var(--font-display);font-size:16px;font-weight:500;line-height:24px;color:var(--ink);padding:8px 12px;border-radius:var(--r-sm)}
 .mega-link:hover,.mega-link.is-hover{background:var(--surface-indigo)}
 .mega-link small{display:block;font-size:13px;line-height:18px;color:var(--ink-muted);font-weight:400}
-.cta-band{width:100%;border-radius:32px;background:var(--gradient-twilight);padding:56px 32px;text-align:center;color:#fff}
+.cta-band{width:100%;border-radius:var(--r-section);background:var(--gradient-twilight);padding:56px 32px;text-align:center;color:#fff}
 .cta-band h4{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.82px;line-height:39px}
 .cta-band p{font-size:18px;line-height:26px;color:var(--ink-inverse-soft);margin:14px auto 0;max-width:460px}
 .cta-band .row{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
@@ -312,7 +317,7 @@ img{display:block;max-width:100%}
 
 /* ── SECTION SHEETS: bottom-only 32px radius, each overlaps the next ── */
 /* equal visible space above and below every section. Each sheet tucks 32px under the one above, so its top padding carries that extra 32px */
-.sheet{--pad:72px;position:relative;border-radius:0 0 32px 32px;padding:calc(var(--pad) + 32px) 0 var(--pad);margin-top:-32px}
+.sheet{--pad:72px;position:relative;border-radius:0 0 var(--r-section) var(--r-section);padding:calc(var(--pad) + 32px) 0 var(--pad);margin-top:-32px}
 .sheet.white{background:var(--canvas)}
 .sheet.indigo{background:var(--surface-indigo)}
 .sheet.deep{background:var(--primary-deep);color:var(--ink-inverse-soft)}
@@ -351,8 +356,8 @@ img{display:block;max-width:100%}
 .slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
 .slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* black fades along the top and bottom edges of the photo; the copy sits in its own white card */
-/* dark theme: a Primary gradient, Primary Deep at the left edge easing into Primary and fading to clear at the halfway point; the copy on it turns white */
-.slide::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,64,.96) 0%,rgba(31,31,109,.9) 28%,rgba(31,31,109,.5) 40%,rgba(31,31,109,0) 50%)}
+/* dark theme: a Primary gradient, Primary Deep at the left edge easing into Primary; it holds dark under the copy (the left half) and fades to clear just past it; the copy on it turns white */
+.slide::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,64,.96) 0%,rgba(31,31,109,.9) 36%,rgba(31,31,109,.6) 50%,rgba(31,31,109,0) 64%)}
 .hero .slide-copy h1,.hero .slide-copy h2{color:#fff}
 .hero .slide-copy p{color:var(--ink-inverse-soft)}
 .hero .hero-tab .bar{background:rgba(255,255,255,.3)}
@@ -360,12 +365,12 @@ img{display:block;max-width:100%}
 .hero .hero-tab.is-active .bar{background:rgba(255,255,255,.3)}
 .hero .hero-tab .bar i{background:#fff}
 .slide-copy{position:relative;z-index:2;width:100%;padding-top:64px;padding-bottom:112px}
-.slide-copy h1,.slide-copy h2{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-0.9px;line-height:41px;color:var(--ink);max-width:720px;text-wrap:balance}
-@media(min-width:1024px){   /* the copy stays in the left third of the frame, over the gray */
-  .hero .slide-copy > *{max-width:440px}
+.slide-copy h1,.slide-copy h2{font-family:var(--font-display);font-size:48px;font-weight:700;letter-spacing:-1.2px;line-height:54px;color:var(--ink);max-width:720px;text-wrap:balance}
+@media(min-width:1024px){   /* the copy fills the left half of the hero: 50% of the container ends exactly at the hero's centre */
+  .hero .slide-copy > *{max-width:50%}
   .hero .slide-copy p{font-size:16px;line-height:25px;margin-top:16px}
   .hero .stat-row.hero-stats{flex-wrap:nowrap;margin-top:24px}
-  .hero .stat-row.hero-stats .stat-card.bare{padding:0 20px}
+  .hero .stat-row.hero-stats .stat-card.bare{flex:1 1 0;min-width:0;padding:0 20px}   /* the three stats share the full copy width */
   .hero .stat-row.hero-stats .stat-card.bare:first-child{padding-left:0}
   .hero .hero-stats .stat-label{font-size:13px;line-height:18px;color:var(--ink-inverse-soft)}
   .hero .hero-ctas{margin-top:28px}
@@ -422,7 +427,7 @@ img{display:block;max-width:100%}
 /* C-Sherpa: full-bleed endless row; the fade lives only in the outer gutters, so cards inside the content column are never dimmed */
 .sherpa-sheet{overflow-x:clip}
 /* rounded top too: it sits above the programmes sheet (beats the stacking set in JS), so its top corners show over the white */
-.sherpa-sheet{border-radius:32px;z-index:50!important;padding-top:var(--pad)}   /* its top is not tucked under the sheet above, so no extra 32px */
+.sherpa-sheet{border-radius:var(--r-section);z-index:50!important;padding-top:var(--pad)}   /* its top is not tucked under the sheet above, so no extra 32px */
 .programs{border-radius:0;background:var(--surface-indigo)}
 .sherpa-sheet{background:var(--canvas)}
 .loop-track{--edge:max(24px,calc((100vw - 1192px) / 2));margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:var(--edge);padding-right:var(--edge);scroll-padding-left:var(--edge);
@@ -612,7 +617,7 @@ img{display:block;max-width:100%}
 .sheet.book-sheet,.sheet.cta-sheet,#tri-thuc.sheet{padding-top:32px}
 /* Impact band runs square: no rounded corners of its own, and the book sheet above meets it with a straight edge */
 .sheet.impact,.sheet.book-sheet{border-radius:0}
-.book-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:56px 0 56px 56px;border-radius:32px;background:linear-gradient(120deg,#f8f8fa 0%,#f2f3f6 55%,#e9ebf0 100%)}   /* a gray band on the white sheet: soft gradient from light gray (left) to a slightly cooler gray (right) */
+.book-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:56px 0 56px 56px;border-radius:var(--r-section);background:linear-gradient(120deg,#f8f8fa 0%,#f2f3f6 55%,#e9ebf0 100%)}   /* a gray band on the white sheet: soft gradient from light gray (left) to a slightly cooler gray (right) */
 .book-copy{position:relative;z-index:2}
 .book-particles{position:absolute;inset:0;z-index:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}   /* white particles (shadcn / Magic UI style): drift slowly, fade near the edges, lean toward the pointer */
 /* scroll trigger: the two phrases take their colour one after the other once the heading is in view */
@@ -741,7 +746,7 @@ img{display:block;max-width:100%}
 /* ── RESPONSIVE ── */
 /* shorter banners (under 1440 wide the 2:1 height drops toward 600px): tighten the copy so it clears the slide tabs */
 @media(max-width:1439px){
-  .slide-copy h1,.slide-copy h2{font-size:36px;line-height:41px;letter-spacing:-.9px}
+  .slide-copy h1,.slide-copy h2{font-size:40px;line-height:48px;letter-spacing:-1px}
   .slide-copy p{font-size:17px;line-height:26px;margin-top:16px}
   .hero .hero-ctas{margin-top:28px}
   .hero-stats{margin-top:24px}
@@ -835,7 +840,7 @@ img{display:block;max-width:100%}
   .sol-grid > :last-child:nth-child(odd){grid-column:auto}
   .sheet{--pad:64px}
   .split{grid-template-columns:1fr;gap:48px}
-  .slide-copy h1,.slide-copy h2{font-size:32px;line-height:38px;letter-spacing:-.8px}
+  .slide-copy h1,.slide-copy h2{font-size:36px;line-height:41px;letter-spacing:-.9px}
   .hero-tab{font-size:13px}
   .grid-3{grid-template-columns:1fr 1fr}
   .grid-3 > :last-child:nth-child(odd){grid-column:1/-1}
@@ -877,7 +882,7 @@ img{display:block;max-width:100%}
   .stat-row.hero-stats .stat-card.bare:first-child{padding-left:0}
   .hero-stats .stat-num{font-size:22px;line-height:25px;letter-spacing:-0.42px}
   .hero-stats .stat-label{font-size:11px;line-height:15px}
-  .slide-copy h1,.slide-copy h2{font-size:30px;line-height:35px;letter-spacing:-0.62px}
+  .slide-copy h1,.slide-copy h2{font-size:30px;line-height:36px;letter-spacing:-0.6px}
   .slide-copy p{font-size:16px;line-height:25px;margin-top:14px}
   .hero-ctas{margin-top:24px}
   .hero-ctas .btn{flex:1 1 100%}
@@ -956,7 +961,7 @@ img{display:block;max-width:100%}
   .lead{font-size:15px;line-height:23px}
   .grid-3{gap:16px}
   .hero{height:clamp(560px,160vw,720px)}
-  .slide-copy h1,.slide-copy h2{font-size:26px;line-height:31px;letter-spacing:-0.52px}
+  .slide-copy h1,.slide-copy h2{font-size:30px;line-height:36px;letter-spacing:-0.6px}   /* phone page-title size */
   .slide-copy p{font-size:15px;line-height:23px;margin-top:10px}
   .hero-ctas{margin-top:20px}
   .btn{height:40px;padding:0 16px;font-size:16px;font-weight:600;line-height:22px}   /* every button uses the md size on mobile */

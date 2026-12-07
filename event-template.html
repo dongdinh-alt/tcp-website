@@ -86,7 +86,7 @@
 }
 /* ── COURSE DETAIL ── white page, content column on the left, price panel pinned on the right */
 .sheet.cd-sheet{padding-top:136px}   /* breadcrumb sits 36px under the header pill (the sheet is pulled up 32px) */
-.cd-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:596px;padding:32px;border-radius:32px;overflow:hidden;background:var(--surface-subtle);color:var(--ink-secondary)}
+.cd-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:596px;padding:32px;border-radius:var(--r-section);overflow:hidden;background:var(--surface-subtle);color:var(--ink-secondary)}
 .cd-hero-bg{position:absolute;top:0;right:-100px;width:auto;height:100%;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}   /* the whole photo at frame height, anchored right so the C-Sherpa sits clear of the card; nothing cropped */
 .cd-hero::before{content:'';position:absolute;inset:-40px;background:url(C-Sherpa/_web/tran-hung-thien.jpg) center/cover;filter:blur(28px) saturate(1.1)}   /* a blurred copy of the photo fills the space to its left */
 .cd-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.22) 35%,rgba(0,0,0,0) 60%)}   /* soft black fade on the left, behind the glass card */
@@ -600,9 +600,9 @@ body.nav-hidden .cd-tab-links{max-height:min(calc(100vh - 148px),420px)}
 .tpl-wide{margin-bottom:24px}
 .tpl-hero-a{min-height:560px}
 .tpl-hero-bg{position:absolute;inset:0;border-radius:0;aspect-ratio:auto!important;height:100%}
-.tpl-hero-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:32px;border-radius:32px;background:var(--surface-indigo)}
+.tpl-hero-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:32px;border-radius:var(--r-section);background:var(--surface-indigo)}
 .tpl-hero-b h1{font-family:var(--font-display);font-size:40px;font-weight:700;line-height:46px;letter-spacing:-1px;color:var(--ink)}
-.tpl-hero-c{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center;padding:48px;border-radius:32px;overflow:hidden;text-align:center}
+.tpl-hero-c{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center;padding:48px;border-radius:var(--r-section);overflow:hidden;text-align:center}
 .tpl-hero-c::after{content:'';position:absolute;inset:0;background:rgba(11,11,64,.35)}
 .tpl-hero-c-copy{position:relative;z-index:1;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff}
 .tpl-hero-c-copy h1{font-family:var(--font-display);font-size:44px;font-weight:700;line-height:50px;letter-spacing:-1px}

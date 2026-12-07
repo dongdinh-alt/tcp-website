@@ -25,7 +25,7 @@ CSS = r"""
 .crt-form{display:flex;flex-direction:column;gap:20px;margin-top:32px;max-width:560px}
 .crt-form .field{min-width:0}
 .crt-form .btn{width:100%}
-.crt-art{aspect-ratio:1/1;border-radius:var(--r-cta);overflow:hidden;background:#f3f4f6}
+.crt-art{aspect-ratio:1/1;border-radius:var(--r-section);overflow:hidden;background:#f3f4f6}
 .crt-art img{width:100%;height:100%;object-fit:cover}
 /* results view: pill search field, like the site search page */
 .crt-search{display:flex;align-items:center;gap:12px;max-width:760px;margin-top:24px;padding:8px 8px 8px 20px;border:1px solid var(--hairline);border-radius:var(--r-full);background:#fff;box-shadow:0 12px 32px rgba(11,11,64,.08);transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
