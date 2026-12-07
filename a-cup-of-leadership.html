@@ -499,11 +499,11 @@
   if (still || !('IntersectionObserver' in window)) abEls.forEach(el => el.removeAttribute('data-ab'));
   else {
     const abIo = new IntersectionObserver(entries => entries.forEach(en => {
-      if (!en.isIntersecting) return;
+      if (!en.isIntersecting || (en.intersectionRatio < 0.18 && en.intersectionRect.height < innerHeight * 0.18)) return;   // 18% of the section, or 18% of the screen for a section too tall to ever show 18% of itself
       abIo.unobserve(en.target);
       const items = abEls.filter(el => en.target.contains(el));
       items.forEach((el, k) => { el.style.setProperty('--d', `${Math.min(k, 6) * 110}ms`); el.classList.add('ab-in'); abDone(el); });
-    }), { threshold: 0.18 });
+    }), { threshold: [0, 0.05, 0.1, 0.18] });
     document.querySelectorAll('main > section').forEach(sec => { if (abEls.some(el => sec.contains(el))) abIo.observe(sec); });
   }
 
