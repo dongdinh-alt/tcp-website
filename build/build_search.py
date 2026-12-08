@@ -1,5 +1,5 @@
 # Builds the site search:
-#   assets/search-data.js - the index (courses, book, consulting, EduPartner, podcast, C-Sherpa Note, events), read from the pages
+#   assets/search-data.js - the index (courses, book, consulting, EduPartner, C-Sherpa profiles, podcast, C-Sherpa Note, events), read from the pages
 #   search.html           - full results page with tabs, on the event-detail shell like the article pages
 # The header search bar and quick-results panel live in assets/search.js + assets/search.css (loaded by every page).
 # Run from the project folder after content changes:  python3 build/build_search.py
@@ -7,13 +7,23 @@ import html, json, re, sys
 sys.path.insert(0, 'build')
 import build_articles as ba
 
-GROUPS = {'product': 'Sản phẩm', 'article': 'Bài viết', 'event': 'Sự kiện'}
+GROUPS = {'product': 'Sản phẩm', 'sherpa': 'C-Sherpa', 'article': 'Bài viết', 'event': 'Sự kiện'}
 PILLAR_ANCHOR = {'People': 'pillar-people', 'Data': 'pillar-data', 'Marketing': 'pillar-commercial', 'Leadership': 'pillar-leadership'}
 
 
 def data(page, did):
     s = open(page, encoding='utf-8').read()
     return json.loads(re.search(rf'<script type="application/json" id="{did}">(.*?)</script>', s, re.S).group(1).replace('<\\/', '</'))
+
+
+def sherpas():
+    s = open('assets/sherpa-data.js', encoding='utf-8').read()
+    return json.loads(re.search(r'window\.TCP_SHERPAS = (\[.*?\]);', s, re.S).group(1))
+
+
+def initials(name):
+    # first and last word of each person (a pair gets both, joined by &), as on the C-Sherpa pages
+    return ' & '.join((w[0][0] + (w[-1][0] if len(w) > 1 else '')).upper() for w in (p.split() for p in re.sub(r'^TS\.\s*', '', name).split('&')))
 
 
 def text(t):
@@ -44,6 +54,10 @@ def index():
     add(group='product', kind='EduPartner', title='EduPartner', sub='Đối tác chiến lược toàn diện',
         desc='Tích hợp từ giải pháp định vị, vận hành tuyển sinh đến chuẩn hóa năng lực thực tiễn cho thế hệ kế thừa.',
         url='edu-partner.html', img='https://talentconnectplus.edu.vn/wp-content/uploads/2025/08/hinh4.webp', kw='edu partner truong hoc dai hoc tuyen sinh')
+    # C-Sherpa profiles (assets/sherpa-data.js, built from the C-Sherpa spreadsheet); no photo -> the row shows the initials
+    for p in sherpas():
+        add(group='sherpa', kind='C-Sherpa', title=p['name'], sub=' · '.join(x for x in [p['title'], p['company']] if x), desc=(p['bio'] or [''])[0],
+            url=f'c-sherpa.html?p={p["slug"]}', img=p['img'] or '', ini=initials(p['name']), kw=' '.join(['c-sherpa chuyen gia', *p['bio'][1:]]))
     # Podcast
     for e in data('a-cup-of-leadership.html', 'pc-data'):
         add(group='article', kind='Podcast', title=e['title'], sub=f'A Cup of Leadership · {e["tag"]} · C-Sherpa {e["sherpa"]}', desc=f'Thời lượng {e["dur"]}',
@@ -91,6 +105,8 @@ CSS = r"""
 .sr-thumb{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r-md);background:var(--media-fill,var(--surface-indigo))}
 .sr-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .sr-row:hover .sr-thumb img{transform:scale(1.06)}
+.sr-thumb.is-person img{object-position:center 25%}   /* C-Sherpa portraits: keep the face in the crop */
+.sr-ini{display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:700;letter-spacing:-.8px;color:var(--primary);background:linear-gradient(180deg,var(--primary-wash) 0%,var(--primary-tint) 100%)}   /* C-Sherpa without a photo: initials */
 .sr-body{display:flex;flex-direction:column;gap:6px;min-width:0}
 .sr-kind{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--ink-muted)}
 .sr-kind .ev-type{height:24px}
@@ -149,9 +165,9 @@ def build_page():
   </div>
 </section>
 '''
-    js = '''  // Search results page: ?q=<keywords>&tab=<all|product|article|event>; matching and highlighting come from assets/search.js
+    js = '''  // Search results page: ?q=<keywords>&tab=<all|product|sherpa|article|event>; matching and highlighting come from assets/search.js
   const srQ = new URLSearchParams(location.search).get('q') || '';
-  const srTabs = [['all', 'Tất cả'], ['product', 'Sản phẩm'], ['article', 'Bài viết'], ['event', 'Sự kiện']];
+  const srTabs = [['all', 'Tất cả'], ['product', 'Sản phẩm'], ['sherpa', 'C-Sherpa'], ['article', 'Bài viết'], ['event', 'Sự kiện']];
   const srKinds = { product: ['Khóa học', 'Sách', 'Consulting', 'EduPartner'], article: ['Podcast', 'C-Sherpa Note'] };
   let srTab = new URLSearchParams(location.search).get('tab') || 'all', srKind = '';
   const srEl = id => document.getElementById(id);
@@ -159,9 +175,9 @@ def build_page():
   const srHits = window.TCPSearch ? TCPSearch.find(srQ) : [];
   document.title = srQ ? `“${srQ}” - Tìm kiếm - Talent Connect Plus` : 'Tìm kiếm - Talent Connect Plus';
   const srEsc = TCPSearch.esc, srMark = TCPSearch.mark;
-  srEl('sr-count').innerHTML = srQ ? `<b>${srHits.length}</b> kết quả cho “<b>${srEsc(srQ)}</b>”` : 'Nhập từ khóa để tìm khóa học, bài viết và sự kiện.';
+  srEl('sr-count').innerHTML = srQ ? `<b>${srHits.length}</b> kết quả cho “<b>${srEsc(srQ)}</b>”` : 'Nhập từ khóa để tìm khóa học, C-Sherpa, bài viết và sự kiện.';
   const srArrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const srRow = r => `<a class="sr-row" href="${r.url}"><span class="sr-thumb"><img src="${r.img}" alt="" loading="lazy"></span><span class="sr-body"><span class="sr-kind"><span class="ev-type">${r.kind}</span>${srEsc(r.sub)}</span><span class="sr-title">${srMark(r.title, srQ)}</span><span class="sr-desc">${srMark(r.desc, srQ)}</span></span><span class="sr-go">${srArrow}</span></a>`;
+  const srRow = r => `<a class="sr-row" href="${r.url}">${r.img ? `<span class="sr-thumb${r.group === 'sherpa' ? ' is-person' : ''}"><img src="${r.img}" alt="" loading="lazy"></span>` : `<span class="sr-thumb sr-ini" aria-hidden="true">${srEsc(r.ini || '')}</span>`}<span class="sr-body"><span class="sr-kind"><span class="ev-type">${r.kind}</span>${srEsc(r.sub)}</span><span class="sr-title">${srMark(r.title, srQ)}</span><span class="sr-desc">${srMark(r.desc, srQ)}</span></span><span class="sr-go">${srArrow}</span></a>`;
   const srPopular = ['First Time Manager', 'Data Analytics', 'AI', 'Lãnh đạo', 'Podcast', 'Workshop'];
   const srEmpty = () => `<div class="sr-empty"><div class="icon-tile">${TCPSearch.icon}</div><h2>${srQ ? `Không tìm thấy kết quả cho “${srEsc(srQ)}”` : 'Bạn đang tìm gì?'}</h2><p>Thử từ khóa ngắn hơn, hoặc bắt đầu với một gợi ý:</p><div class="sr-chips">${srPopular.map(p => `<a class="chip" href="search.html?q=${encodeURIComponent(p)}">${p}</a>`).join('')}</div></div>`;
   const srRender = () => {

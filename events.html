@@ -51,9 +51,7 @@
 .ev-title a{color:inherit;transition:color var(--dur-fast)}
 .ev-row:hover .ev-title a{color:var(--primary)}
 .ev-sum{font-size:16px;line-height:24px;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ev-more{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:4px;font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--primary)}
-.ev-more svg{transition:transform var(--dur-base) cubic-bezier(.16,1,.3,1)}
-.ev-more:hover svg{transform:translateX(4px)}
+.ev-body .btn-text{align-self:flex-start;margin-top:4px}
 .ev-row[data-state="past"] .ev-date b{color:var(--ink-subtle)}
 .ev-row[hidden],.ev-empty[hidden]{display:none}
 .ev-empty{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:40px;padding:28px 32px;border-radius:var(--r-xl);background:var(--surface-indigo);font-size:16px;line-height:24px;color:var(--ink-secondary)}
@@ -138,7 +136,7 @@
           <h2 class="ev-title"><a href="event-detail.html?e=lam-chu-cam-xuc">Làm chủ cảm xúc khi áp lực tăng cao</a></h2>
           <p class="ev-sum">Theo Center for Creative Leadership (CCL), 75% sự thất bại của nhà lãnh đạo bắt nguồn từ sự thiếu hụt trong trí tuệ cảm xúc, đặc biệt là khả năng giữ điềm tĩnh và quản trị mối quan hệ khi áp lực leo thang.</p>
           <ul class="ev-meta"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Thứ Bảy, 12.09.2026 · 09:00 – 12:00</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>123 Trương Định, P. Xuân Hoà, TP. HCM</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Quản lý, Lãnh đạo</span></li></ul>
-          <a class="ev-more" href="event-detail.html?e=lam-chu-cam-xuc">Xem chi tiết <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn-text" href="event-detail.html?e=lam-chu-cam-xuc">Xem chi tiết <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </article>
       <article class="ev-row" data-ev-date="2026-07-07" data-ab>
@@ -149,7 +147,7 @@
           <h2 class="ev-title"><a href="event-detail.html?e=data-first-ai-next">Data First – AI Next | Làm chủ tư duy dữ liệu – Dẫn đầu cuộc đua AI</a></h2>
           <p class="ev-sum">Ngày nay, AI trở thành một trợ lý đắc lực trong mọi công cuộc phân tích, chỉ với vài câu lệnh (prompt), AI có thể lập tức tóm tắt báo cáo, vẽ dashboard hay đề xuất giả thuyết về các chỉ số. Tuy nhiên, điểm nguy hiểm nhất của AI không phải là “làm sai”, mà là “nói sai một cách… cực kỳ thuyết phục”.</p>
           <ul class="ev-meta"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>07.07.2026 · 19:30 – 21:00</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Online – Google Meet</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>299.000đ/vé</span></li></ul>
-          <a class="ev-more" href="event-detail.html?e=data-first-ai-next">Xem chi tiết <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn-text" href="event-detail.html?e=data-first-ai-next">Xem chi tiết <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </article>
       <div class="ev-empty" id="ev-empty" hidden><p><b>Chưa có sự kiện sắp diễn ra.</b> Để lại thông tin, chúng tôi sẽ gửi lịch sự kiện mới nhất cho bạn.</p><a class="btn btn-secondary btn-md" href="homepage-option-2.html#ket-noi">Nhận thông báo</a></div>

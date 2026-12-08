@@ -58,8 +58,11 @@ input{text-overflow:ellipsis}input::placeholder{text-overflow:ellipsis;white-spa
 .btn:hover,.btn.is-hover{transform:scale(1.03)}   /* every button lifts slightly on hover; press still shrinks it */
 .btn:active{transform:scale(.97)}
 .btn:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
-.btn-primary{background:var(--gradient-twilight);color:#fff;border-color:transparent}
-.btn-primary:hover,.btn-primary.is-hover{filter:brightness(1.12)}
+.btn-primary{background:var(--primary);color:#fff;border-color:transparent}
+.btn-primary:hover,.btn-primary.is-hover{background:color-mix(in srgb,var(--primary) 86%,#fff)}
+.btn-bright{background:var(--primary-bright);color:#fff;border-color:transparent}   /* primary action on dark backgrounds only */
+.btn-bright:hover,.btn-bright.is-hover{background:color-mix(in srgb,var(--primary-bright) 86%,#fff)}
+.btn-bright:focus-visible,.btn-bright.is-focus{outline-color:#fff}
 .btn-secondary{background:var(--primary-wash);color:var(--primary);border-color:transparent}
 .btn-secondary:hover,.btn-secondary.is-hover{background:var(--primary-tint)}
 .btn-glass{background:var(--glass-button);color:var(--ink);border-color:#fff}
@@ -93,6 +96,22 @@ input{text-overflow:ellipsis}input::placeholder{text-overflow:ellipsis;white-spa
 .chip svg{width:14px;height:14px}
 .chip.chip-sm{height:32px;padding:0 12px;gap:4px;font-size:14px;line-height:20px}   /* small chip: same shape as the sm button */
 .chip.chip-sm svg{width:12px;height:12px}
+/* segmented tabs: Indigo Haze pill track, the active tab fills Primary Bright; a tab with nothing behind it is dimmed */
+.seg{display:inline-flex;gap:4px;max-width:100%;padding:4px;border-radius:var(--r-full);background:var(--surface-indigo);border:1px solid var(--hairline);overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:0;background:transparent;font-family:var(--font-display);font-size:15px;font-weight:600;line-height:20px;color:var(--ink-muted);padding:8px 18px;border-radius:var(--r-full);cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover:not(:disabled):not(.on){color:var(--ink);background:#fff}
+.seg button.on{background:var(--primary-bright);color:#fff}
+.seg button:disabled{color:var(--ink-subtle);opacity:.55;cursor:default}
+.seg button:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
+/* pagination: 40px round page numbers, the current one Secondary */
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+.pager a,.pager button{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink);background:none;border:1px solid transparent;cursor:pointer}
+.pager a:hover,.pager button:hover:not(:disabled){border-color:var(--hairline)}
+.pager .on{background:var(--secondary);color:#fff}
+.pager button:disabled{color:var(--ink-subtle);cursor:default}
+/* person photo placeholder: Primary initials on the wash gradient */
+.cc-ini{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--font-display);font-size:56px;font-weight:700;line-height:1;letter-spacing:-1.5px;color:var(--primary);background:linear-gradient(180deg,var(--primary-wash) 0%,var(--primary-tint) 100%)}
 .badge{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:var(--r-full);font-family:var(--font-display);font-size:12px;font-weight:700;line-height:1}
 .badge-accent{background:var(--secondary);color:#fff}
 .badge-primary{background:var(--primary);color:#fff}
@@ -137,7 +156,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .stat-card{width:220px;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:24px;background:#fff}
 .stat-num{font-family:var(--font-display);font-size:48px;font-weight:600;letter-spacing:-1.29px;line-height:51px;color:var(--ink)}
 .stat-num em{font-style:normal;color:var(--primary-bright)}
-.stat-label{font-size:15px;line-height:22px;color:var(--ink-muted);margin-top:8px}
+.stat-label{font-size:16px;line-height:24px;color:var(--ink-muted);margin-top:8px}
 .stat-card.bare{width:auto;background:none;border:0;border-radius:0;padding:0}
 .stat-row{display:flex;flex-wrap:wrap;gap:24px 0}
 .stat-row .stat-card.bare{padding:0 32px}
@@ -339,6 +358,8 @@ img{display:block;max-width:100%}
 #c-sherpa .s-desc{max-width:none}   /* one line on desktop */
 .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
 .head-row .s-head{margin-bottom:0}
+.head-row > .btn-text{flex:none;white-space:nowrap}   /* the "view all" link stays on one line */
+@media(max-width:767px){.head-row{flex-direction:column;align-items:flex-start;gap:12px}}   /* phone: the link drops under the heading */
 .arrows{display:flex;gap:8px;flex:none}
 .lead{font-size:18px;line-height:28px;margin-top:-32px;margin-bottom:32px;max-width:560px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -368,11 +389,11 @@ img{display:block;max-width:100%}
 .slide-copy h1,.slide-copy h2{font-family:var(--font-display);font-size:48px;font-weight:700;letter-spacing:-1.2px;line-height:54px;color:var(--ink);max-width:720px;text-wrap:balance}
 @media(min-width:1024px){   /* the copy fills the left half of the hero: 50% of the container ends exactly at the hero's centre */
   .hero .slide-copy > *{max-width:50%}
-  .hero .slide-copy p{font-size:16px;line-height:25px;margin-top:16px}
+  .hero .slide-copy p{font-size:18px;line-height:26px;margin-top:16px}   /* Body-lg */
   .hero .stat-row.hero-stats{flex-wrap:nowrap;margin-top:24px}
   .hero .stat-row.hero-stats .stat-card.bare{flex:1 1 0;min-width:0;padding:0 20px}   /* the three stats share the full copy width */
   .hero .stat-row.hero-stats .stat-card.bare:first-child{padding-left:0}
-  .hero .hero-stats .stat-label{font-size:13px;line-height:18px;color:var(--ink-inverse-soft)}
+  .hero .hero-stats .stat-label{font-size:16px;line-height:24px;color:var(--ink-inverse-soft)}
   .hero .hero-ctas{margin-top:28px}
 }
 .slide-copy p{font-size:18px;line-height:28px;color:var(--ink-secondary);margin-top:20px;max-width:560px;text-wrap:balance}
@@ -383,7 +404,7 @@ img{display:block;max-width:100%}
 .slide.is-active .slide-copy > :nth-child(3){transition-delay:.24s}
 .hero-stats{margin-top:32px}
 .hero-stats .stat-num{font-size:28px;line-height:33px;letter-spacing:-0.7px}
-.hero-stats .stat-label{font-size:14px;line-height:20px;margin-top:4px}
+.hero-stats .stat-label{font-size:16px;line-height:24px;margin-top:4px}
 .hero > .hero-ctrl{position:absolute;left:0;right:0;bottom:48px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .hero-tabs{display:flex;gap:20px;flex:1;max-width:760px}
 .hero-tab{flex:1;display:flex;flex-direction:column;gap:12px;text-align:left;background:none;border:0;padding:8px 0;cursor:pointer;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;color:var(--ink-muted);transition:color var(--dur-fast)}
@@ -436,14 +457,14 @@ img{display:block;max-width:100%}
 .cc-media.photo{aspect-ratio:4/3}
 .cc-media.photo::before{display:none}
 /* C-Sherpa card: full-bleed photo, name and title on a frosted plate inside the photo */
-.sherpa-sheet .expert-card{position:relative;padding:0;gap:0;border:0;background:none;overflow:hidden}
-.sherpa-sheet .expert-card .cc-media.photo{border-radius:var(--r-xl)}
+:is(.sherpa-sheet,.sh-grid) .expert-card{position:relative;padding:0;gap:0;border:0;background:none;overflow:hidden}
+:is(.sherpa-sheet,.sh-grid) .expert-card .cc-media.photo{border-radius:var(--r-xl)}
 /* orange north-east arrow in the bottom-right corner, level with the name plate; it stays still on hover */
-.sherpa-sheet .expert-card .cc-go{position:absolute;right:12px;bottom:25px;z-index:2;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);color:#fff;box-shadow:var(--shadow-accent)}
+:is(.sherpa-sheet,.sh-grid) .expert-card .cc-go{position:absolute;right:12px;bottom:25px;z-index:2;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);color:#fff;box-shadow:var(--shadow-accent)}
 /* hover: the whole card zooms in a little and lifts on a drop shadow */
-.sherpa-sheet .expert-card{transition:transform var(--dur-slow) var(--ease),box-shadow var(--dur-base)}
-.sherpa-sheet .expert-card:hover,.sherpa-sheet .expert-card.is-hover{transform:scale(1.03);box-shadow:0 20px 40px rgba(11,11,64,.18),0 4px 10px rgba(11,11,64,.08)}
-.sherpa-sheet .expert-card .cc-body{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 76px);padding:10px 16px 12px;gap:2px;border-radius:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 6px 18px rgba(11,11,64,.14)}
+:is(.sherpa-sheet,.sh-grid) .expert-card{transition:transform var(--dur-slow) var(--ease),box-shadow var(--dur-base)}
+:is(.sherpa-sheet,.sh-grid) .expert-card:hover,:is(.sherpa-sheet,.sh-grid) .expert-card.is-hover{transform:scale(1.03);box-shadow:0 20px 40px rgba(11,11,64,.18),0 4px 10px rgba(11,11,64,.08)}
+:is(.sherpa-sheet,.sh-grid) .expert-card .cc-body{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 76px);padding:10px 16px 12px;gap:2px;border-radius:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 6px 18px rgba(11,11,64,.14)}
 .expert-card .cc-media.photo img{object-position:center 30%}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-24px 0 40px}
 .course-grid .course-card{width:auto}
@@ -848,7 +869,7 @@ img{display:block;max-width:100%}
   .uc-grid > :last-child:nth-child(odd){grid-column:auto}
   .contact .form-card{justify-self:stretch;max-width:none}
   .contact-copy{position:static}
-  .book-panel{grid-template-columns:1fr;gap:16px}
+  .book-panel{grid-template-columns:1fr;gap:16px;padding:48px}   /* stacked: even padding all round */
   .book-art{order:-1}
   .book-art img{width:100%;margin:0}
 }
@@ -987,13 +1008,13 @@ img{display:block;max-width:100%}
   .pg-ctas .btn{flex:1 1 auto}
   .cc-title{font-size:16px;line-height:22px}
   /* smaller name plate on phones so the longest name stays on one line beside the arrow */
-  .sherpa-sheet .expert-card .cc-body{padding:8px 12px 9px}
-  .sherpa-sheet .expert-card .cc-title{font-size:14px;line-height:19px;letter-spacing:-.1px}
-  .sherpa-sheet .expert-card .cc-role{font-size:12px;line-height:16px}
-  .sherpa-sheet .expert-card .cc-go{bottom:19px}
+  :is(.sherpa-sheet,.sh-grid) .expert-card .cc-body{padding:8px 12px 9px}
+  :is(.sherpa-sheet,.sh-grid) .expert-card .cc-title{font-size:14px;line-height:19px;letter-spacing:-.1px}
+  :is(.sherpa-sheet,.sh-grid) .expert-card .cc-role{font-size:12px;line-height:16px}
+  :is(.sherpa-sheet,.sh-grid) .expert-card .cc-go{bottom:19px}
   .book-copy h2{font-size:24px;line-height:31px;letter-spacing:-.5px}
   .book-lines{font-size:16px;line-height:23px;margin-top:8px}
-  .book-panel{gap:20px}
+  .book-panel{gap:20px;padding:32px 24px}
   .impact-row.bare{row-gap:24px}
   .impact-row.bare .stat-num{font-size:28px;line-height:32px;letter-spacing:-0.7px}
   .impact-stat .stat-label{font-size:13px;line-height:18px}

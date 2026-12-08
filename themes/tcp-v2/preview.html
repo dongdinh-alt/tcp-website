@@ -157,8 +157,11 @@ h3.sub{font-family:var(--font-display);font-size:22px;font-weight:600;line-heigh
 .btn:hover,.btn.is-hover{transform:scale(1.03)}   /* every button lifts slightly on hover; press still shrinks it */
 .btn:active{transform:scale(.97)}
 .btn:focus-visible{outline:2px solid var(--primary-bright);outline-offset:2px}
-.btn-primary{background:var(--gradient-twilight);color:#fff;border-color:transparent}
-.btn-primary:hover,.btn-primary.is-hover{filter:brightness(1.12)}
+.btn-primary{background:var(--primary);color:#fff;border-color:transparent}
+.btn-primary:hover,.btn-primary.is-hover{background:color-mix(in srgb,var(--primary) 86%,#fff)}
+.btn-bright{background:var(--primary-bright);color:#fff;border-color:transparent}   /* primary action on dark backgrounds only */
+.btn-bright:hover,.btn-bright.is-hover{background:color-mix(in srgb,var(--primary-bright) 86%,#fff)}
+.btn-bright:focus-visible,.btn-bright.is-focus{outline-color:#fff}
 .btn-secondary{background:var(--primary-wash);color:var(--primary);border-color:transparent}
 .btn-secondary:hover,.btn-secondary.is-hover{background:var(--primary-tint)}
 .btn-glass{background:var(--glass-button);color:var(--ink);border-color:#fff}
@@ -338,6 +341,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .component-preview{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:24px;background:var(--surface-indigo);border-radius:var(--r-lg)}
 .component-preview.white{background:#fff;border:1px solid var(--hairline)}
 .component-preview.twilight{background:var(--gradient-twilight)}
+.component-preview.deep{background:var(--primary-deep)}
 .component-preview.hero-bg{background:var(--gradient-hero)}
 .component-preview.bare{padding:0;background:transparent}
 .component-desc{font-size:14px;color:var(--ink-muted);line-height:22px;margin-top:14px;max-width:680px}
@@ -380,7 +384,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .stat-card{width:220px;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:24px;background:#fff}
 .stat-num{font-family:var(--font-display);font-size:48px;font-weight:600;letter-spacing:-1.29px;line-height:51px;color:var(--ink)}
 .stat-num em{font-style:normal;color:var(--primary-bright)}
-.stat-label{font-size:15px;line-height:22px;color:var(--ink-muted);margin-top:8px}
+.stat-label{font-size:16px;line-height:24px;color:var(--ink-muted);margin-top:8px}
 /* bare stat: no fill, border or padding, for rows of numbers over imagery or bands; .on-dark flips the colours */
 .stat-card.bare{width:auto;background:none;border:0;border-radius:0;padding:0}
 .stat-row{display:flex;flex-wrap:wrap;gap:24px 0}
@@ -680,7 +684,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <a href="#depth" class="sb-link">Depth &amp; surfaces</a>
       <div class="sb-label">Components</div>
       <a href="#components" class="sb-link">Overview</a>
-      <div class="sb-group" data-group="cmp-buttons"><div class="sb-row"><a href="#cmp-buttons" class="sb-link">Buttons</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-cmp-buttons" aria-label="Show Buttons sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-cmp-buttons"><div><a href="#c-primary-button" class="sb-sublink">Primary button</a><a href="#c-secondary-button" class="sb-sublink">Secondary button</a><a href="#c-hierarchy-sizes" class="sb-sublink">Hierarchy &amp; sizes</a><a href="#c-glass-button" class="sb-sublink">Glass button</a><a href="#c-inverse-cta" class="sb-sublink">Inverse CTA</a><a href="#c-text-button-icon-button" class="sb-sublink">Text button &amp; icon button</a></div></div></div>
+      <div class="sb-group" data-group="cmp-buttons"><div class="sb-row"><a href="#cmp-buttons" class="sb-link">Buttons</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-cmp-buttons" aria-label="Show Buttons sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-cmp-buttons"><div><a href="#c-primary-button" class="sb-sublink">Primary button</a><a href="#c-bright-button" class="sb-sublink">Primary Bright button</a><a href="#c-secondary-button" class="sb-sublink">Secondary button</a><a href="#c-hierarchy-sizes" class="sb-sublink">Hierarchy &amp; sizes</a><a href="#c-glass-button" class="sb-sublink">Glass button</a><a href="#c-inverse-cta" class="sb-sublink">Inverse CTA</a><a href="#c-text-button-icon-button" class="sb-sublink">Text button &amp; icon button</a></div></div></div>
       <div class="sb-group" data-group="cmp-cards"><div class="sb-row"><a href="#cmp-cards" class="sb-link">Cards</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-cmp-cards" aria-label="Show Cards sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-cmp-cards"><div><a href="#c-content-card" class="sb-sublink">Content card</a><a href="#c-icon-tile" class="sb-sublink">Icon tile</a><a href="#c-use-case-column" class="sb-sublink">Use-case column</a><a href="#c-stat-pricing-cards" class="sb-sublink">Stat &amp; pricing cards</a><a href="#c-image-card" class="sb-sublink">Image card</a><a href="#c-course-card" class="sb-sublink">Course card</a><a href="#c-c-sherpa-card" class="sb-sublink">C-Sherpa card</a><a href="#c-topic-tile" class="sb-sublink">Topic tile</a><a href="#c-impact-stat-row" class="sb-sublink">Impact stat row</a><a href="#c-testimonial-card" class="sb-sublink">Testimonial card</a><a href="#c-lead-form-card" class="sb-sublink">Lead form card</a></div></div></div>
       <div class="sb-group" data-group="cmp-chips"><div class="sb-row"><a href="#cmp-chips" class="sb-link">Tags, chips &amp; badges</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-cmp-chips" aria-label="Show Tags, chips & badges sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-cmp-chips"><div><a href="#c-tag" class="sb-sublink">Tag</a><a href="#c-chip" class="sb-sublink">Chip</a><a href="#c-badge" class="sb-sublink">Badge</a></div></div></div>
       <div class="sb-group" data-group="cmp-inputs"><div class="sb-row"><a href="#cmp-inputs" class="sb-link">Inputs</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-cmp-inputs" aria-label="Show Inputs sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-cmp-inputs"><div><a href="#c-text-field-select-textarea" class="sb-sublink">Text field, select &amp; textarea</a><a href="#c-search-selection-controls" class="sb-sublink">Search &amp; selection controls</a></div></div></div>
@@ -704,7 +708,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <div class="hero-inner">
       <div class="hero-label">TCP theme · version 2 · light</div>
       <h1 class="hero-title">Solutions that drive results</h1>
-      <p class="hero-subtitle">Talent Connect Plus, version 2: ink type on white, Indigo Twilight primary buttons, Primary Bright active states and stacked sheets with 28px bottom corners.</p>
+      <p class="hero-subtitle">Talent Connect Plus, version 2: ink type on white, solid Primary buttons, Primary Bright active states and stacked sheets with 28px bottom corners.</p>
       <div class="hero-tags">
         <span class="tag">21 solid colors · 19 alpha tokens</span>
         <span class="tag">Plus Jakarta Sans · 11 steps</span>
@@ -723,7 +727,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <div class="section-header">
       <div class="section-label">Foundation</div>
       <h2 class="section-title">Color tokens</h2>
-      <p class="section-desc">Ink and cool grays carry text and structure. Indigo Twilight fills primary buttons, Primary Bright fills most active states, and Secondary orange is kept for small warm highlights: badges, active icon tiles and the current page.</p>
+      <p class="section-desc">Ink and cool grays carry text and structure. Primary fills primary buttons, Primary Bright fills most active states, and Secondary orange is kept for small warm highlights: badges, active icon tiles and the current page.</p>
     </div>
     <div class="color-grid">
       <div class="color-token"><div class="color-swatch" style="background:#ffffff"></div><div class="color-info"><div class="color-name">Canvas</div><div class="color-hex">#ffffff</div><div class="color-role">Page and default section background</div></div></div>
@@ -970,7 +974,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <div class="section-header">
       <div class="section-label">Components</div>
       <h2 class="section-title">Components</h2>
-      <p class="section-desc">Grouped as buttons, cards, tags, chips and badges, inputs, navigation, page modules, then bands and the footer. Primary buttons are filled with Indigo Twilight, and every active or selected state is filled with Primary Bright.</p>
+      <p class="section-desc">Grouped as buttons, cards, tags, chips and badges, inputs, navigation, page modules, then bands and the footer. Primary buttons are filled with solid Primary, and every active or selected state is filled with Primary Bright.</p>
     </div>
 
     <!-- BUTTONS -->
@@ -984,7 +988,18 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         <div class="state"><span class="state-label">Focus</span><a class="btn btn-primary is-focus" href="#">Get started</a></div>
         <div class="state"><span class="state-label">Disabled</span><span class="btn is-disabled">Unavailable</span></div>
       </div>
-      <div class="component-desc">Indigo Twilight fill (135deg, #1f1f6d → #4f66fc), white 18px/500 text, 48px tall, 32px radius. On hover the button scales up slightly (1.03, 150ms) and the fill brightens 12%; pressed, it shrinks to .97. Focus is a 2px #4f66fc ring with a 2px offset. Disabled: #f7f7fb fill with #a3a6b0 text.</div>
+      <div class="component-desc">Solid Primary fill (#1f1f6d), white 18px/500 text, 48px tall, 32px radius. On hover the button scales up slightly (1.03, 150ms) and the fill lightens to #3e3e81; pressed, it shrinks to .97. Focus is a 2px #4f66fc ring with a 2px offset. Disabled: #f7f7fb fill with #a3a6b0 text.</div>
+    </div>
+
+    <div class="component-card" id="c-bright-button">
+      <div class="component-header"><div><div class="component-name">Primary Bright button</div><div class="component-role">Primary action on dark backgrounds only</div></div><span class="component-class">.btn-bright</span></div>
+      <div class="component-preview deep">
+        <div class="state"><span class="state-label" style="color:var(--ink-inverse-soft)">Default</span><a class="btn btn-bright" href="#">Get started</a></div>
+        <div class="state"><span class="state-label" style="color:var(--ink-inverse-soft)">Hover</span><a class="btn btn-bright is-hover" href="#">Get started</a></div>
+        <div class="state"><span class="state-label" style="color:var(--ink-inverse-soft)">Focus</span><a class="btn btn-bright is-focus" href="#">Get started</a></div>
+        <div class="state"><span class="state-label" style="color:var(--ink-inverse-soft)">With inverse</span><span style="display:flex;gap:12px"><a class="btn btn-bright" href="#">Get started</a><a class="btn btn-inv-primary" href="#">Learn more</a></span></div>
+      </div>
+      <div class="component-desc">The primary button for dark surfaces (Primary, Primary Deep, Indigo Twilight), where the solid Primary fill would disappear. Solid Primary Bright fill (#4f66fc), white 18px/500 text, the same sizes, radius and 1.03 hover lift as the primary button; the fill lightens to #687bfc on hover and focus is a 2px white ring. Never use it on white or light surfaces: there, use the primary button. It pairs with the inverse outline button as its secondary.</div>
     </div>
 
     <div class="component-card" id="c-secondary-button">
@@ -1015,7 +1030,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
           <div class="state"><span class="state-label">Outline md</span><a class="btn btn-outline btn-md" href="#">Contact sales</a></div>
         </div>
       </div>
-      <div class="component-desc">Emphasis steps down from Indigo Twilight primary, to the Primary Wash secondary, to a white outline (1px #b1b5c0, Ink on hover), to a text button. Every size and variant lifts to scale 1.03 on hover. md (40px, 0 16px, 16px/600/−0.04px) and sm (32px, 0 12px, 14px/600) are full pills.</div>
+      <div class="component-desc">Emphasis steps down from the solid Primary button, to the Primary Wash secondary, to a white outline (1px #b1b5c0, Ink on hover), to a text button. Every size and variant lifts to scale 1.03 on hover. md (40px, 0 16px, 16px/600/−0.04px) and sm (32px, 0 12px, 14px/600) are full pills.</div>
     </div>
 
     <div class="component-card" id="c-glass-button">
@@ -1029,14 +1044,14 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     </div>
 
     <div class="component-card" id="c-inverse-cta">
-      <div class="component-header"><div><div class="component-name">Inverse CTA</div><div class="component-role">Actions on Indigo Twilight and Primary Deep</div></div><span class="component-class">.btn-inv-primary · .btn-inv-secondary</span></div>
+      <div class="component-header"><div><div class="component-name">Inverse CTA</div><div class="component-role">Secondary actions on Indigo Twilight and Primary Deep</div></div><span class="component-class">.btn-inv-primary · .btn-inv-secondary</span></div>
       <div class="component-preview twilight">
-        <div class="state"><span class="state-label">Primary</span><a class="btn btn-inv-primary" href="#">Get started</a></div>
-        <div class="state"><span class="state-label">Primary hover</span><a class="btn btn-inv-primary is-hover" href="#">Get started</a></div>
-        <div class="state"><span class="state-label">Secondary</span><a class="btn btn-inv-secondary" href="#">Explore demo</a></div>
+        <div class="state"><span class="state-label">With Primary Bright</span><span style="display:flex;gap:12px"><a class="btn btn-bright" href="#">Get started</a><a class="btn btn-inv-primary" href="#">Explore demo</a></span></div>
+        <div class="state"><span class="state-label">Outline hover</span><a class="btn btn-inv-primary is-hover" href="#">Explore demo</a></div>
+        <div class="state"><span class="state-label">White</span><a class="btn btn-inv-secondary" href="#">Explore demo</a></div>
         <div class="state"><span class="state-label">Text link</span><a class="btn-text on-dark" href="#">See for yourself <span class="arr">→</span></a></div>
       </div>
-      <div class="component-desc">On Indigo Twilight or Primary Deep a gradient button would disappear. Here Primary becomes a 20% Ink scrim with a 1px white border and lifts to scale 1.03 on hover like every button. Secondary becomes solid white with Ink text. Both stay 56px with a 32px radius.</div>
+      <div class="component-desc">On Indigo Twilight or Primary Deep the main action is the Primary Bright button. The action next to it is the inverse outline (.btn-inv-primary): a 20% Ink scrim with a 1px white border that lifts to scale 1.03 on hover like every button. The solid white button (.btn-inv-secondary, Ink text) is no longer used for the main action on dark; keep it for a lone action on a photo where Primary Bright would clash. Both keep the 32px radius.</div>
     </div>
 
     <div class="component-card" id="c-text-button-icon-button">
@@ -1107,7 +1122,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
         <div class="state on-deep" style="flex:1 1 100%;padding:24px"><span class="state-label">Bare · on dark</span><div class="stat-row"><div class="stat-card bare on-dark"><div class="stat-num">50<em>+</em></div><div class="stat-label">Doanh nghiệp đồng hành</div></div><div class="stat-card bare on-dark"><div class="stat-num">30<em>+</em></div><div class="stat-label">Chương trình đã triển khai</div></div><div class="stat-card bare on-dark"><div class="stat-num">1.200<em>+</em></div><div class="stat-label">Học viên</div></div></div></div>
         <div class="price-card featured"><span class="badge badge-accent" style="align-self:flex-start">Most popular</span><div class="uc-title">Growth</div><div class="price">$49<small> / month</small></div><ul class="feat-list"><li>Unlimited reports</li><li>Behavioral cohorts</li><li>Experiment results</li></ul><a class="btn btn-primary btn-md" href="#">Start free trial</a></div>
       </div>
-      <div class="component-desc">Stat: 48px/600 −1.3px number with a Primary Bright unit, 15px Ink Muted label. Bare stat (.stat-card.bare): no fill, border or padding, for a row of numbers over a photo or band; set several in a .stat-row and they split with 1px hairlines and 32px gutters. Add .on-dark for white numbers, a Primary Bright on Dark #8091fd unit and 80% white labels. Pricing: 16px card, 2px Ink border when featured, Primary Bright check marks, md primary button.</div>
+      <div class="component-desc">Stat: 48px/600 −1.3px number with a Primary Bright unit, 16px/24 Ink Muted label. Bare stat (.stat-card.bare): no fill, border or padding, for a row of numbers over a photo or band; set several in a .stat-row and they split with 1px hairlines and 32px gutters. Add .on-dark for white numbers, a Primary Bright on Dark #8091fd unit and 80% white labels. Pricing: 16px card, 2px Ink border when featured, Primary Bright check marks, md primary button.</div>
     </div>
 
     <div class="component-card" id="c-image-card">
@@ -1168,7 +1183,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 
     <div class="component-card" id="c-lead-form-card">
       <div class="component-header"><div><div class="component-name">Lead form card</div><div class="component-role">Homepage · Contact band</div></div><span class="component-class">.form-card</span></div>
-      <div class="component-preview twilight has-pattern" data-pattern="on-dark" style="justify-content:center;padding:40px 24px">
+      <div class="component-preview twilight" style="justify-content:center;padding:40px 24px">
         <form class="form-card" onsubmit="return false">
           <div class="field"><label class="field-label" for="lf-name">Họ và tên <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="lf-name" placeholder="Nhập họ và tên" autocomplete="off"></div>
           <div class="field"><label class="field-label" for="lf-phone">Số điện thoại <span class="req" aria-hidden="true">*</span></label><input class="text-field" id="lf-phone" type="tel" placeholder="Nhập số điện thoại" autocomplete="off"></div>
@@ -1355,7 +1370,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
     <div class="component-card" id="c-cta-band">
       <div class="component-header"><div><div class="component-name">CTA band</div><div class="component-role">Closing call to action</div></div><span class="component-class">.cta-band</span></div>
       <div class="component-preview bare">
-        <div class="cta-band has-pattern" data-pattern="on-dark"><h4>Unlock data-driven insights</h4><p>See how teams like yours turn product data into growth.</p><div class="row"><a class="btn btn-inv-primary" href="#">Get started</a><a class="btn btn-inv-secondary" href="#">Explore demo</a></div></div>
+        <div class="cta-band"><h4>Unlock data-driven insights</h4><p>See how teams like yours turn product data into growth.</p><div class="row"><a class="btn btn-inv-primary" href="#">Get started</a><a class="btn btn-inv-secondary" href="#">Explore demo</a></div></div>
       </div>
       <div class="component-desc">Indigo Twilight fill with 28px corners (--r-section) and the on-dark triangle pattern (#8091fd at 2%). The 44px/600 white headline and 18px #ffffffcc copy are centred above the inverse CTA pair.</div>
     </div>
@@ -1450,7 +1465,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="guide-card guide-card--do">
         <div class="guide-label">Do</div>
         <ul class="guide-list">
-          <li>Fill primary buttons with Indigo Twilight (#1f1f6d → #4f66fc); every button scales up slightly (1.03) on hover</li><li>Fill every active or selected state (nav, chips, tabs, checkboxes, toggles) with Primary Bright #4f66fc; pagination, badges and active icon tiles use Secondary #f2552c</li>
+          <li>On dark surfaces (Primary, Primary Deep, Indigo Twilight) use the Primary Bright button (#4f66fc) for the main action</li><li>Fill primary buttons with solid Primary (#1f1f6d); every button scales up slightly (1.03) on hover</li><li>Fill every active or selected state (nav, chips, tabs, checkboxes, toggles) with Primary Bright #4f66fc; pagination, badges and active icon tiles use Secondary #f2552c</li>
           <li>Round only the bottom corners of full-width bands (0 0 28px 28px) so they stack like sheets; section-sized frames (course hero, CTA band, book panel) use the same 28px</li>
           <li>Set 44–56px headings in Plus Jakarta Sans 600–700 with −1 to −1.4px tracking</li>
           <li>Open each section with a 22px/500 #686d7c eyebrow</li>
@@ -1463,7 +1478,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="guide-card guide-card--dont">
         <div class="guide-label">Don't</div>
         <ul class="guide-list">
-          <li>Put two Indigo Twilight buttons side by side. Pair primary with the Primary Wash secondary or an outline button.</li><li>Use Ink or other colors for active states; active is Primary Bright, or orange only where listed</li>
+          <li>Use the Primary Bright button on white or light surfaces, or the solid Primary button on dark ones.</li><li>Put two Primary buttons side by side. Pair primary with the Primary Wash secondary or an outline button.</li><li>Use Ink or other colors for active states; active is Primary Bright, or orange only where listed</li>
           <li>Give content cards more elevation than rgba(13,15,21,.04) 0 4px 8px at rest</li>
           <li>Round all four corners of full-width bands</li>
           <li>Loosen heading tracking. Keep −1px at 44px and up.</li>
@@ -1477,7 +1492,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
   </section>
 
   <!-- FOOTER -->
-  <footer class="footer has-pattern" data-pattern="on-dark">
+  <footer class="footer">
     <div class="footer-left" style="display:flex;align-items:center;gap:12px"><svg class="logo logo-sm logo-h on-dark" viewBox="0 0 598.04 127.19" role="img" aria-label="Talent Connect Plus"><use href="#tcp-logo-h"/></svg><span>Design System v2</span></div>
     <div class="footer-right">
       <a href="#colors" class="footer-link">Colors</a>

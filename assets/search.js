@@ -62,7 +62,7 @@
     const hits = find(q), all = `search.html?q=${encodeURIComponent(q)}`;
     if (!hits.length) { panel.innerHTML = `<p class="ns-empty">Không tìm thấy kết quả cho “<b>${esc(q)}</b>”. Thử một gợi ý:</p>${chips()}`; return; }
     panel.innerHTML = `<p class="ns-label">Kết quả nhanh</p><div class="ns-list" role="listbox">${hits.slice(0, 6).map((r, i) =>
-      `<a class="ns-item" href="${r.url}" role="option" id="ns-opt-${i}"><span class="ns-thumb"><img src="${r.img}" alt="" loading="lazy"></span><span class="ns-body"><span class="ns-title">${mark(r.title, q)}</span><span class="ns-sub">${mark(r.sub || r.desc, q)}</span></span><span class="ns-kind">${r.kind}</span></a>`).join('')}</div>
+      `<a class="ns-item" href="${r.url}" role="option" id="ns-opt-${i}">${r.img ? `<span class="ns-thumb"><img src="${r.img}" alt="" loading="lazy"></span>` : `<span class="ns-thumb ns-ini" aria-hidden="true">${esc(r.ini || '')}</span>`}<span class="ns-body"><span class="ns-title">${mark(r.title, q)}</span><span class="ns-sub">${mark(r.sub || r.desc, q)}</span></span><span class="ns-kind">${r.kind}</span></a>`).join('')}</div>
       <a class="ns-all" href="${all}">Xem tất cả ${hits.length} kết quả cho “${esc(q)}” <span class="ns-enter">Enter ↵</span></a>`;
   };
   const open = () => {
