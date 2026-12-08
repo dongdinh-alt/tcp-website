@@ -142,7 +142,7 @@
 .nt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .nt-card{display:flex;flex-direction:column;gap:16px;padding:12px 12px 20px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:#fff;box-shadow:var(--shadow-card);transition:box-shadow var(--dur-base),border-color var(--dur-base)}
 .nt-card:hover{border-color:var(--primary-tint);box-shadow:var(--shadow-hover-deep)}
-.nt-media{display:block;overflow:hidden;aspect-ratio:16/10;border-radius:var(--r-md);background:var(--media-fill,var(--primary-wash))}
+.nt-media{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:var(--r-md);background:var(--media-fill,var(--primary-wash))}
 .nt-media img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--ease)}   /* thumbnails carry designed-in titles: show the whole image, never crop it */
 .nt-card:hover .nt-media img,.nt-feature:hover .nt-media img{transform:scale(1.06)}
 .nt-body{display:flex;flex-direction:column;gap:8px;padding:0 8px;flex:1}
@@ -159,7 +159,7 @@
 .ar-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:56px;align-items:center}
 .ar-hero .ed-hero-copy{margin-top:0}
 .ar-hero h1{font-size:40px;line-height:48px;letter-spacing:-1px}
-.ar-hero .ed-hero-media img{aspect-ratio:16/10;object-fit:contain}
+.ar-hero .ed-hero-media img{aspect-ratio:16/9;object-fit:contain}
 .ar-hero .crumbs [aria-current]{max-width:420px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ar-hero .ed-facts{margin-top:40px}
 .ar-prose{min-width:0;font-size:18px;line-height:30px;color:var(--ink-secondary)}

@@ -54,7 +54,7 @@
   .pg-item + .pg-item{border-top:1px solid var(--hairline)}
   .pg-card{display:flex;flex-direction:column;gap:24px;padding:36px;border:0;border-radius:0;box-shadow:none;align-self:start}   /* vertical: copy on top, photo below */
   .pg-card .pg-body{padding:0}
-  .pg-card .pg-media{order:2;aspect-ratio:21/9;height:auto;min-height:0}
+  .pg-card .pg-media{order:2;aspect-ratio:16/9;height:auto;min-height:0}
   .pg-card .pg-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
   .pg-card .pg-desc{max-width:none}   /* copy runs the full width of the column */
   .pg-card .pg-ctas{justify-content:flex-end}
@@ -234,7 +234,7 @@ details[open] > summary .pm::after{transform:rotate(0)}
 .cd-close-zalo:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 /* inline C-Sherpa block */
 .cd-trainer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:stretch;padding:20px;border:1px solid var(--hairline);border-radius:var(--r-xl);background:#fff}
-.cd-trainer img{width:100%;height:100%;min-height:280px;aspect-ratio:auto;object-fit:cover;object-position:60% 25%;border-radius:var(--r-lg)}
+.cd-trainer img{width:100%;height:auto;min-height:0;aspect-ratio:1/1;align-self:start;object-fit:cover;object-position:60% 25%;border-radius:var(--r-lg)}
 .cd-trainer h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:28px;letter-spacing:-.3px;color:var(--ink)}
 .cd-trainer .role{margin-top:2px;font-size:14px;line-height:20px;color:var(--ink-muted)}
 .cd-trainer ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
@@ -247,9 +247,9 @@ details[open] > summary .pm::after{transform:rotate(0)}
 .cd-rating b{font-family:var(--font-display);font-weight:700;color:var(--ink)}
 .cd-price-note{flex-basis:100%;margin-top:2px;font-size:13px;line-height:18px;color:var(--ink-muted)}
 /* gallery: one large photo and four smaller ones; the last tile counts the rest and opens the lightbox */
-.cd-gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,180px);gap:12px}
-.cd-gal-item{position:relative;padding:0;border:0;border-radius:var(--r-lg);overflow:hidden;cursor:zoom-in;background:var(--surface-indigo)}
-.cd-gal-item:first-child{grid-row:span 2}
+.cd-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}   /* all squares: the lead photo spans 2×2 */
+.cd-gal-item{position:relative;aspect-ratio:1/1;padding:0;border:0;border-radius:var(--r-lg);overflow:hidden;cursor:zoom-in;background:var(--surface-indigo)}
+.cd-gal-item:first-child{grid-column:span 2;grid-row:span 2}
 .cd-gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-slow) var(--ease)}
 .cd-gal-item:hover img{transform:scale(1.05)}
 .cd-gal-more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,11,64,.55);font-family:var(--font-display);font-size:20px;font-weight:600;color:#fff}
@@ -289,7 +289,7 @@ details[open] > summary .pm::after{transform:rotate(0)}
 .cd-dialog-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-indigo);color:var(--ink);cursor:pointer;transition:background var(--dur-fast)}
 .cd-dialog-x:hover{background:var(--primary-tint)}
 .cd-sherpa{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start;padding:28px}
-.cd-sherpa img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 30%;border-radius:var(--r-lg)}
+.cd-sherpa img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:62% 30%;border-radius:var(--r-lg)}
 .cd-sherpa h2{margin-top:6px;font-family:var(--font-display);font-size:24px;font-weight:600;line-height:29px;letter-spacing:-0.34px;color:var(--ink)}
 .cd-sherpa .role{margin-top:4px;font-size:15px;line-height:22px;color:var(--ink-muted)}
 .cd-sherpa ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
@@ -418,8 +418,9 @@ body.nav-hidden .cd-tab-links{max-height:min(calc(100vh - 148px),420px)}
   .cd-sherpa{grid-template-columns:1fr;padding:20px}
   .cd-trainer{grid-template-columns:1fr}
   .cd-gains{grid-template-columns:1fr}
-  .cd-gal{grid-template-columns:1fr 1fr;grid-template-rows:200px repeat(2,120px)}
-  .cd-gal-item:first-child{grid-column:1 / -1;grid-row:auto}
+  .cd-gal{grid-template-columns:1fr 1fr}
+  .cd-gal-item{aspect-ratio:4/3}
+  .cd-gal-item:first-child{grid-column:1 / -1;grid-row:auto;aspect-ratio:16/9}
   .cd-lightbox img{max-width:calc(100vw - 32px)}
   .cd-lb-btn.prev,.cd-lb-btn.next{top:auto;bottom:16px;transform:none}
   .cd-trainer img{aspect-ratio:4/3}
@@ -485,7 +486,7 @@ body.nav-hidden .cd-tab-links{max-height:min(calc(100vh - 148px),420px)}
 .sheet.cd-sheet{display:flow-root}   /* keeps the closing band's bottom margin inside the white sheet (no dark strip under it) */
 /* banner and course info as two separate blocks: the photo on top, the info card below it */
 .cd-hero{padding:0;gap:16px;border-radius:0;overflow:visible;background:none}
-.cd-hero-bg{position:relative;top:auto;right:auto;width:100%;height:auto;max-width:100%;aspect-ratio:16/10;object-fit:cover;object-position:right 30%;border-radius:24px;-webkit-mask-image:none;mask-image:none}
+.cd-hero-bg{position:relative;top:auto;right:auto;width:100%;height:auto;max-width:100%;aspect-ratio:16/9;object-fit:cover;object-position:right 30%;border-radius:24px;-webkit-mask-image:none;mask-image:none}
 .cd-hero-copy{width:auto;margin:0;padding:20px;border:1px solid var(--hairline);box-shadow:var(--shadow-card)}
 .cd-price{flex:1 1 100%;min-width:0}   /* the price note wraps inside the card */
 .cd-close{margin:32px 0 64px}
@@ -500,7 +501,7 @@ body.nav-hidden .cd-tab-links{max-height:min(calc(100vh - 148px),420px)}
 .cd-pains li{padding:14px;gap:6px}
 .cd-callout{padding:14px;gap:12px}
 .cd-trainer{gap:16px;padding:14px}
-.cd-trainer img{min-height:0;height:auto;aspect-ratio:16/10}
+.cd-trainer img{min-height:0;height:auto;aspect-ratio:16/9}
 .cd-aud,.cd-gains{gap:10px}
 .cd-aud .topic-tile,.cd-gains .topic-tile{padding:16px;gap:8px}
 .cd-outs{gap:8px}

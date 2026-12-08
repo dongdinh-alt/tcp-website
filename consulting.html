@@ -53,7 +53,7 @@
   .pg-item + .pg-item{border-top:1px solid var(--hairline)}
   .pg-card{display:flex;flex-direction:column;gap:24px;padding:36px;border:0;border-radius:0;box-shadow:none;align-self:start}   /* vertical: copy on top, photo below */
   .pg-card .pg-body{padding:0}
-  .pg-card .pg-media{order:2;aspect-ratio:21/9;height:auto;min-height:0}
+  .pg-card .pg-media{order:2;aspect-ratio:16/9;height:auto;min-height:0}
   .pg-card .pg-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
   .pg-card .pg-desc{max-width:none}   /* copy runs the full width of the column */
   .pg-card .pg-ctas{justify-content:flex-end}
@@ -102,11 +102,11 @@
 .tr-hero-card .hero-ctas{margin-top:28px}
 /* intro: photo mosaic on the left, one large statement on the right */
 .cs-intro-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
-.cs-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:200px 160px 200px;gap:16px}
-.cs-mosaic img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-xl);background:var(--media-fill)}
-.cs-mosaic img:nth-child(1){grid-row:1 / 3}
+.cs-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}   /* rows size from the photos: square tall ones, 16:9 short ones */
+.cs-mosaic img{width:100%;height:auto;align-self:start;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-xl);background:var(--media-fill)}
+.cs-mosaic img:nth-child(1){grid-row:1 / 3;aspect-ratio:1/1}
 .cs-mosaic img:nth-child(2){grid-row:1 / 2}
-.cs-mosaic img:nth-child(3){grid-row:2 / 4}
+.cs-mosaic img:nth-child(3){grid-row:2 / 4;aspect-ratio:1/1}
 .cs-mosaic img:nth-child(4){grid-row:3 / 4}
 .cs-intro-text{font-family:var(--font-display);font-size:30px;font-weight:500;line-height:42px;letter-spacing:-.6px;color:var(--ink);text-wrap:pretty}
 .cs-intro-copy .btn-text{margin-top:28px}
@@ -245,7 +245,7 @@
 /* bridge + studio: pull quote with its overline */
 .ep-bridge .tpl-bigquote .overline,.ep-studio .tpl-bigquote .overline{margin-bottom:20px}
 .ep-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center;margin-top:44px}
-.ep-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-xl);background:var(--media-fill)}
+.ep-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-xl);background:var(--media-fill)}
 .ep-pts{list-style:none;margin-top:32px;border-top:1px solid var(--hairline)}
 .ep-pt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--hairline)}
 .ep-pt-n{font-family:var(--font-display);font-size:14px;font-weight:600;line-height:20px;padding-top:2px;color:var(--secondary)}   /* same numeral as the journey checkpoints */
@@ -302,7 +302,7 @@
 }
 @media(max-width:1023px){
   .ep-split{grid-template-columns:1fr;gap:40px;margin-top:56px}
-  .ep-photo img{aspect-ratio:16/10}
+  .ep-photo img{aspect-ratio:16/9}
 }
 @media(max-width:767px){
   .grid-4{grid-template-columns:1fr;gap:16px}
@@ -316,7 +316,7 @@
 /* intro: copy + real CTA pair on the left; photo on a Primary Wash triangle-pattern panel with a floating content card on the right */
 .ep-intro-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:stretch}
 .ep-intro-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.ep-intro-visual{position:relative;min-height:520px;border-radius:var(--r-xl);overflow:hidden;background:var(--media-fill)}
+.ep-intro-visual{position:relative;aspect-ratio:1/1;align-self:center;border-radius:var(--r-xl);overflow:hidden;background:var(--media-fill)}
 /* intro slideshow: one photo per title phrase; cross-fade with a slow settle-in zoom */
 .ep-intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 4s ease-out}
 .ep-intro-photo.is-on{opacity:1;transform:none}
@@ -341,7 +341,7 @@
   .ep-intro-visual{order:3;margin-bottom:24px}
   .ep-body{order:4}
   .ep-intro-ctas{order:5}
-  .ep-intro-visual{min-height:0;aspect-ratio:16/10}
+  .ep-intro-visual{min-height:0;aspect-ratio:16/9}
 }
 @media(max-width:767px){
   .ep-intro-ctas .btn{flex:1 1 100%}
@@ -354,7 +354,7 @@
 .ep-bridge .tpl-bigquote blockquote{margin:24px 0 0;max-width:none}
 .ep-bridge .cs-q-rule{margin:32px 0 0}
 .ep-bridge .ep-pts{margin-top:32px}
-.ep-banner{margin-bottom:56px;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:21/8;background:var(--media-fill)}
+.ep-banner{margin-bottom:56px;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:16/9;background:var(--media-fill)}
 .ep-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .8s var(--ease)}
 .ep-banner:hover img{transform:scale(1.03)}
 @media(max-width:1023px){
@@ -508,24 +508,13 @@
   .ep-bridge .tpl-bigquote blockquote,.ep-studio .tpl-bigquote blockquote{font-size:22px;line-height:27px;letter-spacing:-.42px}   /* no mobile quote size in the styleguide: match the mobile section title (.s-title 22/27) */
 }
 /* ===== Consulting page v2 (docx 2026-12): only additions below, built on the shared modules ===== */
-/* expertise ladder ("Tập trung vào những năng lực tạo sức bật"), after the stepped process cards the user picked (taffy.framer.website):
-   five cards bottom-aligned in one row, each 40px taller than the one before (240 → 400), so the row climbs left to right. Fill (user: deepen step by
-   step, 04-05 clearly deeper, styleguide colours only): each card fades at 170° from one token to a lighter one - 01 flat Primary Wash,
-   02 Primary Tint → Wash, 03 Selection → Wash, 04 Primary Bright on Dark → Tint, 05 the peak in Indigo Twilight with white type and icon.
-   Ink type throughout. Card: 16px radius, no border, 24px padding; the numeral large at the top (Headline 36/600/40, Primary),
-   and at the foot a bare 24px line icon (no tile fill; Primary, white on 05) above the name in Title 22/600/24. Cards rise in one after
-   another (.reveal stagger); on hover (≥1200) a card lifts 6px with the Indigo Shadow. Below 1200 the cards stack full width as rows
-   (numeral, icon, name), keep their fills, lose the steps and the hover. */
-.cs-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:end;margin:0;padding:0;list-style:none}
-.cs-rung{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;height:var(--h);padding:24px;border-radius:var(--r-xl);background:linear-gradient(170deg,var(--a) 0%,var(--a) var(--hold,0%),var(--b) var(--b-at,100%));color:var(--ink);transition:opacity .7s var(--ease),transform var(--dur-base) cubic-bezier(.2,.8,.2,1),box-shadow var(--dur-base) ease-out}
-.cs-rung:nth-child(1){--h:240px;--a:var(--primary-wash);--b:var(--primary-wash)}   /* flat Primary Wash: never fades to white (user) */
-/* 02-04: Primary Bright mixed into Primary Wash in even steps, each card a little deeper at the top, leading into the Twilight peak */
-.cs-rung:nth-child(2){--h:280px;--a:color-mix(in srgb,var(--primary-bright) 14%,var(--primary-wash));--b:color-mix(in srgb,var(--primary-bright) 5%,var(--primary-wash))}
-.cs-rung:nth-child(3){--h:320px;--a:color-mix(in srgb,var(--primary-bright) 30%,var(--primary-wash));--b:color-mix(in srgb,var(--primary-bright) 18%,var(--primary-wash))}
-.cs-rung:nth-child(4){--h:360px;--a:color-mix(in srgb,var(--primary-bright) 48%,var(--primary-wash));--b:color-mix(in srgb,var(--primary-bright) 34%,var(--primary-wash))}
-.cs-rung:nth-child(5){--h:400px;background:var(--gradient-twilight)}   /* the peak: Indigo Twilight (user) */
-.cs-rung:nth-child(5) .cs-rung-n,.cs-rung:nth-child(5) .cs-rung-t{color:#fff}
-.cs-rung:nth-child(5) .uc-icon{color:#fff}
+/* expertise cards ("Tập trung vào những năng lực tạo sức bật", user 2026-12-08: no ladder, 5 equal cards): five cards of equal size
+   in one row, flat Primary Wash, 16px radius, no border, 24px padding; the numeral at the top (Headline 36/600/40, Primary), at the foot a
+   bare 24px line icon (Primary) above the name in Title 22/600/24. Cards rise in one after another (.reveal stagger); on hover (≥1200) a card
+   lifts 6px with the Indigo Shadow. Below 1200 the cards stack full width as equal rows (numeral, icon, name). */
+.cs-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch;margin:0;padding:0;list-style:none}
+.cs-rung{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:280px;padding:24px;border-radius:var(--r-xl);background:linear-gradient(170deg,var(--a) 0%,var(--a) var(--hold,0%),var(--b) var(--b-at,100%));color:var(--ink);transition:opacity .7s var(--ease),transform var(--dur-base) cubic-bezier(.2,.8,.2,1),box-shadow var(--dur-base) ease-out}
+.cs-rung{--a:var(--primary-wash);--b:var(--primary-wash)}   /* 5 equal cards, flat Primary Wash (user: no ladder) */
 .cs-rung-n{font-family:var(--font-display);font-size:36px;font-weight:600;line-height:40px;letter-spacing:-.8px;color:var(--primary)}   /* Headline 36/600/40 */
 .cs-rung .uc-icon{width:auto;height:auto;background:none;border:0;color:var(--primary)}   /* bare glyph, no tile fill (user) */
 .cs-rung .uc-icon svg{width:24px;height:24px}
@@ -536,42 +525,19 @@
 }
 @media(max-width:1199px){
   .cs-ladder{grid-template-columns:1fr;grid-auto-rows:1fr;align-items:stretch;gap:12px}   /* every row as tall as the tallest; short names sit centred (user) */
-  .cs-rung,.cs-rung:nth-child(n){height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;padding:20px 24px}
+  .cs-rung{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;padding:20px 24px}
   .cs-rung-n{flex:none;min-width:32px;font-size:22px;line-height:24px;letter-spacing:0}   /* in a row the numeral matches the name: Title 22/600/24 */
   .cs-rung-txt{flex-direction:row;align-items:center;gap:16px}
   .cs-rung .uc-icon svg{width:20px;height:20px}
 }
 @media(max-width:767px){
-  .cs-rung,.cs-rung:nth-child(n){gap:12px;padding:16px 20px}
+  .cs-rung{gap:12px;padding:16px 20px}
   .cs-rung-n{font-size:18px;line-height:24px;min-width:24px}
   .cs-rung-t{font-size:18px;line-height:24px}   /* card title one step under the mobile section title (22): 18/600/24, as .cc-title */
   .cs-rung-txt{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){
   .cs-rung{transition:none}
-}
-/* ladder arrow (user 2026-12-01): a faint dashed Primary Bright line hops from the top of each card to the next, landing with an
-   arrowhead on 05. Drawn by script from the cards' real positions; it draws itself in left to right once the row is on screen (after the
-   cards rise), then the dashes keep drifting slowly up the steps. ≥1200 only (the steps exist only there). */
-.cs-ladder-wrap{position:relative;padding-top:32px}   /* just room for the hop over the tallest card, so the head sits ~50px above the arrow */
-.cs-ladder-path{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none;clip-path:inset(-24px 100% -24px -24px);transition:clip-path 1.2s cubic-bezier(.33,1,.68,1) .5s}
-.cs-ladder-wrap.is-drawn .cs-ladder-path{clip-path:inset(-24px)}
-.cs-ladder-line,.cs-ladder-head{fill:none;stroke:var(--primary-bright);stroke-opacity:.45;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.cs-ladder-line{stroke-dasharray:4 6;animation:csHop .8s linear infinite}   /* 25px/s drift up the steps */
-.cs-ladder-j{--dot:var(--primary-bright-on-dark)}
-.cs-ladder-j:nth-of-type(2){--dot:var(--primary-bright)}
-.cs-ladder-j:nth-of-type(3){--dot:#2b35a8}   /* Avatar Ring */
-.cs-ladder-j:nth-of-type(4){--dot:var(--primary)}
-.cs-ladder-dot{fill:var(--dot)}
-.cs-ladder-halo{fill:var(--dot);opacity:.15}   /* joint dots where the line leaves cards 01-04 (none on 05, where the arrowhead lands), deepening step by step: Primary Bright on Dark → Primary Bright → Avatar Ring → Primary */
-@keyframes csHop{to{stroke-dashoffset:-20}}
-@media(prefers-reduced-motion:reduce){
-  .cs-ladder-path{transition:none;clip-path:none}
-  .cs-ladder-line{animation:none}
-}
-@media(max-width:1199px){
-  .cs-ladder-wrap{padding-top:0}
-  .cs-ladder-path{display:none}
 }
 /* case studies: client tag, headline, summary and a glass card of key points (replaces the placeholder stats) */
 .cs-case-title{margin-top:16px;font-family:var(--font-display);font-size:36px;font-weight:600;line-height:40px;letter-spacing:-.8px;color:#fff;text-wrap:balance}   /* Headline 36/600/40 */
@@ -671,7 +637,7 @@
 }
 /* phones: shorter photo mosaic; the case card fits one screen (wide photo, tighter copy panel) */
 @media(max-width:767px){
-.cs-mosaic{grid-template-rows:120px 96px 120px;gap:10px}
+.cs-mosaic{gap:10px}
 .cs-mosaic img{border-radius:var(--r-lg)}
 .cs-case-media{aspect-ratio:16/9}
 .cs-case-body{padding:20px}
@@ -771,7 +737,7 @@
 <section class="sheet white cs-expertise" id="linh-vuc">
   <div class="wrap">
     <div class="s-head reveal"><p class="overline">Consulting Expertise</p><h2 class="s-title">Tập trung vào những năng lực tạo sức bật</h2><p class="s-desc">05 lĩnh vực trọng tâm</p></div>
-    <div class="cs-ladder-wrap" id="cs-ladder"><svg class="cs-ladder-path" aria-hidden="true"><defs><marker id="cs-ladder-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="cs-ladder-head" d="M2 1.5 8 5 2 8.5"/></marker></defs><path class="cs-ladder-line" marker-end="url(#cs-ladder-arrow)"/></svg><ol class="cs-ladder"><li class="cs-rung reveal"><span class="cs-rung-n">01</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><h3 class="cs-rung-t">Leadership &amp; Management Transformation</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">02</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3 class="cs-rung-t">Commercial Excellence for Growth</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">03</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5l3.7 3.7M17.5 6.5l-3.7 3.7M6.5 17.5l3.7-3.7M17.5 17.5l-3.7-3.7"/></svg></span><h3 class="cs-rung-t">Omnichannel Strategy for Growth</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">04</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h3 class="cs-rung-t">Strategy into Action</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">05</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3 class="cs-rung-t">AI &amp; Data Transformation</h3></div></li></ol></div>
+    <div class="cs-ladder-wrap" id="cs-ladder"><ol class="cs-ladder"><li class="cs-rung reveal"><span class="cs-rung-n">01</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><h3 class="cs-rung-t">Leadership &amp; Management Transformation</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">02</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3 class="cs-rung-t">Commercial Excellence for Growth</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">03</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5l3.7 3.7M17.5 6.5l-3.7 3.7M6.5 17.5l3.7-3.7M17.5 17.5l-3.7-3.7"/></svg></span><h3 class="cs-rung-t">Omnichannel Strategy for Growth</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">04</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h3 class="cs-rung-t">Strategy into Action</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">05</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3 class="cs-rung-t">AI &amp; Data Transformation</h3></div></li></ol></div>
   </div>
 </section>
 
@@ -1266,23 +1232,8 @@
 </script>
 <script>
 (() => {
-  // expertise ladder: dashed arrow hopping card top to card top (positions from offsetLeft/Top, so the cards' reveal transform doesn't skew it)
-  const box = document.getElementById('cs-ladder'); if (!box) return;
-  const svg = box.querySelector('.cs-ladder-path'), line = svg.querySelector('.cs-ladder-line'), rungs = [...box.querySelectorAll('.cs-rung')];
-  const draw = () => {
-    if (!rungs[0].offsetWidth || getComputedStyle(svg).display === 'none') return;
-    svg.setAttribute('viewBox', `0 0 ${box.clientWidth} ${box.clientHeight}`);
-    const pts = rungs.map(r => [r.offsetLeft + r.offsetWidth / 2, r.offsetTop - 14]);
-    let d = `M${pts[0][0]} ${pts[0][1]}`;
-    for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k]; d += ` Q${(x0 + x1) / 2} ${Math.min(y0, y1) - 36} ${x1} ${y1}`; }
-    line.setAttribute('d', d);
-    svg.querySelectorAll('.cs-ladder-j').forEach(n => n.remove());
-    pts.slice(0, -1).forEach(([x, y]) => svg.insertAdjacentHTML('beforeend', `<g class="cs-ladder-j"><circle class="cs-ladder-halo" cx="${x}" cy="${y}" r="8"/><circle class="cs-ladder-dot" cx="${x}" cy="${y}" r="4"/></g>`));
-  };
-  new ResizeObserver(draw).observe(box); draw();
-  new IntersectionObserver(([en], io) => { if (en.isIntersecting) { box.classList.add('is-drawn'); io.disconnect(); } }, { threshold: 0.35 }).observe(box);
   // once a card has risen in, drop the stagger delay the reveal left on it, so hover answers at once
-  rungs.forEach(r => r.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') r.style.transitionDelay = '0ms'; }));
+  document.querySelectorAll('.cs-rung').forEach(r => r.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') r.style.transitionDelay = '0ms'; }));
 })();
 </script>
 <script src="assets/select.js"></script>

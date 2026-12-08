@@ -16,7 +16,7 @@ body{font-family:var(--font);font-size:15px;line-height:23px;color:var(--ink-2);
 h1{font-size:40px;line-height:46px;font-weight:700;letter-spacing:-1px;color:var(--ink)}
 .overline{font-size:12px;font-weight:700;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--primary-bright)}
 .lead{margin-top:12px;max-width:760px;font-size:17px;line-height:27px}
-.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0 40px}
+.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:32px 0 40px}
 .rule{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .rule b{display:block;margin-bottom:4px;font-size:15px;color:var(--ink)}
 .rule p{font-size:14px;line-height:21px;color:var(--muted)}
@@ -62,6 +62,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;pa
   <div class="rules">
     <div class="rule"><b>One file, every device</b><p>Each slot uses the same file at all widths, so it must survive every crop shown below.</p></div>
     <div class="rule"><b>Export at about 2×</b><p>The export size is about twice the largest box, so the image stays sharp on retina screens.</p></div>
+    <div class="rule"><b>Three ratios only</b><p>Every photo is 16:9, 4:3 or 1:1. Logos and transparent artwork keep their own shape.</p></div>
     <div class="rule"><b>Centre crop</b><p>Images fill their box and the overflow is cut evenly, unless a focus point is noted. Keep the subject inside the safe area.</p></div>
     <div class="rule"><b>Format and weight</b><p>Photos: JPG or WebP at quality ~80, under 300 KB (hero under 400 KB). PNG only when transparency is needed.</p></div>
   </div>
@@ -96,9 +97,9 @@ const SLOTS = [
     frames: [[129, 38], [129, 38], [129, 38]], fixed: true,
     notes: ['Each logo has its own height (22–54 px) set in the HTML via --h, so logos look equally heavy. Same on every device.', 'Example: a logo shown 54 px tall needs a file at least 160 px tall. Current files are ~640 px wide.'] },
   { name: 'Solution cards', where: 'Giải pháp · Training, Consulting, EduPartner', count: '3',
-    export: '1360×850', exportNote: '16:10',
-    frames: [[339, 212], [678, 424], [104, 104]], safe: [[.2, .05, .6, .9], [.2, .05, .6, .9], [0, 0, 1, 1]],
-    notes: ['Tablet: two cards at 306×191, then the third full width at 678×424 (shown).', 'Phone: a 104×104 square thumbnail beside the text.', 'Keep the subject in the centre square so the phone crop works.'] },
+    export: '1600×900', exportNote: '16:9',
+    frames: [[339, 191], [678, 381], [104, 104]], safe: [[.2, .05, .6, .9], [.2, .05, .6, .9], [0, 0, 1, 1]],
+    notes: ['Tablet: two cards at 306×172, then the third full width at 678×381 (shown).', 'Phone: a 104×104 square thumbnail beside the text.', 'Keep the subject in the centre square so the phone crop works.'] },
   { name: 'Programme card', where: 'Chương trình · one photo per course (21 courses, 15 photos) · Courses/_web/, Courses/_web/gallery/, remote files', count: '1 slot',
     export: '1600×900', exportNote: '16:9',
     frames: [[750, 422], [668, 376], [291, 164]], safe: [[.15, .1, .7, .8], [.15, .1, .7, .8], [.15, .1, .7, .8]],
@@ -106,26 +107,22 @@ const SLOTS = [
   { name: 'C-Sherpa cards', where: 'Kết nối các C-Sherpa · C-Sherpa/_web/<name-slug>.jpg', count: '6',
     export: '1600×1200', exportNote: '4:3, head in the upper third',
     frames: [[381, 286], [348, 261], [279, 209]], txt: [[.03, .7, .55, .26], [.03, .7, .55, .26], [.03, .68, .6, .28]], safe: [[.3, .05, .4, .6], [.3, .05, .4, .6], [.3, .05, .4, .6]],
-    notes: ['Crop focus is 30% from the top; the name plate covers the bottom-left.', 'The same photo is used larger on the profile page: 4:5 portrait (~470×588) on desktop, square on phones. Leave space on both sides of the shoulders.', 'Only 6 of the 55 C-Sherpas have photos so far; the rest show initials.'] },
+    notes: ['Crop focus is 30% from the top; the name plate covers the bottom-left.', 'The same photo is used larger on the profile page: square on every device. The 4:3 file is cropped to its centre square, so keep the head and shoulders in the middle.', 'Only 6 of the 55 C-Sherpas have photos so far; the rest show initials.'] },
   { name: 'Sách Đỉnh book', where: 'Sách · Sach-Dinh-CTA.png', count: '1',
-    export: '1440×807', exportNote: 'Transparent PNG, under 400 KB (now 570 KB)',
+    export: '1440×810', exportNote: '16:9 transparent PNG, under 400 KB (now 1440×807, 570 KB)',
     frames: [[684, 383], [624, 350], [295, 165]],
-    notes: ['Desktop: drawn at 120% of its column, spilling past the panel edge.', 'Tablet and phone: full width above the text.', 'Keep the same size, ratio and transparent edges.'] },
+    notes: ['Desktop: drawn at 120% of its column, spilling past the panel edge.', 'Tablet and phone: full width above the text.', 'Supply 16:9 with transparent edges; the box takes the file’s own shape.'] },
   { name: 'Testimonial photos', where: 'Khách hàng chia sẻ · Testimonials/_web/, some remote', count: '15',
     export: '900×900', exportNote: 'Square, face in the middle',
-    frames: [[426, 426], [426, 426], [449, 280]], safe: [[.2, .2, .6, .6], [.2, .2, .6, .6], [.3, .05, .4, .9]],
-    notes: ['Desktop and tablet: a square column; the centred card is the largest (426), side cards 282–400.', 'Phone: the photo becomes a 16:10 band (297×186 to 449×280) on top of the card.', 'Keep the face in the middle 60% of the height.', 'The remote photos are circle cut-outs the page zooms 1.42×; replace them with normal square photos.'] },
-  { name: 'CTA band mountain', where: '“Bạn đã sẵn sàng…” band · Images/_web/cta-mountain.png', count: '1',
-    export: '1050×487', exportNote: 'Transparent PNG (now 718×333, too small for retina)',
-    frames: [[525, 243], [525, 243], [170, 79]],
-    notes: ['Pinned to the bottom-right corner of the band.', 'The orange sun is drawn in CSS, not part of the image.'] },
+    frames: [[426, 426], [426, 426], [316, 178]], safe: [[.2, .2, .6, .6], [.2, .2, .6, .6], [.3, .05, .4, .9]],
+    notes: ['Desktop and tablet: a square column; the centred card is the largest (426), side cards 282–400.', 'Phone: the photo becomes a 16:9 band (297×167 to 316×178) on top of the card.', 'Keep the face in the middle 56% of the height, so the 16:9 crop keeps it.', 'The remote photos are circle cut-outs the page zooms 1.42×; replace them with normal square photos.'] },
   { name: 'Content Hub cards', where: 'Content Hub · Podcast, Event, C-Sherpa Notes', count: '3',
-    export: '1360×850', exportNote: '16:10',
-    frames: [[339, 212], [678, 424], [104, 104]], safe: [[.2, .05, .6, .9], [.2, .05, .6, .9], [0, 0, 1, 1]],
-    notes: ['Same boxes as the solution cards: tablet 306×191 and one full-width 678×424; phone 104×104 square.', 'All three are still Unsplash placeholders (1000×667) and need real photos.'] },
+    export: '1600×900', exportNote: '16:9',
+    frames: [[339, 191], [678, 381], [104, 104]], safe: [[.2, .05, .6, .9], [.2, .05, .6, .9], [0, 0, 1, 1]],
+    notes: ['Same boxes as the solution cards: tablet 306×172 and one full-width 678×381; phone 104×104 square.', 'All three are still Unsplash placeholders (1000×667) and need real photos.'] },
   { name: 'Contact photo', where: 'Kết nối · Images/_web/contact-team.webp', count: '1',
-    export: '1440×1013', exportNote: '≈ 1.42:1 (now 766×539, too small for tablet)',
-    frames: [[500, 352], [720, 507], [343, 241]], safe: [[.15, .1, .7, .8], [.15, .1, .7, .8], [.15, .1, .7, .8]],
+    export: '1600×1200', exportNote: '4:3 (now 766×539, too small for tablet)',
+    frames: [[500, 375], [720, 540], [343, 257]], safe: [[.15, .1, .7, .8], [.15, .1, .7, .8], [.15, .1, .7, .8]],
     notes: ['On tablet the layout stacks and the photo runs 720 px wide.', 'Same crop everywhere: keep the subject centred.'] },
   { name: 'Contact avatars', where: 'Kết nối · “1.200+ học viên” proof card · remote files', count: '4',
     export: '120×120', exportNote: 'Square face crop',

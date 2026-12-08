@@ -342,6 +342,11 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .component-preview.white{background:#fff;border:1px solid var(--hairline)}
 .component-preview.twilight{background:var(--gradient-twilight)}
 .component-preview.deep{background:var(--primary-deep)}
+.ratio-row{display:grid;grid-template-columns:1.5fr 1.2fr 1fr;gap:24px;align-items:end}
+.ratio-item{display:flex;flex-direction:column;gap:8px}
+.ratio-box{display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(135deg,var(--primary-wash),var(--primary-tint));border:1px solid var(--hairline);font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)}
+.ratio-use{font-size:13px;line-height:19px;color:var(--ink-muted)}
+.ratio-note{margin-top:16px;max-width:820px;font-size:14px;line-height:21px;color:var(--ink-muted)}
 .component-preview.hero-bg{background:var(--gradient-hero)}
 .component-preview.bare{padding:0;background:transparent}
 .component-desc{font-size:14px;color:var(--ink-muted);line-height:22px;margin-top:14px;max-width:680px}
@@ -418,7 +423,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .expert-card{width:240px}
 .course-card:hover,.course-card.is-hover,.expert-card:hover,.expert-card.is-hover{box-shadow:var(--shadow-hover)}
 .cc-media{position:relative;height:160px;border-radius:var(--r-md);overflow:hidden;background:var(--gradient-hero)}
-.course-card .cc-media{height:auto;aspect-ratio:16/10}
+.course-card .cc-media{height:auto;aspect-ratio:16/9}
 .course-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%}
 .course-demo .state{min-width:0}
 .course-demo .course-card{width:auto;height:100%}
@@ -679,7 +684,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="sb-label">Foundations</div>
       <div class="sb-group" data-group="colors"><div class="sb-row"><a href="#colors" class="sb-link">Colors</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-colors" aria-label="Show Colors sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-colors"><div><a href="#colors" class="sb-sublink">Palette</a><a href="#colors-on-dark" class="sb-sublink">On dark</a><a href="#colors-overlays" class="sb-sublink">Overlays &amp; tints</a><a href="#colors-gradients" class="sb-sublink">Gradients</a><a href="#colors-contrast-pairs" class="sb-sublink">Contrast pairs</a></div></div></div>
       <div class="sb-group" data-group="typography"><div class="sb-row"><a href="#typography" class="sb-link">Typography</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-typography" aria-label="Show Typography sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-typography"><div><a href="#typography" class="sb-sublink">Typefaces</a><a href="#typography-scale" class="sb-sublink">Scale</a></div></div></div>
-      <div class="sb-group" data-group="spacing"><div class="sb-row"><a href="#spacing" class="sb-link">Spacing &amp; shapes</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-spacing" aria-label="Show Spacing & shapes sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-spacing"><div><a href="#spacing" class="sb-sublink">Spacing scale</a><a href="#spacing-border-radius" class="sb-sublink">Border radius</a><a href="#spacing-shadows" class="sb-sublink">Shadows</a></div></div></div>
+      <div class="sb-group" data-group="spacing"><div class="sb-row"><a href="#spacing" class="sb-link">Spacing &amp; shapes</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-spacing" aria-label="Show Spacing & shapes sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-spacing"><div><a href="#spacing" class="sb-sublink">Spacing scale</a><a href="#spacing-border-radius" class="sb-sublink">Border radius</a><a href="#spacing-image-ratios" class="sb-sublink">Image ratios</a><a href="#spacing-shadows" class="sb-sublink">Shadows</a></div></div></div>
       <div class="sb-group" data-group="layout"><div class="sb-row"><a href="#layout" class="sb-link">Layout &amp; motion</a><button type="button" class="sb-caret" aria-expanded="false" aria-controls="sbg-layout" aria-label="Show Layout & motion sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sb-sub" id="sbg-layout"><div><a href="#layout" class="sb-sublink">Grid &amp; container</a><a href="#layout-breakpoints" class="sb-sublink">Breakpoints</a><a href="#layout-motion" class="sb-sublink">Motion</a><a href="#layout-ambient" class="sb-sublink">Ambient backgrounds</a></div></div></div>
       <a href="#depth" class="sb-link">Depth &amp; surfaces</a>
       <div class="sb-label">Components</div>
@@ -893,6 +898,14 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
       <div class="shape-item"><div class="shape-box" style="border-radius:9999px"></div><span class="shape-label">pill</span><span class="shape-value">9999px</span></div>
       <div class="shape-item"><div class="shape-box" style="border-radius:0 0 28px 28px"></div><span class="shape-label">section</span><span class="shape-value">0 0 28 28</span></div>
     </div>
+
+    <h3 class="sub" id="spacing-image-ratios">Image ratios <span class="cmp-note" style="font-family:var(--font-body)">Photos use these three only</span></h3>
+    <div class="ratio-row">
+      <div class="ratio-item"><div class="ratio-box" style="aspect-ratio:16/9"><span>16:9</span></div><span class="shape-label">Landscape</span><span class="ratio-use">Hero source, programme and course cards, solution and Content Hub cards, article and event images, banners, search and cart thumbnails, testimonial photo on phones. Export 1600×900 (hero 2560×1440).</span></div>
+      <div class="ratio-item"><div class="ratio-box" style="aspect-ratio:4/3"><span>4:3</span></div><span class="shape-label">Standard</span><span class="ratio-use">C-Sherpa cards, contact photo. Export 1600×1200.</span></div>
+      <div class="ratio-item"><div class="ratio-box" style="aspect-ratio:1/1"><span>1:1</span></div><span class="shape-label">Square</span><span class="ratio-use">Portraits (C-Sherpa profile, trainer, testimonial), card thumbnails on phones, avatars. Export 900×900 (avatars 120×120).</span></div>
+    </div>
+    <p class="ratio-note">Photos fill their box with <code>object-fit:cover</code> and are cropped from the centre, so keep the subject in the middle. Banners whose height follows the screen (the page hero) still take a 16:9 file. Not photos, so free of this rule: logos, transparent artwork (book, CTA mountain), diagrams and the certificate preview (A4).</p>
 
     <h3 class="sub" id="spacing-shadows">Shadows</h3>
     <div class="shadow-row">

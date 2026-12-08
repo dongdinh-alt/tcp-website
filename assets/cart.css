@@ -42,7 +42,7 @@ html.ct-lock{overflow:hidden}
 @keyframes ctNew{to{background:transparent}}
 .ct-added{position:absolute;top:10px;left:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:16px;letter-spacing:.3px;color:var(--primary-bright)}
 .ct-added::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--primary-bright) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat}
-.ct-thumb{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r-md);background:var(--surface-indigo)}
+.ct-thumb{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-md);background:var(--surface-indigo)}
 .ct-thumb img{width:100%;height:100%;object-fit:cover}
 .ct-info{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ct-kind{font-size:12px;font-weight:700;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--primary-bright)}

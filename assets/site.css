@@ -180,7 +180,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .expert-card{width:240px}
 .course-card:hover,.course-card.is-hover,.expert-card:hover,.expert-card.is-hover{box-shadow:var(--shadow-hover)}
 .cc-media{position:relative;height:160px;border-radius:var(--r-md);overflow:hidden;background:var(--gradient-hero)}
-.course-card .cc-media{height:auto;aspect-ratio:16/10}
+.course-card .cc-media{height:auto;aspect-ratio:16/9}
 .expert-card .cc-media{height:auto;aspect-ratio:1/1;background:linear-gradient(180deg,#eef3ff 0%,#dfe7fb 100%)}
 .expert-card .cc-media::before{content:"";position:absolute;inset:0;z-index:0;background:var(--gradient-rise);opacity:0;transition:opacity .45s ease}
 .expert-card .cc-media img{position:relative;z-index:1}
@@ -220,7 +220,7 @@ textarea.text-field{height:96px;padding:12px 16px;resize:vertical;line-height:24
 .t-card{display:flex;flex-direction:column;gap:32px;width:100%;max-width:760px;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-xl);padding:32px 32px 24px;box-shadow:var(--shadow-card);margin:0}
 /* homepage quote card: square photo on the left, quote (italic) and person on the right */
 .t-track .t-card{flex-direction:row;align-items:stretch;gap:32px;min-height:300px;padding:0 32px 0 0;overflow:hidden;border:0}   /* no outline: the photo runs to the card edge with nothing framing it */
-.t-photo{flex:none;width:300px;align-self:stretch;overflow:hidden}
+.t-photo{flex:none;width:300px;aspect-ratio:1/1;align-self:flex-start;overflow:hidden}   /* square, flush with the card top; a long quote grows the card below it */
 .t-photo:has(.t-ini){background:var(--gradient-twilight)}   /* flush with the card's top, bottom and left edge; the card is at least as tall as it is wide */
 .t-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.42)}
 .t-photo img[src^="Testimonials/"]{transform:none}   /* local stock portraits are full square photos, not circle cut-outs */   /* the source photos are circular cut-outs: zooming by √2 crops to the square inside the circle */
@@ -468,7 +468,7 @@ img{display:block;max-width:100%}
 .expert-card .cc-media.photo img{object-position:center 30%}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-24px 0 40px}
 .course-grid .course-card{width:auto}
-.course-grid .cc-media{height:auto;aspect-ratio:16/10}
+.course-grid .cc-media{height:auto;aspect-ratio:16/9}
 .course-card[hidden]{display:none}
 .cc-price s{font-size:14px;font-weight:500;color:var(--ink-muted);margin-left:6px;letter-spacing:0}
 /* testimonials: centre-focused carousel. The track runs full-bleed; the centred card is solid, its neighbours fade out towards the screen edges (100% at the focused card, 0% at the edge) */
@@ -578,7 +578,7 @@ img{display:block;max-width:100%}
 
 /* Content cards (design system) in page grids: Solutions (glass on Primary Deep) and Content Hub (light) */
 .card-grid .card{width:auto}
-.card-grid .card .img{position:relative;height:auto;aspect-ratio:16/10;overflow:hidden}
+.card-grid .card .img{position:relative;height:auto;aspect-ratio:16/9;overflow:hidden}
 .card-grid .card .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .card-grid .card:hover .img img{transform:scale(1.06)}
 .card-grid .card h3{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:24px;color:var(--ink)}
@@ -630,7 +630,7 @@ img{display:block;max-width:100%}
 .feature-list h3{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:28px;color:var(--ink)}
 .feature-list p{font-size:16px;line-height:24px;color:var(--ink-muted);margin-top:4px}
 .framed{position:relative;border-radius:var(--r-xl);padding:12px;background:var(--gradient-hero)}
-.framed img{border-radius:var(--r-lg);width:100%;aspect-ratio:4/5;object-fit:cover}
+.framed img{border-radius:var(--r-lg);width:100%;aspect-ratio:1/1;object-fit:cover}
 
 /* ── BOOK: full-width light grey sheet; the book scales up slightly on hover ── */
 .book-sheet{background:var(--canvas);overflow-x:clip}
@@ -710,7 +710,7 @@ img{display:block;max-width:100%}
 .contact-copy .lead{margin-bottom:28px;max-width:400px;text-wrap:balance}
 .proof p{white-space:nowrap}   /* two lines, split by the <br> */
 .proof{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r-xl);background:rgba(255,255,255,.08);border:1px solid var(--hairline-glass)}
-.contact-photo{display:block;width:100%;height:auto;margin-top:24px;border-radius:var(--r-xl);object-fit:cover;aspect-ratio:766/539}   /* photo under the proof card */
+.contact-photo{display:block;width:100%;height:auto;margin-top:24px;border-radius:var(--r-xl);object-fit:cover;aspect-ratio:4/3}   /* photo under the proof card */
 .avatars{display:flex;flex:none}
 .avatars img,.avatars span{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #2b35a8;background:var(--primary-tint);margin-left:-10px}
 .avatars img:first-child{margin-left:0}
@@ -929,7 +929,7 @@ img{display:block;max-width:100%}
   .t-arrow{width:40px;height:40px}
   .t-track{--tw:316px;padding-left:calc(50vw - var(--tw) / 2);padding-right:calc(50vw - var(--tw) / 2)}
   .t-track .t-card{flex-direction:column;min-height:0;padding:0 20px 0 0;gap:16px}
-  .t-photo{width:auto;aspect-ratio:16/10;margin-right:-20px}
+  .t-photo{width:auto;aspect-ratio:16/9;margin-right:-20px}
   .t-photo .t-ini{font-size:36px}
   .t-main{padding:0 0 12px 20px;gap:16px}
   .t-card blockquote{font-size:18px;line-height:27px}
