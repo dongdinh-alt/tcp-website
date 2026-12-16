@@ -404,6 +404,7 @@ img{display:block;max-width:100%}
 .slide.is-active .slide-copy > :nth-child(3){transition-delay:.24s}
 .hero-stats{margin-top:32px}
 .hero-stats .stat-num{font-size:28px;line-height:33px;letter-spacing:-0.7px}
+.hero .hero-stats .stat-card .stat-num em,.tr-hero-card .hero-stats .stat-card .stat-num em{color:#fff}   /* plus signs on the dark hero slides are white */
 .hero-stats .stat-label{font-size:16px;line-height:24px;margin-top:4px}
 .hero > .hero-ctrl{position:absolute;left:0;right:0;bottom:48px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .hero-tabs{display:flex;gap:20px;flex:1;max-width:760px}
