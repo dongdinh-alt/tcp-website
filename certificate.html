@@ -469,7 +469,7 @@ body *{visibility:hidden}
       <article class="crt-detail" data-ab>
         <div class="crt-doc"><img src="assets/cert-sample.jpg" alt="Chứng chỉ ${crtEsc(k.title)} cấp cho ${crtEsc(s.name)}" width="1584" height="1120"></div>
         <div class="crt-side">
-          <div><p class="overline">${k.cat}</p><h1>${crtEsc(k.title)}</h1><span class="tag tag-wash crt-verified">${crtIco.seal}Chứng chỉ hợp lệ</span></div>
+          <div><h1>${crtEsc(k.title)}</h1><span class="tag tag-wash crt-verified">${crtIco.seal}Chứng chỉ hợp lệ</span></div>
           <div class="crt-actions"><button type="button" class="btn btn-primary btn-md" data-crt="print">${crtIco.download}Tải xuống PDF</button><button type="button" class="btn btn-secondary btn-md" data-crt="copy">${crtIco.link}Sao chép đường dẫn</button></div>
           <div class="crt-share"><span>Chia sẻ qua:</span><a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=${link}" target="_blank" rel="noopener" aria-label="Chia sẻ qua Facebook">${crtIco.fb}</a><a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${link}" target="_blank" rel="noopener" aria-label="Chia sẻ qua LinkedIn">${crtIco.li}</a><a class="icon-btn" href="mailto:?subject=${encodeURIComponent('Chứng chỉ ' + k.title)}&body=${link}" aria-label="Chia sẻ qua email">${crtIco.mail}</a></div>
           <dl class="crt-fields"><div><dt>ID chứng chỉ</dt><dd class="crt-id">${c.id}</dd></div><div><dt>Ngày cấp</dt><dd>${crtDate(c.date)}</dd></div><div><dt>Tên khóa học</dt><dd>${crtEsc(k.title)}</dd></div><div><dt>Họ tên học viên</dt><dd>${crtEsc(s.name)}</dd></div></dl>

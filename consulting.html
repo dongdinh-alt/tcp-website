@@ -89,6 +89,7 @@
 .crumbs a:hover{color:var(--primary)}
 .crumbs [aria-current]{color:var(--ink);font-weight:600}
 .tr-hero{height:clamp(500px,40vw,640px);padding:0;margin-top:0;overflow:hidden;background:#000;display:flex;align-items:center}   /* same frame as the homepage hero: photo edge to edge, copy on a Primary gradient */
+.hero-ctas [hidden]{display:none!important}   /* a hidden hero button stays hidden whatever .btn rules set */
 .tr-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .tr-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,64,.96) 0%,rgba(31,31,109,.9) 28%,rgba(31,31,109,.5) 40%,rgba(31,31,109,0) 50%)}   /* homepage hero overlay: Primary Deep at the left edge, clear by the middle */
 .tr-hero-copy{position:relative;z-index:2;width:100%;padding-top:72px}
@@ -135,6 +136,7 @@
 .cs-case-media{width:min(520px,42vw);aspect-ratio:1/1;overflow:hidden}
 .cs-case-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .cs-case:hover .cs-case-media img{transform:scale(1.04)}
+@media(min-width:1024px){.cs-case-media{position:relative;aspect-ratio:auto}.cs-case-media img{position:absolute;inset:0}}   /* side-by-side: the photo fills the card's full height */
 /* quote: course-template big quote */
 .sheet.cs-quote{--pad:88px}
 .tpl-bigquote{padding:56px 48px;border-radius:var(--r-xl);background:var(--surface-indigo);text-align:center}
@@ -289,6 +291,21 @@
 .ep-jlab.is-current{color:var(--secondary)}
 .ep-journey.static .ep-js,.ep-journey.static .ep-jlab{opacity:1;transform:none}
 .ep-journey.static .ep-jlab{transform:translate(calc(-100% - 22px),-50%)}
+/* short screens: the pinned journey (title + steps + mountain) must fit below the nav, so it compacts with the viewport height */
+@media(min-width:1024px) and (max-height:1049px){
+  .ep-jlist .ep-pt{padding:5px 0}
+  .ep-jlist .ep-pt-t{font-size:20px;line-height:26px}
+  .ep-jlist .uc-body{font-size:14px;line-height:20px}
+  .ep-journey .cs-stage{width:min(calc((100vh - 270px) * 820 / 720),calc(100% + max(24px,(100vw - 1192px) / 2)))}
+}
+@media(min-width:1024px) and (max-height:819px){
+  .ep-journey .s-head .s-desc{display:none}
+  .ep-jlist .ep-pt{padding:5px 0}
+  .ep-jlist .uc-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .3s}
+  .ep-jlist .ep-pt.is-current .uc-body{max-height:90px;opacity:1}   /* only the current step shows its description */
+  .ep-journey.static .ep-jlist .uc-body{max-height:none;opacity:1}
+  .ep-journey .cs-stage{width:min(calc((100vh - 230px) * 820 / 720),calc(100% + max(24px,(100vw - 1192px) / 2)))}
+}
 @media(max-width:1199px){
   .ep-jgrid{gap:40px}
 }
@@ -709,12 +726,12 @@
 </header>
 <main id="main">
 <section class="sheet tr-hero" id="top-consulting">
-  <img class="tr-hero-bg" src="Courses/_web/gallery/dmc-03057.jpg" alt="" aria-hidden="true">
+  <img class="tr-hero-bg" src="Courses/_web/gallery/isb-05175.jpg" alt="" aria-hidden="true">
   <div class="wrap tr-hero-copy">
       <div class="tr-hero-card">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="homepage-option-2.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Consulting</span></nav>
         <h1>Kết nối trí tuệ.<br>Kiến tạo tăng trưởng.</h1>
-        <div class="hero-ctas"><a href="#ket-noi" class="btn btn-bright">Nhận tư vấn</a><a href="#case-studies" class="btn btn-inv-primary">Xem case study</a></div>
+        <div class="hero-ctas"><a href="#ket-noi" class="btn btn-bright">Nhận tư vấn</a><a href="#case-studies" class="btn btn-inv-primary" hidden>Xem case study</a></div>
       </div>
   </div>
 </section>
@@ -722,10 +739,10 @@
 <section class="sheet white cs-intro">
   <div class="wrap cs-intro-grid">
     <div class="cs-mosaic reveal" aria-hidden="true">
-      <img src="Courses/_web/gallery/dmc-03147.jpg" alt="" loading="lazy">
+      <img src="Courses/_web/gallery/isb-05209.jpg" alt="" loading="lazy">
       <img src="Courses/_web/leadership.jpg" alt="" loading="lazy">
-      <img src="Courses/_web/gallery/dmc-02866.jpg" alt="" loading="lazy">
-      <img src="Courses/_web/gallery/dmc-02717.jpg" alt="" loading="lazy">
+      <img src="Courses/_web/gallery/lead-workshop-01.jpg" alt="" loading="lazy">
+      <img src="Courses/_web/gallery/lead-workshop-02.jpg" alt="" loading="lazy">
     </div>
     <div class="cs-intro-copy reveal">
       <p class="cs-intro-text">Kết nối trí tuệ lãnh đạo với hơn 250 năm kinh nghiệm điều hành và năng lực vận hành thực chiến.</p>
@@ -736,14 +753,14 @@
 
 <section class="sheet white cs-expertise" id="linh-vuc">
   <div class="wrap">
-    <div class="s-head reveal"><p class="overline">Consulting Expertise</p><h2 class="s-title">Tập trung vào những năng lực tạo sức bật</h2><p class="s-desc">05 lĩnh vực trọng tâm</p></div>
+    <div class="s-head reveal"><h2 class="s-title">Tập trung vào những năng lực tạo sức bật</h2><p class="s-desc">05 lĩnh vực trọng tâm</p></div>
     <div class="cs-ladder-wrap" id="cs-ladder"><ol class="cs-ladder"><li class="cs-rung reveal"><span class="cs-rung-n">01</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><h3 class="cs-rung-t">Leadership &amp; Management Transformation</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">02</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3 class="cs-rung-t">Commercial Excellence for Growth</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">03</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5l3.7 3.7M17.5 6.5l-3.7 3.7M6.5 17.5l3.7-3.7M17.5 17.5l-3.7-3.7"/></svg></span><h3 class="cs-rung-t">Omnichannel Strategy for Growth</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">04</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h3 class="cs-rung-t">Strategy into Action</h3></div></li><li class="cs-rung reveal"><span class="cs-rung-n">05</span><div class="cs-rung-txt"><span class="uc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3 class="cs-rung-t">AI &amp; Data Transformation</h3></div></li></ol></div>
   </div>
 </section>
 
-<section class="sheet indigo cs-cases" id="case-studies">
+<section class="sheet indigo cs-cases" id="case-studies" hidden>
   <div class="wrap">
-    <div class="head-row"><div class="s-head"><p class="overline">Case Study</p><h2 class="s-title">Dấu ấn đồng hành</h2><p class="s-desc">Những bài toán thực tế TCP đã cùng doanh nghiệp giải quyết</p></div><div class="arrows"><button type="button" class="icon-btn" data-case="-1" aria-label="Case study trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="icon-btn" data-case="1" aria-label="Case study tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="head-row"><div class="s-head"><h2 class="s-title">Dấu ấn đồng hành</h2><p class="s-desc">Những bài toán thực tế TCP đã cùng doanh nghiệp giải quyết</p></div><div class="arrows"><button type="button" class="icon-btn" data-case="-1" aria-label="Case study trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="icon-btn" data-case="1" aria-label="Case study tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="cs-slider reveal" aria-roledescription="carousel" aria-label="Case studies"><div class="cs-case-list" id="cs-cases" tabindex="0"><article class="cs-case" role="group" aria-roledescription="slide" aria-label="1/3"><div class="cs-case-body"><p class="cs-case-tag">Case study 01 · Khách hàng: Tập đoàn FMCG</p><h3 class="cs-case-title">Hiện thực hóa chiến lược &amp; Lộ trình thực thi 2030</h3><p class="cs-case-text">Đồng hành cùng ban lãnh đạo cụ thể hóa tầm nhìn dài hạn thành kế hoạch hành động rõ ràng, đảm bảo toàn bộ bộ máy đều hiểu đúng và cùng hướng về một mục tiêu chung.</p><div class="cs-keys"><p class="overline">Điểm nhấn</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Phân tách mục tiêu dài hạn thành các cột mốc thực thi cụ thể</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Thống nhất tư duy và định hướng trên toàn tổ chức</span></li></ul></div><a class="btn btn-inv-primary btn-md cs-case-more" href="case-study.html?p=hien-thuc-hoa-chien-luoc-lo-trinh-2030">Xem chi tiết</a></div><div class="cs-case-media"><img src="Courses/_web/gallery/dmc-02758.jpg" alt="" loading="lazy"></div></article><article class="cs-case" role="group" aria-roledescription="slide" aria-label="2/3"><div class="cs-case-body"><p class="cs-case-tag">Case study 02 · Khách hàng: Tập đoàn nông nghiệp</p><h3 class="cs-case-title">Tái cấu trúc thương hiệu &amp; Kế hoạch tăng trưởng</h3><p class="cs-case-text">Tái cấu trúc thương hiệu để sẵn sàng mở rộng sang lĩnh vực mới từ nền tảng cốt lõi, song song với việc chuẩn bị lộ trình phát triển đội ngũ lãnh đạo tương lai.</p><div class="cs-keys"><p class="overline">Điểm nhấn</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tái cấu trúc hình ảnh thương hiệu, không còn giới hạn bởi ngành hàng truyền thống</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Đào tạo và nâng tầm năng lực cho đội ngũ lãnh đạo kế cận</span></li></ul></div><a class="btn btn-inv-primary btn-md cs-case-more" href="case-study.html?p=tai-cau-truc-thuong-hieu-ke-hoach-tang-truong">Xem chi tiết</a></div><div class="cs-case-media"><img src="Courses/_web/gallery/dmc-02866.jpg" alt="" loading="lazy"></div></article><article class="cs-case" role="group" aria-roledescription="slide" aria-label="3/3"><div class="cs-case-body"><p class="cs-case-tag">Case study 03 · Khách hàng: Doanh nghiệp công nghệ</p><h3 class="cs-case-title">Chuẩn hóa khung kế hoạch &amp; xác định mục tiêu</h3><p class="cs-case-text">Bàn giao bộ công cụ lập kế hoạch chuẩn chỉnh, giúp doanh nghiệp xác lập mục tiêu kinh doanh và kế hoạch thích ứng nhanh với thị trường biến động.</p><div class="cs-keys"><p class="overline">Điểm nhấn</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Kết nối các phòng ban cùng nhìn về một mục tiêu</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Dễ dàng cập nhật và điều chỉnh kế hoạch ngay khi thị trường thay đổi</span></li></ul></div><a class="btn btn-inv-primary btn-md cs-case-more" href="case-study.html?p=chuan-hoa-khung-ke-hoach-xac-dinh-muc-tieu">Xem chi tiết</a></div><div class="cs-case-media"><img src="Courses/_web/gallery/dmc-03147.jpg" alt="" loading="lazy"></div></article></div><div class="cs-dots" id="cs-dots"></div></div>
   </div>
 </section>
@@ -751,7 +768,7 @@
 <section class="sheet white cs-journey ep-journey" id="hanh-trinh">
   <div class="cs-pin"><div class="wrap">
     <div class="ep-jtrack"><div class="ep-jsticky">
-    <div class="s-head"><p class="overline">Our Approach</p><h2 class="s-title cs-jtitle">UPWARDS™</h2><p class="s-desc">Đồng hành cùng doanh nghiệp kiến tạo tăng trưởng</p></div>
+    <div class="s-head"><h2 class="s-title cs-jtitle">UPWARDS™</h2><p class="s-desc">Đồng hành cùng doanh nghiệp kiến tạo tăng trưởng</p></div>
     <div class="ep-jgrid">
       <ol class="ep-pts ep-jlist"><li class="ep-pt ep-js" data-i="0"><span class="ep-pt-n">01</span><div><h3 class="ep-pt-t">Understand Purpose</h3><p class="uc-body">Thấu hiểu tầm nhìn, mục tiêu chiến lược và những ưu tiên phát triển của doanh nghiệp.</p></div></li><li class="ep-pt ep-js" data-i="1"><span class="ep-pt-n">02</span><div><h3 class="ep-pt-t">Probe Reality</h3><p class="uc-body">Đánh giá hiện trạng, phân tích khoảng cách năng lực và nhận diện những thách thức trong quản trị, vận hành và tăng trưởng.</p></div></li><li class="ep-pt ep-js" data-i="2"><span class="ep-pt-n">03</span><div><h3 class="ep-pt-t">Work with Knowledge</h3><p class="uc-body">Kết nối tri thức lãnh đạo, dữ liệu và kinh nghiệm chuyên gia để xây dựng định hướng và giải pháp phù hợp.</p></div></li><li class="ep-pt ep-js" data-i="3"><span class="ep-pt-n">04</span><div><h3 class="ep-pt-t">Act in Context</h3><p class="uc-body">Chuyển hóa chiến lược thành hành động thông qua các chương trình tư vấn, phát triển năng lực và triển khai thực tiễn.</p></div></li><li class="ep-pt ep-js" data-i="4"><span class="ep-pt-n">05</span><div><h3 class="ep-pt-t">Reflect &amp; Refine</h3><p class="uc-body">Theo dõi tiến độ, đánh giá hiệu quả và điều chỉnh giải pháp dựa trên phản hồi và kết quả thực tế.</p></div></li><li class="ep-pt ep-js" data-i="5"><span class="ep-pt-n">06</span><div><h3 class="ep-pt-t">Define Strength</h3><p class="uc-body">Củng cố năng lực cốt lõi, phát huy lợi thế cạnh tranh và nâng cao khả năng tự chủ của tổ chức.</p></div></li><li class="ep-pt ep-js" data-i="6"><span class="ep-pt-n">07</span><div><h3 class="ep-pt-t">Sustain the Shift</h3><p class="uc-body">Duy trì những thay đổi tích cực, chuẩn hóa năng lực vận hành và tạo nền tảng cho tăng trưởng bền vững.</p></div></li></ol>
       <div class="ep-jmap"><div class="cs-dawn" aria-hidden="true"></div><div class="cs-stage" id="cs-stage">
@@ -778,18 +795,18 @@
 
 <section class="sheet indigo cs-diffs v2" id="khac-biet">
   <div class="wrap">
-    <div class="s-head center reveal"><p class="overline">The TCP Difference</p><h2 class="s-title">Executive Wisdom. Applied Capabilities. Sustainable Growth.</h2></div>
-    <div class="cs-dr reveal" id="cs-dr"><button type="button" class="cs-dr-item is-open" aria-expanded="true"><img src="Courses/_web/gallery/dmc-02674.jpg" alt="" loading="lazy"><span class="cs-dr-tint" aria-hidden="true"></span><span class="cs-dr-strip" aria-hidden="true"><span class="cs-dr-v">Executive Wisdom</span></span><span class="cs-dr-copy"><span class="cs-dr-in"><span class="cs-dr-t">Executive Wisdom</span><p>Kết nối trí tuệ, kinh nghiệm điều hành và góc nhìn chiến lược từ mạng lưới lãnh đạo, chuyên gia thực chiến, mang những bài học tích lũy qua hàng trăm năm vào giải quyết bài toán phát triển của doanh nghiệp.</p></span></span><span class="cs-dr-bar" aria-hidden="true"></span></button><button type="button" class="cs-dr-item" aria-expanded="false"><img src="Courses/_web/gallery/dmc-02831.jpg" alt="" loading="lazy"><span class="cs-dr-tint" aria-hidden="true"></span><span class="cs-dr-strip" aria-hidden="true"><span class="cs-dr-v">UPWARDS<span class="tm">™</span></span></span><span class="cs-dr-copy"><span class="cs-dr-in"><span class="cs-dr-t">UPWARDS<span class="tm">™</span></span><p>Vận dụng phương pháp phát triển năng lực để chuyển hóa tri thức và kinh nghiệm thành khả năng ứng dụng bền vững trong tổ chức.</p></span></span><span class="cs-dr-bar" aria-hidden="true"></span></button><button type="button" class="cs-dr-item" aria-expanded="false"><img src="Courses/_web/gallery/dmc-03217.jpg" alt="" loading="lazy"><span class="cs-dr-tint" aria-hidden="true"></span><span class="cs-dr-strip" aria-hidden="true"><span class="cs-dr-v">G.I.V.E.</span></span><span class="cs-dr-copy"><span class="cs-dr-in"><span class="cs-dr-t">G.I.V.E.</span><p>Nuôi dưỡng văn hóa chia sẻ tri thức, đóng góp và phát triển sự kết nối trong cộng đồng.</p></span></span><span class="cs-dr-bar" aria-hidden="true"></span></button></div>
+    <div class="s-head center reveal"><h2 class="s-title">Executive Wisdom. Applied Capabilities. Sustainable Growth.</h2></div>
+    <div class="cs-dr reveal" id="cs-dr"><button type="button" class="cs-dr-item is-open" aria-expanded="true"><img src="Courses/_web/gallery/zp-workshop-04.jpg" alt="" loading="lazy"><span class="cs-dr-tint" aria-hidden="true"></span><span class="cs-dr-strip" aria-hidden="true"><span class="cs-dr-v">Executive Wisdom</span></span><span class="cs-dr-copy"><span class="cs-dr-in"><span class="cs-dr-t">Executive Wisdom</span><p>Kết nối trí tuệ, kinh nghiệm điều hành và góc nhìn chiến lược từ mạng lưới lãnh đạo, chuyên gia thực chiến, mang những bài học tích lũy qua hàng trăm năm vào giải quyết bài toán phát triển của doanh nghiệp.</p></span></span><span class="cs-dr-bar" aria-hidden="true"></span></button><button type="button" class="cs-dr-item" aria-expanded="false"><img src="Courses/_web/gallery/zp-workshop-02.jpg" alt="" loading="lazy"><span class="cs-dr-tint" aria-hidden="true"></span><span class="cs-dr-strip" aria-hidden="true"><span class="cs-dr-v">UPWARDS<span class="tm">™</span></span></span><span class="cs-dr-copy"><span class="cs-dr-in"><span class="cs-dr-t">UPWARDS<span class="tm">™</span></span><p>Vận dụng phương pháp phát triển năng lực để chuyển hóa tri thức và kinh nghiệm thành khả năng ứng dụng bền vững trong tổ chức.</p></span></span><span class="cs-dr-bar" aria-hidden="true"></span></button><button type="button" class="cs-dr-item" aria-expanded="false"><img src="Courses/_web/gallery/zp-workshop-03.jpg" alt="" loading="lazy"><span class="cs-dr-tint" aria-hidden="true"></span><span class="cs-dr-strip" aria-hidden="true"><span class="cs-dr-v">G.I.V.E.</span></span><span class="cs-dr-copy"><span class="cs-dr-in"><span class="cs-dr-t">G.I.V.E.</span><p>Nuôi dưỡng văn hóa chia sẻ tri thức, đóng góp và phát triển sự kết nối trong cộng đồng.</p></span></span><span class="cs-dr-bar" aria-hidden="true"></span></button></div>
   </div>
 </section>
 
 <section class="sheet white cs-quote ep-studio" id="tao-tac-dong">
   <div class="wrap">
-    <figure class="tpl-bigquote reveal"><p class="overline">Let&#x27;s Create Impact</p><span class="cs-q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5.2C4 8.6 6.2 5.8 10 5v2.6c-2 .6-3 2-3.1 4.2H10V18H4zm10 0v-5.2c0-4.2 2.2-7 6-7.8v2.6c-2 .6-3 2-3.1 4.2H20V18h-6z"/></svg></span><blockquote>Tăng trưởng bền vững bắt đầu từ năng lực tạo nên sự thay đổi.</blockquote><span class="cs-q-rule" aria-hidden="true"></span></figure>
+    <figure class="tpl-bigquote reveal"><span class="cs-q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5.2C4 8.6 6.2 5.8 10 5v2.6c-2 .6-3 2-3.1 4.2H10V18H4zm10 0v-5.2c0-4.2 2.2-7 6-7.8v2.6c-2 .6-3 2-3.1 4.2H20V18h-6z"/></svg></span><blockquote>Tăng trưởng bền vững bắt đầu từ năng lực tạo nên sự thay đổi.</blockquote><span class="cs-q-rule" aria-hidden="true"></span></figure>
   </div>
 </section>
 
-<section class="sheet white cta-sheet">
+<section class="sheet white cta-sheet" hidden>
   <div class="wrap">
     <div class="cta-band reveal">
       <div class="cta-copy">
@@ -805,12 +822,11 @@
   <div class="wrap split contact">
     <div class="reveal contact-copy">
       <div class="s-head on-dark"><h2 class="s-title">Giải pháp phát triển năng lực tổ chức toàn diện.</h2></div>
-      <p class="lead">Liên hệ ngay</p>
       <div class="proof">
         <div class="avatars"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-que-hoa.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-quynh-trang.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Favatar-lisa.png&w=96&q=75" alt="" loading="lazy"><img src="https://tcp.edu.vn/_next/image?url=%2Fimages%2Ftestimonial-nguyen.png&w=96&q=75" alt="" loading="lazy"><span>+1.200</span></div>
         <p><b>1.200+ học viên</b> và <b>50+ doanh nghiệp</b><br>đã đồng hành cùng chúng tôi</p>
       </div>
-      <img class="contact-photo" src="Images/_web/contact-team.webp" width="766" height="539" alt="Học viên trao đổi tại một buổi học của Talent Connect Plus" loading="lazy">
+      <img class="contact-photo" src="Courses/_web/gallery/contact-workshop.jpg" width="1600" height="1066" alt="Diễn giả trình bày tại một buổi workshop doanh nghiệp của Talent Connect Plus" loading="lazy">
     </div>
     <form class="form-card reveal" id="lead-form" novalidate>
       <div class="form-head"><h3>Gửi yêu cầu tư vấn</h3></div>

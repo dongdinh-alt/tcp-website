@@ -74,11 +74,13 @@
 .pc-empty{padding:48px 16px;border-bottom:1px solid var(--hairline);text-align:center;font-size:16px;line-height:24px;color:var(--ink-muted)}
 .pc-empty b{color:var(--ink)}
 .pc-list{list-style:none;border-top:1px solid var(--hairline)}
-.pc-ep{display:grid;grid-template-columns:96px minmax(0,1fr) 88px 48px;align-items:center;gap:24px;width:100%;padding:24px 16px;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;font:inherit;cursor:pointer;transition:background var(--dur-base) ease}
+.pc-ep{display:grid;grid-template-columns:160px minmax(0,1fr) 88px 48px;align-items:center;gap:24px;width:100%;padding:24px 16px;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;font:inherit;cursor:pointer;transition:background var(--dur-base) ease}
 .pc-ep:hover{background:var(--surface-indigo)}
 .pc-ep:focus-visible{outline:2px solid var(--primary-bright);outline-offset:-2px}
-.pc-num{font-family:var(--font-display);font-size:36px;font-weight:700;line-height:40px;letter-spacing:-1px;color:var(--ink-subtle);transition:color var(--dur-base)}
-.pc-num small{display:block;margin-bottom:4px;font-size:12px;font-weight:600;line-height:16px;letter-spacing:0;color:var(--ink-muted)}
+.pc-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--surface-indigo)}   /* episode thumbnail (YouTube 16:9) */
+.pc-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.pc-ep:hover .pc-thumb img{transform:scale(1.05)}
+.pc-ep-n{color:var(--ink-subtle);font-variant-numeric:tabular-nums;transition:color var(--dur-base)}   /* "#51" before the title */
 .pc-ep-title{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:28px;letter-spacing:-0.3px;color:var(--ink);transition:color var(--dur-base)}
 .pc-ep-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:15px;line-height:22px;color:var(--ink-muted)}
 .pc-ep-meta .lbl{font-size:11px;font-weight:700;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--primary-bright)}
@@ -88,7 +90,8 @@
 .pc-ep:hover .pc-ep-go{background:var(--primary-bright);color:#fff;transform:scale(1.06)}
 .pc-ep:hover .pc-ep-title{color:var(--primary)}
 .pc-ep.is-on{background:var(--primary-wash)}
-.pc-ep.is-on .pc-num{color:var(--primary-bright)}
+.pc-ep.is-on .pc-ep-n{color:var(--primary-bright)}
+.pc-ep.is-on .pc-thumb{box-shadow:0 0 0 2px var(--primary-bright)}
 .pc-ep.is-on .pc-ep-go{background:var(--primary-bright);color:#fff}
 .pc-ep[hidden]{display:none}
 /* desktop mini player: once a playing video scrolls out of view it floats bottom-left, 400px wide, until its slot is back or it is closed */
@@ -118,9 +121,8 @@
 .pc-tools{flex-direction:column;align-items:stretch}
 .pc-search{max-width:none;min-width:0}
 .pc-filter{flex-wrap:wrap}
-.pc-ep{grid-template-columns:44px minmax(0,1fr) 36px;gap:12px;padding:14px 4px}   /* number · title · play; duration drops out */
-.pc-num{font-size:24px;line-height:28px;letter-spacing:-.5px}
-.pc-num small{margin-bottom:2px;font-size:10px;line-height:14px}
+.pc-ep{grid-template-columns:112px minmax(0,1fr) 36px;gap:12px;padding:14px 4px}   /* thumbnail · title · play; duration drops out */
+.pc-thumb{border-radius:var(--r-sm)}
 .pc-ep-title{font-size:16px;line-height:22px;letter-spacing:-.1px}
 .pc-ep-meta{margin-top:4px;gap:6px;font-size:13px;line-height:18px}
 .pc-ep-dur{display:none}
@@ -175,7 +177,6 @@
     <div class="pc-intro">
       <div data-ab>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="homepage-option-2.html">Trang chủ</a><span aria-hidden="true">/</span><a href="homepage-option-2.html#tri-thuc">Content Hub</a><span aria-hidden="true">/</span><span aria-current="page">A Cup of Leadership</span></nav>
-        <p class="pc-over">Podcast · C-Sherpa Insider</p>
         <h1>A Cup of Leadership</h1>
         <p class="pc-desc">Nội dung độc quyền</p>
       </div>
@@ -207,7 +208,7 @@
 <section class="sheet white pc-eps" id="cac-tap">
   <div class="wrap">
     <div class="pc-eps-head" data-ab>
-      <div class="s-head"><p class="eyebrow">Danh sách tập</p><h2 class="s-title">Tất cả các tập</h2></div>
+      <div class="s-head"><h2 class="s-title">Tất cả các tập</h2></div>
     </div>
     <div class="pc-tools" data-ab>
       <form class="search pc-search" role="search" onsubmit="return false"><input type="search" id="pc-q" aria-label="Tìm tập" placeholder="Tìm theo từ khóa, tên C-Sherpa hoặc số tập" autocomplete="off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></form>
@@ -529,7 +530,7 @@
   const pcList = document.getElementById('pc-list'), pcPlayer = document.getElementById('pc-player'), pcNow = document.querySelector('.pc-now');
   const $id = id => document.getElementById(id);
   const go = '<span class="pc-ep-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>';
-  pcList.innerHTML = pcData.map((e, i) => `<li><button type="button" class="pc-ep" data-i="${i}" data-kind="${e.special ? 'special' : 'main'}"><span class="pc-num"><small>${e.special ? e.tag : 'Tập'}</small>${String(e.n).padStart(2, '0')}</span><span><span class="pc-ep-title">${e.title}</span><span class="pc-ep-meta"><span class="lbl">C-Sherpa</span>${e.sherpa}</span></span><span class="pc-ep-dur">${e.dur}</span>${go}</button></li>`).join('');
+  pcList.innerHTML = pcData.map((e, i) => `<li><button type="button" class="pc-ep" data-i="${i}" data-kind="${e.special ? 'special' : 'main'}"><span class="pc-thumb"><img src="https://i.ytimg.com/vi/${e.yt}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></span><span><span class="pc-ep-title"><span class="pc-ep-n">#${e.n}</span> ${e.title}</span><span class="pc-ep-meta">${e.special ? `<span class="sp">${e.tag}</span>` : ''}<span class="lbl">C-Sherpa</span>${e.sherpa}</span></span><span class="pc-ep-dur">${e.dur}</span>${go}</button></li>`).join('');
   const rows = [...pcList.querySelectorAll('.pc-ep')];
   let cur = 0, live = false;
   const poster = (img, id) => { img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }; img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`; };

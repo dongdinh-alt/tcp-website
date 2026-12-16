@@ -320,7 +320,7 @@ window.TCP_SEARCH = [
 "sub": "Senior Advisor",
 "desc": "Sumeet là Giám đốc Toàn cầu Khối EV & Tăng trưởng tại Castrol – đơn vị kinh doanh dầu nhờn của BP – nơi Ông dẫn dắt chiến lược toàn cầu và các sáng kiến tăng trưởng trong lĩnh vực xe điện đang phát triển mạnh mẽ. Với hơn 20 năm kinh nghiệm lãnh đạo quốc tế, Sumeet đã xây dựng sự nghiệp trải dài qua nhiều lĩnh vực từ bán hàng, tiếp thị, chiến lược đến đổi mới kỹ thuật số, bao phủ các mô hình B2C, B2B và B2B2C. Hành trình của Ông gắn liền với các vai trò quan trọng ở cấp toàn cầu, khu vực, quốc gia cũng như khởi nghiệp, mang đến góc nhìn sâu sắc về các thị trường Châu Á – Thái Bình Dương, Ấn Độ và Trung Quốc.",
 "url": "c-sherpa.html?p=sumeet-wadhwa",
-"img": "",
+"img": "C-Sherpa/_web/sumeet-wadhwa.jpg",
 "ini": "SW",
 "kw": "c-sherpa chuyen gia Trước vị trí hiện tại, Ông từng giữ nhiều vai trò lãnh đạo cấp cao tại BP/Castrol, bao gồm Giám đốc Tiếp thị Kênh Toàn cầu, Tổng Giám đốc – Castrol Innoventures, và Giám đốc Tiếp thị – ASEAN. Những trải nghiệm này đã rèn luyện năng lực của Ông trong việc dẫn dắt tăng trưởng và thúc đẩy chuyển đổi tại các thị trường đa dạng, đầy cạnh tranh và biến động. Sumeet được biết đến là một nhà lãnh đạo chân thực và giàu nhiệt huyết, với năng lượng tích cực, tư duy khởi nghiệp và cam kết tạo nên sự khác biệt. Ông tin rằng việc xác lập mục tiêu rõ ràng, truyền cảm hứng và trao quyền để mỗi cá nhân phát huy tối đa tiềm năng chính là chìa khóa để kiến tạo giá trị bền vững cho doanh nghiệp, cộng đồng và xã hội."
 },
@@ -342,7 +342,7 @@ window.TCP_SEARCH = [
 "sub": "Country Manager · LUXASIA Viet Nam",
 "desc": "Ông Phong Dinh – là hình mẫu của một nhà lãnh đạo bản lĩnh, hội tụ tầm nhìn chiến lược sắc bén, sự chính trực vững vàng và khả năng kết nối con người đầy cảm hứng. Ông khéo léo dung hòa kinh nghiệm của thế hệ đi trước với sức sáng tạo bùng nổ của thế hệ trẻ, trao quyền để mỗi cá nhân bứt phá giới hạn và phát huy tối đa tiềm năng. Với triết lý “Thay đổi là hằng số duy nhất”, Ông biến đổi mới thành DNA của tổ chức, biến thách thức thành cơ hội và dẫn dắt doanh nghiệp tiến bước vững vàng trên hành trình chinh phục những đỉnh cao mới của ngành làm đẹp cao cấp.",
 "url": "c-sherpa.html?p=nguyen-ngoc-phong-dinh",
-"img": "",
+"img": "C-Sherpa/_web/nguyen-ngoc-phong-dinh.jpg",
 "ini": "ND",
 "kw": "c-sherpa chuyen gia Tại Talent Connect Plus, Ông Phong Dinh sẽ đảm nhận vai trò C-sherpa, người đồng hành tin cậy và nhà cố vấn chiến lược cho các nhà lãnh đạo tương lai. Với bề dày trải nghiệm và khả năng truyền cảm hứng mạnh mẽ, Ông sẽ dẫn dắt mentee vượt qua những “đỉnh núi” sự nghiệp, trang bị cho họ tư duy lãnh đạo linh hoạt, kỹ năng thích ứng nhạy bén và tinh thần đổi mới bền bỉ, để họ không chỉ thành công cho bản thân mà còn kiến tạo giá trị lâu dài cho tổ chức và cộng đồng."
 },
@@ -353,7 +353,7 @@ window.TCP_SEARCH = [
 "sub": "General Manager · Laboratoire SVR",
 "desc": "Ông Bảo Anh đã giành hơn 15 năm trải nghiệm qua hành trình đặc biệt: từ vận hành thương mại cho những tập đoàn hàng đầu thế giới trong lĩnh vực chăm sóc sức khỏe và làm đẹp, đến tiên phong phát triển thương mại điện tử tại các tập đoàn, giúp doanh nghiệp tăng trưởng, đổi mới và bứt phá quy mô.",
 "url": "c-sherpa.html?p=tran-bao-anh",
-"img": "",
+"img": "C-Sherpa/_web/tran-bao-anh.jpg",
 "ini": "TA",
 "kw": "c-sherpa chuyen gia Điều làm nên dấu ấn của Ông không chỉ là chiến lược sắc bén hay kinh nghiệm quản lý đa thị trường, mà là triết lý “lãnh đạo lấy con người làm trung tâm” – nơi mỗi thành viên trong đội ngũ đều được trao quyền, phát triển năng lực, và nuôi dưỡng khát vọng vươn xa. Với tư duy đổi mới, sự kiên định và khả năng biến tầm nhìn thành hành động, Ông đã dẫn dắt các tổ chức vượt qua những biến động thị trường phức tạp, đồng thời xây dựng văn hóa doanh nghiệp nơi mỗi thế mạnh cá nhân được tôn vinh và phát huy cùng các giá trị nhân văn Tại Talent Connect Plus, trong vai trò C-Sherpa, Ông không chỉ mang đến kinh nghiệm thực chiến mà còn là người đồng hành, khai mở tiềm năng và dẫn lối cho các nhà lãnh đạo tương lai."
 },
@@ -364,7 +364,7 @@ window.TCP_SEARCH = [
 "sub": "Chief Marketing Officer · Marico SEA",
 "desc": "Trong suốt gần hai thập kỷ, Phùng Thị Bích Ngọc đã tiên phong mở đường cho các thương hiệu và mô hình kinh doanh chinh phục thị trường ASEAN. Bà nổi bật ở khả năng “bắc cầu” giữa các thị trường – dung hòa sự am hiểu sâu sắc về văn hóa địa phương với tư duy quản trị toàn cầu.",
 "url": "c-sherpa.html?p=phung-thi-bich-ngoc",
-"img": "",
+"img": "C-Sherpa/_web/phung-thi-bich-ngoc.jpg",
 "ini": "PN",
 "kw": "c-sherpa chuyen gia Với sự kết hợp hài hòa giữa “Local Insight – Global Mindset”, Bà luôn thấu hiểu sâu sắc bản sắc địa phương, đồng thời đủ bản lĩnh và tầm nhìn để mở rộng ra thị trường toàn cầu. Không chỉ sở hữu năng lực hoạch định chiến lược toàn diện, Bà còn xuất sắc trong việc dẫn dắt đội ngũ đa văn hóa, truyền cảm hứng đổi mới và kiến tạo văn hóa tổ chức bền vững. Đồng hành cùng Talent Connect Plus với tầm nhìn nâng tầm thế hệ lãnh đạo trẻ Việt Nam – những con người dám mơ lớn, hành động quyết liệt và vươn xa trên sân chơi quốc tế. Trong vai trò C-Sherpa, Bà Ngọc tiếp tục sứ mệnh ấy với nền tảng kinh nghiệm phong phú, tư duy toàn cầu và niềm tin vững chắc vào sức mạnh của tri thức và con người."
 },
@@ -375,7 +375,7 @@ window.TCP_SEARCH = [
 "sub": "Former General Manager · L'Oréal Group",
 "desc": "Với hơn 28 năm kinh nghiệm điều hành cấp cao trong ngành làm đẹp và hàng tiêu dùng nhanh (FMCG), Bà Nguyễn Nhật Quỳnh là một CEO bản lĩnh và nhà lãnh đạo chuyển đổi chiến lược đã chứng minh năng lực tại cả thị trường Việt Nam và Quốc Tế. Hành trình lãnh đạo đa dạng của Bà trải dài từ các tập đoàn đa quốc gia, quỹ đầu tư tư nhân đến các doanh nghiệp khởi nghiệp – mang đến góc nhìn toàn diện về xây dựng quy mô, tái cấu trúc và thúc đẩy tăng trưởng bền vững.",
 "url": "c-sherpa.html?p=nguyen-nhat-quynh",
-"img": "",
+"img": "C-Sherpa/_web/nguyen-nhat-quynh.jpg",
 "ini": "NQ",
 "kw": "c-sherpa chuyen gia Bà Quỳnh được biết đến với triết lý lãnh đạo độc đáo “Poet and Peasant” – sự kết hợp hài hòa giữa tầm nhìn chiến lược táo bạo và sự lãnh đạo thấu cảm, thực tế. Với vai trò “Poet”, Bà kiến tạo chiến lược toàn cầu đột phá, trong vai “Peasant”, Bà dẫn dắt bằng sự thấu cảm, truyền lửa, minh bạch và định hướng rõ ràng – khơi dậy tối đa tiềm năng của đội ngũ. Dưới sự dẫn dắt của Bà, nhiều doanh nghiệp đã vươn lên vị trí dẫn đầu số 01 tại các thị trường cạnh tranh gay gắt, nhờ vào sự đổi mới sáng tạo, bản sắc văn hóa và hiệu suất vận hành xuất sắc. Mang danh “Người khai sáng để tỏa sáng” trong giới lãnh đạo và được yêu mến với tên gọi “Mrs. Queen Beauty”, Bà Quỳnh hiện không ngừng lan tỏa triết lý lãnh đạo của mình, đồng hành cùng các thương hiệu và nhà lãnh đạo tương lai chinh phục thị trường nội địa và vươn mình ra thế giới."
 },
@@ -386,7 +386,7 @@ window.TCP_SEARCH = [
 "sub": "Nhà sáng lập · ISL Education",
 "desc": "Được mệnh danh là “Nữ tướng công nghệ của Việt Nam,” Bà Quỳnh Anh sở hữu hơn 20 năm kinh nghiệm lãnh đạo trong các lĩnh vực chiến lược, đổi mới sáng tạo và truyền thông. Bà từng đảm nhiệm các vị trí trọng yếu như Giám đốc Quốc gia của Viber Việt Nam, Tổng Giám đốc Điều hành Tập đoàn Yeah1 và Chủ tịch Yeah1 Edigital – nơi Bà dẫn dắt các sáng kiến chuyển đổi số cho một trong những tập đoàn công nghệ truyền thông hàng đầu Việt Nam.",
 "url": "c-sherpa.html?p=nguyen-dang-quynh-anh",
-"img": "",
+"img": "C-Sherpa/_web/nguyen-dang-quynh-anh.jpg",
 "ini": "NA",
 "kw": "c-sherpa chuyen gia Hiện đang theo đuổi chương trình Tiến sĩ chuyên ngành Trí tuệ Nhân tạo Tạo sinh (Generative AI) ứng dụng trong đổi mới kinh doanh, Bà Quỳnh Anh kết hợp chặt chẽ giữa kinh nghiệm thực tiễn và nền tảng học thuật nhằm dẫn dắt sự đổi mới trong các ngành công nghiệp. Tầm nhìn của Bà là kiến tạo những mô hình giao thoa giữa công nghệ, giáo dục và chăm sóc sức khỏe – tạo động lực phát triển cho doanh nghiệp và đóng góp tích cực vào tương lai đổi mới của Việt Nam."
 },
@@ -419,7 +419,7 @@ window.TCP_SEARCH = [
 "sub": "Group New Installation Sales Director · Jardine Schindler Vietnam",
 "desc": "Với xuất phát điểm là một kỹ Sư, chuyển mình thành chiến binh sales, Vũ Tạ từng giữ vai trò Tổng Giám đốc Schindler Việt Nam – nơi Ông điều hành toàn diện một hệ thống phức hợp của tập đoàn đa quốc gia trong lĩnh vực kỹ thuật và dịch vụ đô thị. Từ chuyển đổi công nghệ, tái thiết quy trình đến phát triển nguồn nhân lực tuyến đầu, Ông biến vận hành trở thành đòn bẩy chiến lược giúp doanh nghiệp tăng trưởng bền vững. Với tư duy hệ thống, phong thái điềm tĩnh và khả năng ra quyết định sắc sảo, Ông là hình mẫu của một “growth strategist” – người không chỉ vận hành hiệu quả mà còn kiến tạo năng lực tổ chức để mở rộng, chuyển mình và đi xa.",
 "url": "c-sherpa.html?p=ta-huy-vu",
-"img": "",
+"img": "C-Sherpa/_web/ta-huy-vu.jpg",
 "ini": "TV",
 "kw": "c-sherpa chuyen gia Trong vai trò C‑Sherpa tại TCP, Ông mentoring với góc nhìn thực tế, thẳng thắn và tập trung vào hành động, giúp người học đối diện đúng vấn đề, lựa chọn đúng hướng đi và làm chủ vai trò lãnh đạo điều hành."
 },
@@ -430,7 +430,7 @@ window.TCP_SEARCH = [
 "sub": "Tổng Giám đốc · Puratos Grand-Place Indochina",
 "desc": "Gần hai thập kỷ gắn bó với thương trường, bà Phạm Nhã Uyên là hình mẫu nữ lãnh đạo chuyển đổi sắc bén với bề dày dẫn dắt tại các tập đoàn từ Coca-Cola, Provence Consumer Product, đến các dự án công nghệ Web3/Blockchain, và hiện là Tổng Giám đốc Puratos Grand-Place Indochina. Hành trình sự nghiệp của bà nổi bật bởi tinh thần \"Growth Hacker\" – không ngại bước ra khỏi vùng an toàn để khai phá những ngành hàng hoàn toàn mới từ FMCG, chăm sóc cá nhân đến công nghệ và nguyên liệu thực phẩm bền vững.",
 "url": "c-sherpa.html?p=pham-nha-uyen",
-"img": "",
+"img": "C-Sherpa/_web/pham-nha-uyen.jpg",
 "ini": "PU",
 "kw": "c-sherpa chuyen gia Bà Uyên theo đuổi triết lý nhất quán: \"Ở lại đủ lâu, rời đi đúng lúc\" – ở lại khi còn học được và tạo ra giá trị, chỉ bước tiếp khi đã đi đến tận cùng bài toán. Bà kết hợp hài hòa giữa tư duy tiếp thị sắc sảo, khả năng phân tích dữ liệu chuyên sâu và phong cách quản trị lấy con người làm trọng tâm, nuôi dưỡng nội lực để đội ngũ bứt phá giới hạn. Trong vai trò C-Sherpa tại Talent Connect Plus, bà là người đồng hành sâu sắc, giúp các nhà lãnh đạo trẻ vượt qua những hoài nghi bản thân, kiên định tích lũy nội lực đường dài và làm chủ nghệ thuật thích ứng trong kỷ nguyên chuyển đổi số."
 },
@@ -441,7 +441,7 @@ window.TCP_SEARCH = [
 "sub": "Tổng giám đốc · BioMar Việt Úc",
 "desc": "Với hơn 20 năm thực chiến điều hành thương mại và chuỗi cung ứng, ông Dương Anh Tú đã kinh qua các vị trí lãnh đạo trọng yếu tại các các tập đoàn đa quốc gia và doanh nghiệp lớn như Cargill, Olam Global Agri, Unilever và hiện là Tổng Giám đốc BioMar Việt Úc. Từ một nhân viên bán hàng tuyến đầu đến người đứng đầu tập đoàn sản xuất nông nghiệp công nghệ cao, ông là minh chứng rõ nét cho năng lực bứt phá quy mô và quản trị vận hành phức hợp.",
 "url": "c-sherpa.html?p=duong-anh-tu",
-"img": "",
+"img": "C-Sherpa/_web/duong-anh-tu.jpg",
 "ini": "DT",
 "kw": "c-sherpa chuyen gia Dấu ấn lãnh đạo của ông Tú gắn liền với triết lý thực chiến: \"Nói bằng kết quả và hành động quyết liệt\". Ông không để lý thuyết giam mình trong phòng họp mà luôn trực tiếp lao vào thị trường, mổ xẻ từng điểm nghẽn của chuỗi giá trị và giải quyết bài toán bằng sự chính trực, bền bỉ và tinh thần kỷ luật cao độ. Tại Talent Connect Plus, trong vai trò C-Sherpa, ông mang đến cho mentee những bài học thực chiến xương máu từ tuyến đầu lên phòng điều hành, rèn luyện tư duy thực tế và bản lĩnh \"dám dấn thân – dám chịu trách nhiệm\"."
 },
@@ -452,7 +452,7 @@ window.TCP_SEARCH = [
 "sub": "Tổng Giám đốc · DKSH Việt Nam",
 "desc": "Trong hệ giá trị lãnh đạo của Talent Connect Plus, C-Sherpa không chỉ là người dẫn dắt mà là người đồng hành - người đã thật sự đi qua những cung đường thử thách, để có thể chỉ lối cho thế hệ kế tiếp. Và ông Kim Lê Huy - Tổng Giám đốc kiêm Phó Chủ tịch ngành hàng Tiêu dùng tại DKSH Việt Nam, chính là hình mẫu tiêu biểu cho tinh thần đó.",
 "url": "c-sherpa.html?p=kim-le-huy",
-"img": "",
+"img": "C-Sherpa/_web/kim-le-huy.jpg",
 "ini": "KH",
 "kw": "c-sherpa chuyen gia Với ông, lãnh đạo không bắt đầu từ việc biết nhiều, mà từ khả năng chuyển hóa tri thức thành hành động hiệu quả. Ông chọn tiến lên thay vì ngập ngừng bởi “không có đúng hay sai, chỉ có làm hay không làm và với động cơ nào”. Tư duy thực tế, tốc độ ra quyết định và năng lượng tích cực là những dấu ấn xuyên suốt trong phong cách lãnh đạo của ông. Từ những năm tháng đầu sự nghiệp đến khi đảm nhận “ghế nóng” DKSH Việt Nam, ông Huy vẫn giữ cho mình sự kiên định, kỷ luật và tinh thần “can do” không đổi. Ông tin rằng may mắn chỉ đến với người sẵn sàng nỗ lực; và phát triển tổ chức không chỉ là nâng cao kỹ năng, mà là trao quyền, nuôi dưỡng và khơi dậy tiềm năng con người. Đồng hành cùng Talent Connect Plus với vai trò C-Sherpa, ông trang bị cho thế hệ lãnh đạo kế cận tư duy vận hành quy mô lớn, kỹ năng ra quyết định dưới áp lực cao và nguồn năng lượng tích cực để vượt qua mọi biến động thị trường."
 },
@@ -463,7 +463,7 @@ window.TCP_SEARCH = [
 "sub": "Tổng Giám đốc · Deutsche Bank Việt Nam",
 "desc": "Gần 30 năm gắn bó với ngành tài chính – ngân hàng quốc tế, ông Huỳnh Bửu Quang là một trong những nhà lãnh đạo tài chính kỳ cựu ở Việt Nam. Sự nghiệp của ông trải dài qua nhiều trung tâm tài chính lớn như Anh, Hồng Kông, Singapore, Indonesia và Việt Nam, từng giữ các cương vị trọng yếu tại HSBC, Tổng Giám đốc MSB và hiện là Tổng Giám đốc Deutsche Bank Việt Nam.",
 "url": "c-sherpa.html?p=huynh-buu-quang",
-"img": "",
+"img": "C-Sherpa/_web/huynh-buu-quang.jpg",
 "ini": "HQ",
 "kw": "c-sherpa chuyen gia Hành trình của ông Quang không đi qua những bước ngoặt gây cấn mà được tạo nên bằng sự kiên định và chữ \"Tín\" tuyệt đối: \"Không có đường tắt cho một sự nghiệp lớn\". Phong thái lãnh đạo của ông là sự kết hợp chuẩn mực giữa tư duy quản trị rủi ro tinh tế, sự điềm tĩnh trước khủng hoảng kinh tế và khả năng chuẩn hóa hệ thống quản trị theo chuẩn mực quốc tế khắt khe. Tại Talent Connect Plus, trong vai trò C-Sherpa, ông đồng hành cùng các nhà quản trị tương lai với góc nhìn tài chính vĩ mô sắc bén, định hướng tư duy chiến lược dài hạn và truyền thụ bản lĩnh vững vàng của một thuyền trưởng ngân hàng lão luyện."
 },
@@ -474,7 +474,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Giám đốc điều hành · The Purpose Group",
 "desc": "Với bà Nguyễn Thanh Giang - Sáng lập & Giám đốc điều hành của The Purpose Group, sáng tạo chưa bao giờ là một khái niệm bay bổng, mà là một năng lực có thể tạo ra tăng trưởng.",
 "url": "c-sherpa.html?p=nguyen-thanh-giang",
-"img": "",
+"img": "C-Sherpa/_web/nguyen-thanh-giang.jpg",
 "ini": "NG",
 "kw": "c-sherpa chuyen gia Một ý tưởng sáng tạo chỉ có giá trị khi đến từ insight sắc lẹm, thẩm mỹ tinh tế và sức tác động lên thị trường. Để đạt được, sáng tạo không thể bị bó hẹp trong quảng cáo, mà phải được tôi luyện qua nhiều “chất liệu” từ kiến trúc, ẩm thực đến thời trang, trải nghiệm văn hóa… Càng dấn thân vào những địa hạt mới đó, bà càng đặt ra những tiêu chuẩn khắc nghiệt hơn, và không chấp nhận sự dễ dãi vì đó là thứ giết chết bản sắc nhanh nhất. Phong cách của bà Giang vì thế rất rõ: thực tế đến lạnh lùng, nhưng đủ tham vọng để biến sáng tạo thành đòn bẩy tăng trưởng, và nâng chuẩn cho sáng tạo Việt. Trong vai trò C-Sherpa tại Talent Connect Plus, bà là người cố vấn sắc sảo, truyền cảm hứng giúp thế hệ lãnh đạo trẻ mài giũa tư duy phản biện, nâng chuẩn sáng tạo và biến bản sắc văn hóa Việt thành lợi thế cạnh tranh đương đại."
 },
@@ -485,7 +485,7 @@ window.TCP_SEARCH = [
 "sub": "Tổng Quản lý · IHG",
 "desc": "Sở hữu hơn 30 năm kinh nghiệm điều hành dịch vụ khách sạn nghỉ dưỡng cao cấp khắp Châu Úc và Đông Nam Á, ông Justin Malcolm đã dẫn dắt nhiều khách sạn biểu tượng của các tập đoàn khách sạn lớn nhất thế giới, hiện là Tổng Quản lý voco Scenia Bay Nha Trang thuộc Tập đoàn IHG. Hành trình từ chàng trai 18 tuổi làm công việc dọn phòng ca đêm đến vị trí Tổng Quản lý quốc tế là câu chuyện truyền cảm hứng sâu sắc về sự kiên định và tinh thần vượt khó.",
 "url": "c-sherpa.html?p=justin-malcolm",
-"img": "",
+"img": "C-Sherpa/_web/justin-malcolm.jpg",
 "ini": "JM",
 "kw": "c-sherpa chuyen gia Triết lý của ông được tôi luyện qua hàng trăm bài kiểm tra khủng hoảng: \"Lãnh đạo không có ngày nghỉ\". Phong cách của ông quyết đoán nhưng không áp đặt, quản trị bằng dữ liệu và quy trình chuẩn mực nhưng luôn đặt con người ở trung tâm. Ông tin rằng một doanh nghiệp dịch vụ bền vững chỉ được tạo nên khi từng nhân sự tuyến đầu cảm thấy mình được nhìn thấy, được lắng nghe và được trao quyền phát triển. Tại Talent Connect Plus, trong vai trò C-Sherpa, ông mang đến chuẩn mực quản trị vận hành quốc tế, giúp mentee làm chủ nghệ thuật xử lý khủng hoảng và năng lực lãnh đạo bằng sự thấu cảm chân thành."
 },
@@ -496,7 +496,7 @@ window.TCP_SEARCH = [
 "sub": "Nguyên Tổng Giám đốc · Công ty Cổ phần Sữa Quốc tế IDP",
 "desc": "Là nữ tướng điều hành xuất sắc với bề dày kinh nghiệm trong lĩnh vực đầu tư tài chính và tái cấu trúc doanh nghiệp, bà Đặng Phạm Minh Loan là người đứng sau cú lội ngược dòng ngoạn mục của IDP (sữa Kun, Ba Vì...), đưa doanh nghiệp từ bờ vực khó khăn trở thành hiện tượng tăng trưởng thần tốc với định giá hàng trăm triệu USD.",
 "url": "c-sherpa.html?p=loan-dang",
-"img": "",
+"img": "C-Sherpa/_web/loan-dang.jpg",
 "ini": "LĐ",
 "kw": "c-sherpa chuyen gia Triết lý lãnh đạo của bà Loan bắt đầu từ nguyên lý nhân - quả sâu sắc: \"Doanh thu và lợi nhuận chỉ là quả. Muốn có quả ngọt, người lãnh đạo phải kiên trì tạo nhân bằng giá trị thực sự cho khách hàng, đội ngũ và xã hội\". Bà kết hợp tư duy tài chính sắc bén của một nhà đầu tư quỹ với sự thấu hiểu tâm lý người tiêu dùng và tinh thần hành động kiên quyết, bảo vệ đến cùng những giá trị cốt lõi. Đồng hành cùng Talent Connect Plus với vai trò C-Sherpa, bà mang đến những bài học đắt giá về tái cấu trúc tổ chức, giải phóng điểm nghẽn doanh nghiệp và xây dựng chiến lược tăng trưởng dựa trên giá trị nhân văn bền vững."
 },
@@ -507,7 +507,7 @@ window.TCP_SEARCH = [
 "sub": "Đối tác Điều hành · Mars Solution",
 "desc": "Ông Phùng Thanh Sơn sở hữu hơn 25 năm kinh nghiệm quản trị chiến lược và xây dựng thương hiệu. Hiện tại, ông là Đối tác Điều hành tại Mars Solution, chuyên tư vấn chuyển đổi tổ chức và chiến lược thương mại.",
 "url": "c-sherpa.html?p=phung-thanh-son",
-"img": "",
+"img": "C-Sherpa/_web/phung-thanh-son.jpg",
 "ini": "PS",
 "kw": "c-sherpa chuyen gia Ông Sơn chứng minh một quy luật đặc biệt trên thương trường: \"Sức mạnh của nhà lãnh đạo hướng nội\". Thay vì sự hoạt ngôn ồn ào, ông biến sự tĩnh tại, năng lực lắng nghe sâu và triết lý \"Quý hồ tinh, bất quý hồ đa\" thành lợi thế cạnh tranh độc bản. Hành trình của ông là minh chứng sống động rằng bạn không cần phải cố trở thành một ai khác, mà hãy trở thành phiên bản sâu sắc nhất của chính mình. Tại Talent Connect Plus, trong vai trò C-Sherpa, ông giúp các nhà quản trị nhận diện và đánh thức sức mạnh tiềm ẩn, làm chủ nghệ thuật quan sát chiến lược và khả năng kinh doanh bền vững."
 },
@@ -518,7 +518,7 @@ window.TCP_SEARCH = [
 "sub": "Nhà sáng lập · X-Men",
 "desc": "Doanh nhân kỳ cựu Phan Quốc Công là một trong những tên tuổi huyền thoại của thương trường Việt Nam. Ông là người sáng lập ICP, làm nên lịch sử với thương hiệu X-Men, dẫn dắt thương vụ M&A trăm triệu USD với Marico, đồng thời là nhà đầu tư chiến lược vào các doanh nghiệp công nghệ cao, AI và công nghệ sinh học.",
 "url": "c-sherpa.html?p=phan-quoc-cong",
-"img": "",
+"img": "C-Sherpa/_web/phan-quoc-cong.jpg",
 "ini": "PC",
 "kw": "c-sherpa chuyen gia Hơn ba thập niên trên thương trường, ông Công vẫn giữ vững tinh thần: \"Xây những thứ lớn hơn chính mình\" và luôn ngồi ở tâm thế của một người học trò. Ông quan niệm kinh doanh không bắt đầu từ việc muốn bán cái gì, mà bắt đầu từ việc tìm ra một bài toán đủ lớn và đáng giá để giải quyết cho thị trường và xã hội. Trong vai trò C-Sherpa tại Talent Connect Plus, ông là người truyền lửa tư duy làm chủ quy mô lớn, khai phóng tầm nhìn M&A và cố vấn xây dựng doanh nghiệp trường tồn cho thế hệ nhà sáng lập kế tiếp."
 },
@@ -529,7 +529,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Điều hành · ABA Cooltrans",
 "desc": "Ông Lương Quang Thi - Sáng lập & Điều hành của ABA Cooltrans, không bắt đầu hành trình khởi nghiệp bằng một ngành nghề “thời thượng”. Ông chọn logistics lạnh – một lĩnh vực mà thời điểm đó, nhiều doanh nghiệp thậm chí còn chưa tin là cần thiết.",
 "url": "c-sherpa.html?p=luong-quang-thi",
-"img": "",
+"img": "C-Sherpa/_web/luong-quang-thi.jpg",
 "ini": "LT",
 "kw": "c-sherpa chuyen gia Thị trường đông đúc những “tay chơi” quốc tế sừng sỏ, khách hàng chưa sẵn sàng và khái niệm “đúng giờ” vẫn bị xem như… điều xa xỉ. Ấy vậy thay vì tìm con đường dễ hơn, ông chọn ở lại với bài toán khó: THAY ĐỔI NHẬN THỨC THỊ TRƯỜNG. Những chuyến xe lạnh đầu tiên, khách hàng đầu tiên và hàng ngàn cuộc gặp gỡ, trò chuyện để thay đổi thuyết phục từng khách hàng. 18 năm sau, hành trình đó trở thành một hệ thống logistics lạnh phủ khắp Việt Nam. Đó không phải là con đường dễ. Nhưng đó là con đường đúng. Tại Talent Connect Plus, C-Sherpa Lương Quang Thi là điểm tựa truyền thụ bản lĩnh kiên định cho các nhà lãnh đạo trẻ: dám đương đầu với những bài toán chưa có tiền lệ, giữ vững đạo đức kinh doanh và quản trị hệ sinh thái bằng lòng chính trực."
 },
@@ -540,7 +540,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Chủ tịch · Quỹ Sống",
 "desc": "Bà Jang Kều là nhà hoạt động xã hội và doanh nhân truyền cảm hứng sâu rộng, người sáng lập và Chủ tịch Quỹ Sống với các dự án biểu tượng như \"Nhà Chống Lũ\" và \"Hạnh Phúc Xanh\".",
 "url": "c-sherpa.html?p=jang-keu",
-"img": "",
+"img": "C-Sherpa/_web/jang-keu.jpg",
 "ini": "JK",
 "kw": "c-sherpa chuyen gia Bà xây dựng tổ chức trên triết lý \"Đồng kiến tạo\": người dân và cộng đồng cùng tham gia giải quyết vấn đề của chính mình. Phong cách lãnh đạo của bà là sự cân bằng tuyệt vời giữa lòng trắc ẩn ấm áp và kỷ luật minh bạch thép: \"Khóc vẫn khóc, nhưng nguyên tắc phải giữ\". Bởi bà tin rằng chỉ có sự chuẩn mực và liêm chính mới giúp một tổ chức đi đường dài. Trong vai trò C-Sherpa tại Talent Connect Plus, bà đồng hành giúp các nhà lãnh đạo xây dựng tư duy quản trị tác động xã hội (ESG thực chất), thấu hiểu sức mạnh của sự chính trực và nghệ thuật kết nối nguồn lực cộng đồng."
 },
@@ -551,7 +551,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng sáng lập · AIVN & Repair",
 "desc": "Ba mươi năm trước, khi làn sóng vào Thành phố Hồ Chí Minh lập nghiệp bùng nổ, bà Nguyễn Thị Mỹ Hương đã chọn ở lại Đà Nẵng. Không phải vì thiếu cơ hội, mà vì một câu hỏi trăn trở: \"Mọi người đi hết, thì ai ở lại?\"",
 "url": "c-sherpa.html?p=nguyen-thi-my-huong",
-"img": "",
+"img": "C-Sherpa/_web/nguyen-thi-my-huong.jpg",
 "ini": "NH",
 "kw": "c-sherpa chuyen gia Từ quyết định định mệnh ấy, một hành trình \"chuyển hóa sứ mệnh\" bền bỉ được bắt đầu. Trong giáo dục, bà luôn lấy người học làm trung tâm, kết nối mạng lưới chuyên gia ngành để nâng cao năng lực thực chiến cho sinh viên. Trong kinh doanh, bà chọn bài toán xử lý rác thải hữu cơ tại nguồn, chấp nhận thách thức thay đổi thói quen người dùng để tạo ra giá trị kinh tế tuần hoàn. Dù ở vị trí nhà quản lý giáo dục hay doanh nhân, cách tiếp cận của bà luôn nhất quán: Xác định đúng nỗi đau của hệ sinh thái và kiên trì tối ưu hóa giải pháp. Chính sự chân thành, sự sắc bén và tinh thần dấn thân không ngừng nghỉ đã chuyển hóa mọi sứ mệnh bà theo đuổi thành những tác động thực chứng. Tại Talent Connect Plus, C-Sherpa Mỹ Hương là tấm gương về tinh thần phụng sự bền bỉ, giúp mentee gắn kết tư duy học thuật với thực tiễn thương trường và nuôi dưỡng trách nhiệm xã hội sâu sắc."
 },
@@ -562,7 +562,7 @@ window.TCP_SEARCH = [
 "sub": "Regional Director · Insider",
 "desc": "\"Người Việt hoàn toàn có thể chinh phục ‘ghế nóng’ trên thị trường quốc tế” là lời khẳng định chắc nịch của ông Jack Nguyễn - Regional Director SEA & Greater China Region tại Insider.",
 "url": "c-sherpa.html?p=jack-nguyen",
-"img": "",
+"img": "C-Sherpa/_web/jack-nguyen.jpg",
 "ini": "JN",
 "kw": "c-sherpa chuyen gia Hành trình của ông là minh chứng sống động cho việc người Việt dẫn dắt doanh nghiệp công nghệ B2B vươn ra biển lớn. Đó không phải là câu chuyện may mắn mà là kết quả của sự mài giũa liên tục và một niềm tin bền bỉ vào nội lực người Việt. Ông tin rằng người Việt sở hữu bộ \"gen trội\" để tạo dấu ấn trên bản đồ công nghệ khu vực: giải quyết vấn đề nhanh, tư duy công nghệ nhạy bén, tinh thần thép và khả năng ứng biến linh hoạt. Rào cản lớn nhất chưa bao giờ là năng lực, mà là ngôn ngữ có đủ sắc và tầm nhìn có đủ lớn để bước ra khỏi vùng an toàn, gia nhập cuộc chơi toàn cầu hay không. Trong vai trò C-Sherpa tại Talent Connect Plus, ông Jack Nguyễn là người cố vấn chiến lược trang bị cho các nhà quản trị trẻ tư duy \"Go Global\", phá bỏ rào cản tự ti và tự tin xây dựng năng lực cạnh tranh chuẩn quốc tế."
 },
@@ -573,7 +573,7 @@ window.TCP_SEARCH = [
 "sub": "Nguyên Giám đốc Quốc gia · Crimson Education Vietnam",
 "desc": "Ai lần đầu gặp bà Tran Mai Phuong - Nguyên Giám đốc Quốc gia Crimson Education Việt Nam, cũng nhận ra ngay: Bà rất nhanh. Bà nhanh trong cách nghĩ, hỏi, học và đặc biệt là khi ra quyết định. Tốc độ đó không phải là sự vội vàng, hấp tấp mà là khả năng được mài giũa qua hơn 8 năm dẫn dắt Crimson Education Việt Nam từ những ngày đầu thử nghiệm đến tăng trưởng thần tốc.",
 "url": "c-sherpa.html?p=tran-mai-phuong",
-"img": "",
+"img": "C-Sherpa/_web/tran-mai-phuong.jpg",
 "ini": "TP",
 "kw": "c-sherpa chuyen gia Ít ai biết rằng khi nhận vai trò điều hành Crimson Education, bà không có tất cả câu trả lời. Nhưng chị có nguyên tắc KHÔNG BAO GIỜ NÓI KHÔNG BAO GIỜ và luôn nhất quán trong cách tiếp cận “bắt đầu bằng dữ liệu - kết thúc bằng giải pháp tốt”. Nhờ vậy, khi bước vào vai trò lãnh đạo, bà tự tin hơn khi tự tìm đường hướng trong thế giới Fast Growing Startup không có bản chỉ dẫn và hiểu mình cần thay đổi điều gì để tổ chức phát triển nhanh, bền. Tại Talent Connect Plus, C-Sherpa Trần Mai Phương đồng hành cùng mentee làm chủ tốc độ thích ứng trong môi trường khởi nghiệp tăng trưởng nhanh, giải phóng tiềm năng cá nhân và tự tin điều hướng tổ chức khi không có bản đồ định sẵn."
 },
@@ -584,7 +584,7 @@ window.TCP_SEARCH = [
 "sub": "Giám đốc Quốc gia · MMA Việt Nam, Myanmar & Campuchia",
 "desc": "Ai ngờ rằng người đứng sau một mạng lưới kết nối quyền lực của giới Marketing hôm nay lại từng là cô bé lớp 3… sợ cầm phấn bước lên bảng?",
 "url": "c-sherpa.html?p=phan-bich-tam",
-"img": "",
+"img": "C-Sherpa/_web/phan-bich-tam.jpg",
 "ini": "PT",
 "kw": "c-sherpa chuyen gia Đó là hành trình “lột xác” đầy thú vị mà chúng tôi bóc tách được khi ngồi lại cùng bà Phan Bích Tâm - Giám Đốc Quốc Gia Việt Nam, Myanmar & Campuchia tại MMA Global. Tự nhận mình là một lãnh đạo hướng nội, bà Tâm chọn vị trí đứng sau sân khấu để biến nơi đó thành đòn bẩy kích hoạt kết nối và khuếch đại giá trị cho toàn ngành. Tinh thần của bà được gói trọn trong tuyên ngôn: \"Tôi không sợ sai, không sợ học cái mới, và không sợ bất kỳ rào cản nào\". Đồng hành cùng Talent Connect Plus với vai trò C-Sherpa, bà mang đến nghệ thuật xây dựng mạng lưới quan hệ chiến lược (Strategic Networking), tư duy dẫn dắt sự thay đổi và năng lực định hình xu thế cho các nhà lãnh đạo tiếp thị tương lai."
 },
@@ -595,7 +595,7 @@ window.TCP_SEARCH = [
 "sub": "Giám đốc điều hành · Chợ Tốt",
 "desc": "Từ một kỹ sư hóa dầu bước sang công nghệ, từng làm việc tại Google trước khi trở thành CEO dẫn dắt Chợ Tốt và sàn thương mại điện tử Mudah.my (Malaysia), ông Nguyễn Trọng Tấn là hình mẫu của một nhà lãnh đạo công nghệ dấn thân, luôn chủ động đặt mình vào các bài toán khó để bứt phá giới hạn.",
 "url": "c-sherpa.html?p=nguyen-trong-tan",
-"img": "",
+"img": "C-Sherpa/_web/nguyen-trong-tan.jpg",
 "ini": "NT",
 "kw": "c-sherpa chuyen gia Phong cách điều hành của ông Tấn đậm chất đổi mới: xem sếp là bệ phóng hỗ trợ thay vì người giám sát, vận dụng dữ liệu như ngôn ngữ quản trị tối cao và đặt người dùng làm gốc rễ. Ông kiên trì xây dựng văn hóa tâm lý an toàn để đội ngũ dám nói thật, dám thử - sai - học nhanh, phát triển nhân tài bằng bản lĩnh thay vì nỗi sợ hãi. Tại Talent Connect Plus, trong vai trò C-Sherpa, ông giúp các nhà quản lý công nghệ rèn luyện tư duy thực chứng bằng dữ liệu, văn hóa trao quyền đổi mới và nghệ thuật dẫn dắt đội ngũ đa quốc gia."
 },
@@ -606,7 +606,7 @@ window.TCP_SEARCH = [
 "sub": "Giám đốc điều hành · Ogilvy Việt Nam",
 "desc": "Bà Nguyễn Trà My, nữ Giám đốc Điều hành người Việt đầu tiên và trẻ tuổi trong Big 4 Ad Agency tại Việt Nam, đã chứng minh rằng: Sự kiên định, tinh thần cầu tiến và lòng tin vào nghề có thể đưa bạn đi xa hơn mọi giới hạn.",
 "url": "c-sherpa.html?p=nguyen-tra-my",
-"img": "",
+"img": "C-Sherpa/_web/nguyen-tra-my.jpg",
 "ini": "NM",
 "kw": "c-sherpa chuyen gia Với hơn 15 năm bền bỉ cống hiến tại Ogilvy Việt Nam, C-Sherpa Trà My đại diện cho thế hệ thủ lĩnh không chỉ sở hữu kinh nghiệm dày dặn mà còn mang trong mình năng lượng trẻ và khả năng nắm bắt xu hướng nhanh nhạy. Chị am hiểu sâu sắc thị trường và văn hóa Việt Nam, có khả năng kết nối tài năng trẻ, biến văn hóa thành giá trị đương đại trong từng chiến dịch. Tất cả nỗ lực đều hướng tới mục tiêu lớn hơn là chứng minh người Việt hoàn toàn có thể làm chủ lĩnh vực sáng tạo. Và chị tin tưởng rằng một ngày nào đó, các buổi đấu thầu (pitching) sẽ là 100% tiếng Việt thuần túy. Trong vai trò C-Sherpa tại Talent Connect Plus, bà là người truyền lửa nhiệt huyết, đồng hành cùng mentee mài giũa bản lĩnh kiên định với nghề, khai phóng năng lực sáng tạo và dẫn dắt đội ngũ bằng sự thấu cảm văn hóa."
 },
@@ -628,7 +628,7 @@ window.TCP_SEARCH = [
 "sub": "Giám đốc Điều hành · The A List",
 "desc": "“Tuổi trẻ không phải lợi thế hay bất lợi. Quan trọng là bạn dám bước và bước tới cùng.” Câu nói ấy là tuyên ngôn cho hành trình lãnh đạo của ông Phạm Hoàng Long (Lucas Pham) - Giám đốc Điều hành The A List.",
 "url": "c-sherpa.html?p=pham-hoang-long",
-"img": "",
+"img": "C-Sherpa/_web/pham-hoang-long.jpg",
 "ini": "PL",
 "kw": "c-sherpa chuyen gia Không chọn phát triển sự nghiệp theo chiều dọc, ông chọn đi theo chiều rộng. Ví von bản thân giống với “tắc kè hoa”, ông linh hoạt sắm cho mình nhiều vai từ Designer, Planner đến Managing Director hay Group Marketing Communications Director và nay là Giám đốc Điều hành. Tự ví mình như một chú \"tắc kè hoa\", ông Long linh hoạt thích ứng qua từng giai đoạn để học ngôn ngữ của từng ngành nghề và từng con người. Với ông: \"Tuổi trẻ không phải là rào cản, quan trọng là dám bước và dám bước tới cùng\". Khả năng thấu cảm con người kết hợp tư duy thương mại sắc sảo chính là bệ phóng cho những cú bứt phá của ông. Trong vai trò C-Sherpa tại Talent Connect Plus, ông mang đến góc nhìn mới mẻ, thực chiến, truyền lửa tự tin cho thế hệ quản lý trẻ khai phá tư duy linh hoạt và làm chủ các bước chuyển sự nghiệp bứt phá."
 },
@@ -639,7 +639,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng sáng lập & Tổng Giám đốc · Magenest",
 "desc": "Hành trình 11 năm từ một sinh viên thực tập Đại học Bách Khoa Hà Nội trở thành Đồng sáng lập và Tổng Giám đốc Magenest của ông Phạm Quang Hậu là câu chuyện truyền cảm hứng mạnh mẽ về tinh thần phụng sự và năng lực tạo giá trị vượt trội để trở thành \"cổ đông trụ cột\".",
 "url": "c-sherpa.html?p=pham-quang-hau",
-"img": "",
+"img": "C-Sherpa/_web/pham-quang-hau.jpg",
 "ini": "PH",
 "kw": "c-sherpa chuyen gia Công thức thành công của ông Hậu dựa trên sự kiên định bền bỉ: trung thành đồng hành cùng startup qua các nốt trầm, tinh thần sẵn sàng \"nhúng tay\" xử lý mọi sự cố phức tạp nhất và không ngừng mở rộng vùng năng lực. Ông tin rằng: \"Người tạo ra giá trị đủ lâu sẽ dần trở thành người không thể thay thế trong bất kỳ tổ chức nào\". Tại Talent Connect Plus, C-Sherpa Phạm Quang Hậu là người đồng hành lý tưởng cho các bạn trẻ và nhà quản lý startup: rèn luyện tính kiên định đường dài, tư duy nhận trách nhiệm và chiến lược xây dựng vị thế vững chắc trong doanh nghiệp."
 },
@@ -650,7 +650,7 @@ window.TCP_SEARCH = [
 "sub": "Tổng giám đốc · CITIGYM",
 "desc": "Gia nhập ngành thể hình & phong cách sống từ những ngày đầu sơ khai, ông Huỳnh Quang Huy đã đi qua hành trình hơn một thập kỷ, từ một nhân viên lễ tân bán thời gian đến Tổng Giám đốc dẫn dắt chuỗi trung tâm thể hình cao cấp CITIGYM với hàng ngàn nhân sự và hàng trăm ngàn hội viên.",
 "url": "c-sherpa.html?p=huynh-quang-huy",
-"img": "",
+"img": "C-Sherpa/_web/huynh-quang-huy.jpg",
 "ini": "HH",
 "kw": "c-sherpa chuyen gia Triết lý đưa ông Huy bứt phá lên vị trí đứng đầu là nguyên tắc: \"Việc gì khó, không ai làm, tôi sẽ làm trước\". Ông không ngừng chuẩn bị năng lực cho vai trò lớn hơn từ trước khi chức danh xuất hiện, nhẫn nại dấn thân vào những điểm nóng vận hành để tháo gỡ từng nút thắt và chuẩn hóa chất lượng dịch vụ theo tiêu chuẩn khắt khe nhất. Đồng hành cùng Talent Connect Plus trong vai trò C-Sherpa, ông truyền cảm hứng về tinh thần chiến binh tuyến đầu, kỹ năng quản trị vận hành đa nhiệm và bản lĩnh vươn lên đỉnh cao bằng năng lực thực chiến không thỏa hiệp."
 },
@@ -661,7 +661,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Điều hành · Nutrinest",
 "desc": "Sự phát triển cá nhân phải đi trước sự phát triển của công ty. Bởi theo ông Lê Danh Hoàng - Sáng lập & Điều hành Nutrinest, năng lực của nhà lãnh đạo chính là “cái trần” của doanh nghiệp. Nếu cá nhân không phát triển nhanh hơn tốc độ của bộ máy, chính bạn sẽ trở thành \"nút thắt cổ chai\" bóp nghẹt mọi nguồn lực tăng trưởng.",
 "url": "c-sherpa.html?p=le-danh-hoang",
-"img": "",
+"img": "C-Sherpa/_web/le-danh-hoang.jpg",
 "ini": "LH",
 "kw": "c-sherpa chuyen gia Đó là lý do suốt 20 năm đưa NutriNest từ startup non trẻ thành đế chế thực phẩm dinh dưỡng với 30.000 điểm bán trong nước & quốc tế, ông Lê Danh Hoàng chưa bao giờ ngừng học. Với ông, học không chỉ để lấp chỗ trống kiến thức, mà còn để ra quyết định chất lượng. Ông cho rằng khi doanh nghiệp lớn mạnh, giá trị của CEO không nằm ở việc nỗ lực làm nhiều hơn, mà là lựa chọn đúng hơn. Bởi phía sau bạn, hàng nghìn nhân sự đang chạy theo quyết định đó; nếu bạn sai, cả hệ thống sẽ tán loạn. Tại Talent Connect Plus, C-Sherpa Lê Danh Hoàng chia sẻ cùng mentee những bài học xương máu về quản trị dòng tiền, kỷ luật tư duy dài hạn và phương pháp mở rộng quy mô kinh doanh dựa trên nền tảng tri thức vững chắc."
 },
@@ -672,7 +672,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng sáng lập & Điều hành · Palexy",
 "desc": "Nói không với việc truyền cảm hứng bằng những cột mốc thành công, ông Thông Đỗ - Đồng sáng lập & Điều hành Palexy, gây ấn tượng bằng… sự thẳng thắn hiếm có về những lần THẤT BẠI.",
 "url": "c-sherpa.html?p=thong-do",
-"img": "",
+"img": "C-Sherpa/_web/thong-do.jpg",
 "ini": "TĐ",
 "kw": "c-sherpa chuyen gia Xuất thân là Tiến Sĩ ngành Khoa học Dữ liệu và nhiều năm làm nghiên cứu tại Mỹ, ông tự tin bước vào thương trường với niềm tin rằng công nghệ đủ tốt sẽ tự tìm được chỗ đứng. Nhưng thị trường thực tế không vận hành như phòng lab. Năm tháng đi sai hướng, liên tiếp các dự án đóng lại, những lần tăng tốc khi sản phẩm chưa sẵn sàng… - tất cả buộc anh phải nhìn lại mình trước khi nhìn ra ngoài. Từ đó hình thành một C-Sherpa Thông Đỗ rất khác: điềm tĩnh, sắc bén và thực tế hơn. Người sáng lập của Palexy hôm nay không chạy theo hào quang tăng trưởng, mà theo đuổi giá trị thật và sự phù hợp thật. Ở ông, thất bại không đơn thuần là vết xước. Đó là dữ liệu và dữ liệu thì luôn có thể giúp ta làm tốt hơn lần tới. Trong vai trò C-Sherpa tại Talent Connect Plus, ông mang đến tư duy quản trị đổi mới sáng tạo sắc bén, giúp các nhà sáng lập và quản lý công nghệ thu hẹp khoảng cách giữa lý thuyết và thương trường thực tế."
 },
@@ -683,7 +683,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng sáng lập & Điều hành · Couple TX",
 "desc": "Hơn một thập kỷ dẫn dắt Couple TX tăng trưởng liên tục, ông Thanh Trần từng đối diện với thử thách sinh tử khi đại dịch bùng nổ ngay thời điểm thương hiệu vừa đầu tư lớn cho chiến dịch tái định vị. Cú va đập ấy đã buộc ông phải tái cấu trúc toàn diện chuỗi bán lẻ thời trang sang mô hình số hóa hiện đại.",
 "url": "c-sherpa.html?p=thanh-tran",
-"img": "",
+"img": "C-Sherpa/_web/thanh-tran.jpg",
 "ini": "TT",
 "kw": "c-sherpa chuyen gia Bản lĩnh của ông Thanh thể hiện ở sự dũng cảm đập bỏ sự kiêu hãnh cũ kỹ, dám thừa nhận sai lầm và đưa ra những quyết định đau đớn như đóng 40% cửa hàng vật lý để tái thiết lập hệ thống đa kênh (Omnichannel). Ông đúc kết: Bản lĩnh của người dẫn đường không phải là không bao giờ vấp ngã, mà là biết buông bỏ hành lý nặng nề đúng lúc để cùng đội ngũ chinh phục đỉnh cao mới. Tại Talent Connect Plus, C-Sherpa Thanh Trần chia sẻ cùng mentee bản lĩnh chuyển đổi số thực chiến trong ngành bán lẻ, nghệ thuật tái cấu trúc tổ chức và tinh thần kiên cường vượt qua nghịch cảnh."
 },
@@ -716,7 +716,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Điều hành · OplaCRM",
 "desc": "Sau nhiều năm giữ vị trí chuyên gia giải pháp và lãnh đạo bán hàng B2B hàng đầu tại các tập đoàn công nghệ số 1 thế giới như Oracle và Salesforce, ông Nam Nguyễn quyết định từ bỏ vùng an toàn với mức đãi ngộ đáng mơ ước tại Singapore để sáng lập OplaCRM – giải pháp CRM chuyên sâu cho doanh nghiệp B2B.",
 "url": "c-sherpa.html?p=nam-nguyen",
-"img": "",
+"img": "C-Sherpa/_web/nam-nguyen.jpg",
 "ini": "NN",
 "kw": "c-sherpa chuyen gia Ông Nam theo đuổi triết lý: \"Khởi nghiệp an toàn nhất là đứng trên chính trải nghiệm sâu sắc của mình\". Quyết định \"đốt thuyền\" của ông không liều lĩnh mà được chuẩn bị có chiến lược suốt nhiều năm về cả năng lực, tài chính và tâm thế chấp nhận kịch bản thử thách nhất. Ông am hiểu tận gốc rễ vì sao các doanh nghiệp đầu tư triệu đô vào phần mềm nhưng vẫn thất bại ở khâu ứng dụng thực tế. Trong vai trò C-Sherpa tại Talent Connect Plus, ông trang bị cho mentee tư duy bán hàng B2B phức hợp, nghệ thuật làm chủ công nghệ quản trị khách hàng và phương pháp chuyển mình từ chuyên gia sang nhà sáng lập độc lập."
 },
@@ -738,7 +738,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Điều hành · GIVER Books",
 "desc": "Là tác giả của hàng loạt cuốn sách kinh doanh thực chiến bán chạy hàng đầu Việt Nam và là nhà sáng lập GIVER Books, ông Trần Thanh Phong đã đi qua hành trình khởi nghiệp đầy thăng trầm từ năm 21 tuổi, nếm trải hai lần phá sản trước khi tìm thấy con đường kinh doanh bền vững.",
 "url": "c-sherpa.html?p=tran-thanh-phong",
-"img": "",
+"img": "C-Sherpa/_web/tran-thanh-phong.jpg",
 "ini": "TP",
 "kw": "c-sherpa chuyen gia Sau những biến cố lớn, ông Phong đúc kết sức mạnh vô giá của \"sự tĩnh lặng trong tâm trí\": một nhà lãnh đạo xáo động sẽ không thể đưa ra quyết định minh triết. Ông vận hành doanh nghiệp dựa trên sự tự chủ, kỷ luật tinh gọn và sự tin cậy tuyệt đối, hướng đến một cuộc sống đủ đầy từ giá trị thực chất trao đi thay vì những tiêu chuẩn hào nhoáng bên ngoài. Trong vai trò C-Sherpa tại Talent Connect Plus, ông mang đến những bài học đắt giá về nghệ thuật khởi nghiệp tinh gọn, tư duy làm chủ dòng tiền cá nhân và doanh nghiệp, cùng năng lực duy trì tâm trí điềm tĩnh trước mọi sóng gió thương trường."
 },
@@ -749,7 +749,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng sáng lập & Tổng Giám đốc · Café Deutsch",
 "desc": "Bên cạnh sự nghiệp nghệ thuật đỉnh cao, ông Hồ Trung Dũng là một nhà giáo dục và doanh nhân tâm huyết, Đồng sáng lập và Tổng Giám đốc điều hành Café Deutsch – tổ chức đào tạo tiếng Đức và phát triển văn hóa uy tín suốt nhiều năm qua.",
 "url": "c-sherpa.html?p=ho-trung-dung",
-"img": "",
+"img": "C-Sherpa/_web/ho-trung-dung.jpg",
 "ini": "HD",
 "kw": "c-sherpa chuyen gia Ông Dũng chia sẻ một góc nhìn sâu sắc về năng lực lãnh đạo: người đứng đầu cần hội tụ cả hai yếu tố \"được thích\" và \"được phục\". Sự yêu mến đến từ khả năng lắng nghe chân thành và đồng hành cùng đội ngũ qua những điều dung dị; còn sự nể phục bắt nguồn từ chuyên môn vững vàng, sự chuẩn mực và tính kỷ luật. Ông tập trung kiến tạo một môi trường nơi mỗi thành viên đều cảm thấy được tôn trọng và hạnh phúc khi cống hiến. Tại Talent Connect Plus, C-Sherpa Hồ Trung Dũng mang đến bài học nghệ thuật cân bằng giữa tư duy quản trị bài bản và tâm hồn thấu cảm, giúp mentee làm chủ kỹ năng truyền cảm hứng và xây dựng văn hóa doanh nghiệp gắn kết."
 },
@@ -760,7 +760,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng sáng lập · Lemon Digital",
 "desc": "Là bộ đôi nhà sáng lập tài năng đưa Lemon Digital trở thành đối tác chiến lược toàn diện của nhiều sàn thương mại điện tử lớn trong khu vực, ông Tô Tuấn Tài và ông Nguyễn Đức Phát là hình mẫu tiêu biểu cho sức mạnh của sự đồng hành: \"Muốn đi nhanh hãy đi một mình, muốn đi xa hãy đi cùng nhau\".",
 "url": "c-sherpa.html?p=to-tuan-tai-nguyen-duc-phat",
-"img": "",
+"img": "C-Sherpa/_web/to-tuan-tai-nguyen-duc-phat.jpg",
 "ini": "TT & NP",
 "kw": "c-sherpa chuyen gia Cặp bài trùng này sở hữu sự bổ trợ hoàn hảo: một người nhạy bén với chiến lược tăng trưởng đột phá và mạo hiểm, một người sắc sảo trong việc chuẩn hóa quy trình và biến ý tưởng thành playbook thực thi kỷ luật. Giờ đây, họ đang tiên phong cùng các doanh nghiệp Việt giải bài toán \"Go Global\" trên các sàn thương mại điện tử xuyên biên giới. Đồng hành cùng Talent Connect Plus trong vai trò C-Sherpa, bộ đôi mang đến cho mentee cẩm nang thực chiến về phát triển thương mại số, nghệ thuật phối hợp đồng sáng lập và phương pháp mở rộng thị trường ra quốc tế."
 },
@@ -771,7 +771,7 @@ window.TCP_SEARCH = [
 "sub": "Tổng giám đốc · Guerlain",
 "desc": "Là nữ lãnh đạo bản lĩnh dẫn dắt thương hiệu mỹ phẩm và nước hoa xa xỉ Guerlain tại Việt Nam, bà Chi Nguyễn đã tạo nên những bước phát triển vượt bậc, đưa một thị trường vốn nhỏ bé trở thành điểm sáng tăng trưởng ấn tượng trong mắt tập đoàn mẹ quốc tế.",
 "url": "c-sherpa.html?p=chi-nguyen",
-"img": "",
+"img": "C-Sherpa/_web/chi-nguyen.jpg",
 "ini": "CN",
 "kw": "c-sherpa chuyen gia Bà Chi Nguyễn giữ vững nguyên tắc: \"Nghĩ khác nhưng làm giống người khác thì không bao giờ tạo ra sự khác biệt\". Bà tiếp cận thế giới xa xỉ bằng lăng kính tâm lý học hành vi sâu sắc, nâng tầm trải nghiệm của khách hàng vượt khỏi giá trị vật chất đơn thuần để trở thành những dấu ấn độc bản định danh phong cách sống tinh hoa. Trong vai trò C-Sherpa tại Talent Connect Plus, bà là người cố vấn độc bản về tư duy xây dựng thương hiệu cao cấp (Luxury Branding), nghệ thuật thấu hiểu khách hàng giới thượng lưu và bản lĩnh tiên phong khai phá những chuẩn mực mới."
 },
@@ -782,7 +782,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng sáng lập & Tổng Giám đốc · Tierra",
 "desc": "Bước vào ngành trang sức kim cương đầy rào cản với xuất phát điểm kinh nghiệm hạn chế, ông Hoàng Nguyễn đã dũng cảm đối diện với những rung lắc khốc liệt trong những năm đầu khởi nghiệp để cùng đồng đội dẫn dắt Tierra trở thành thương hiệu trang sức kim cương thiết kế riêng uy tín thu hút đông đảo giới trẻ.",
 "url": "c-sherpa.html?p=hoang-nguyen",
-"img": "",
+"img": "C-Sherpa/_web/hoang-nguyen.jpg",
 "ini": "HN",
 "kw": "c-sherpa chuyen gia Phong cách lãnh đạo của ông Hoàng gắn liền với tinh thần tỉnh thức (Mindfulness): dám nhìn thẳng vào sai lầm của bản thân, minh bạch trao đổi cùng đội ngũ và biến áp lực trách nhiệm thành động lực tái sinh. Với ông, tầm vóc của một CEO không được định nghĩa bằng số lần chiến thắng dễ dàng, mà bằng số lần dũng cảm đứng dậy sau những cú ngã để bảo vệ niềm tin của tập thể. Tại Talent Connect Plus, C-Sherpa Hoàng Nguyễn truyền cảm hứng về sự chân thật, bản lĩnh đối diện với khủng hoảng khởi nghiệp và nghệ thuật xây dựng trải nghiệm khách hàng vượt mong đợi."
 },
@@ -793,7 +793,7 @@ window.TCP_SEARCH = [
 "sub": "Giám đốc Điều hành · Blackstones",
 "desc": "Mong muốn tái định nghĩa dịch vụ tang lễ trọn gói cao cấp và văn minh tại Việt Nam, ông Tôn Quang Vũ cùng đội ngũ Blackstones đã bản lĩnh bước vào một ngành nghề nhiều định kiến xã hội để kiến tạo nên những chuẩn mực dịch vụ tận tâm và trang trọng nhất.",
 "url": "c-sherpa.html?p=ton-quang-vu",
-"img": "",
+"img": "C-Sherpa/_web/ton-quang-vu.jpg",
 "ini": "TV",
 "kw": "c-sherpa chuyen gia Với ông Vũ: \"Không có playbook có sẵn là cơ hội vàng để ta viết nên chuẩn mực mới\". Ông dám dũng cảm từ bỏ hướng đi ban đầu khi nhận thấy không phù hợp với DNA doanh nghiệp, sẵn sàng tái thiết chiến lược và thực thi quyết liệt bằng kỷ luật sắt. Mọi quy trình của ông đều được soi chiếu dưới câu hỏi cốt lõi: \"Điều này có mang lại sự an ủi và trải nghiệm tốt nhất cho gia đình khách hàng hay không?\". Đồng hành cùng Talent Connect Plus trong vai trò C-Sherpa, ông mang đến bài học sâu sắc về nghệ thuật khai phá thị trường chưa có tiền lệ, năng lực chuẩn hóa quy trình dịch vụ nhạy cảm và phong cách lãnh đạo thấu cảm vị nhân sinh."
 },
@@ -804,7 +804,7 @@ window.TCP_SEARCH = [
 "sub": "Đồng Sáng lập và Giám đốc Điều hành · Haravan",
 "desc": "\"Có những khách hàng, chúng tôi chủ động khuyên họ tìm nhà cung cấp khác lớn hơn.” Lời bộc bạch của C-Sherpa Huỳnh Lâm Hồ - Co-founder & CEO Haravan, khiến người nghe phải dừng lại vài giây.",
 "url": "c-sherpa.html?p=huynh-lam-ho",
-"img": "",
+"img": "C-Sherpa/_web/huynh-lam-ho.jpg",
 "ini": "HH",
 "kw": "c-sherpa chuyen gia Trong một thị trường mà ai cũng nỗ lực săn đón và giữ chân khách hàng, việc từ chối một thương vụ nghe thật lạ. Nhưng đó chính là giá trị liêm chính mà anh Hồ cùng đội ngũ kiên trì bảo vệ. Thay vì rướn người nhận tất cả để rồi bấp bênh, anh chọn nói thật vì hiểu rõ nguồn lực và giới hạn của doanh nghiệp giai đoạn đầu. Để duy trì sự liêm chính ấy suốt 12 năm, chỉ tử tế thôi là chưa đủ. Nó đòi hỏi độ \"lì\" bản lĩnh để không lay chuyển trước cái lợi ngắn hạn, và tư duy làm chủ mạnh mẽ để liên tục tự hỏi: điều này có thực sự tốt cho khách hàng, cho đội ngũ và cho tương lai doanh nghiệp hay không? Trong vai trò C-Sherpa tại Talent Connect Plus, ông Hồ là người cố vấn chiến lược công nghệ vững chắc, giúp mentee tôi luyện tính chính trực trong kinh doanh, tư duy hệ sinh thái nền tảng và phương pháp mở rộng quy mô doanh nghiệp công nghệ bền vững."
 },
@@ -815,7 +815,7 @@ window.TCP_SEARCH = [
 "sub": "Giám đốc điều hành · PMAX",
 "desc": "Sau 17 năm vững vàng ở phía Client với những tên tuổi như Baemin, YAN Media Group hay Sodexo…, C-Sherpa Nga Đào lại chọn rẽ sang agency - nơi tốc độ nhanh hơn, áp lực lớn hơn và cũng nhiều biến số hơn.",
 "url": "c-sherpa.html?p=nga-dao",
-"img": "",
+"img": "C-Sherpa/_web/nga-dao.jpg",
 "ini": "NĐ",
 "kw": "c-sherpa chuyen gia Quyết định lội ngược dòng này khiến nhiều người ngỡ ngàng, nhưng với chị, đó là hành động bắt buộc khi chứng kiến sự dịch chuyển ngày càng mạnh mẽ của ngành. Chị không ngồi chờ một thị trường hoàn hảo, chị chọn dấn thân ngay phút này để tạo ra giá trị thực tiễn cho nhiều doanh nghiệp hơn. Đó cũng là cách chị định nghĩa hai chữ TIÊN PHONG: Đi trước để mở đường, thử trước để người sau có thể đi xa hơn. Ở đó, mỗi bước tiến đều được dẫn dắt bởi sự chính trực, tư duy hệ thống và trách nhiệm với đội ngũ, khách hàng cũng như sự phát triển bền vững của doanh nghiệp. Tại Talent Connect Plus, C-Sherpa Nga Đào là người đồng hành truyền thụ tư duy tiếp thị hiệu suất cao, kỹ năng gắn kết giữa chiến lược thương hiệu và chỉ số tài chính, cùng nghệ thuật chuyển đổi bản thân linh hoạt trong sự nghiệp."
 },
@@ -837,7 +837,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Điều hành · Jamu Mommy Center",
 "desc": "Xuất thân từ vị trí quản trị thương hiệu với gần 10 năm kinh nghiệm tại các tập đoàn FMCG, bà Đỗ Thị Thanh Ái đã ứng dụng nền tảng quản trị bài bản đó để sáng lập và phát triển Jamu Mommy Center – hệ thống spa y khoa chăm sóc mẹ và bé.",
 "url": "c-sherpa.html?p=ai-jamu",
-"img": "",
+"img": "C-Sherpa/_web/ai-jamu.jpg",
 "ini": "ÁJ",
 "kw": "c-sherpa chuyen gia Bà Ái mang đến một cách tiếp cận khởi nghiệp tỉnh táo và khoa học: \"Không lãng mạn hóa thất bại; hãy chuẩn bị đủ kỹ trước khi bước đi\". Ngay cả khi bắt đầu từ một nỗi đau cá nhân, bà không vội vã mà tiến hành nghiên cứu thị trường, kiểm chứng giải pháp y khoa và xây dựng quy trình dịch vụ khắt khe để giảm thiểu tối đa các sai lầm không đáng có. Tại Talent Connect Plus, C-Sherpa Thanh Ái đồng hành giúp các nhà quản trị chuyển hóa chuyên môn thành mô hình kinh doanh có lợi nhuận bền vững, làm chủ kỹ năng nghiên cứu thị trường thực tế và xây dựng tiêu chuẩn dịch vụ chuẩn mực."
 },
@@ -848,7 +848,7 @@ window.TCP_SEARCH = [
 "sub": "Executive Board · Vietnam Marketing Association",
 "desc": "Bà Đinh Mộng Kha là chuyên gia về chiến lược tăng trưởng, quản trị doanh nghiệp và chuyển đổi kinh doanh, với hơn 13 năm kinh nghiệm trong lĩnh vực công nghệ, tiếp thị và quản trị điều hành. Cô từng đảm nhiệm vị trí Tổng Giám đốc điều hành và Thành viên HĐQT tại nhiều doanh nghiệp công nghệ có vốn đầu tư nước ngoài, trực tiếp dẫn dắt chiến lược phát triển, quản trị hoạt động kinh doanh, xây dựng hệ sinh thái đối tác và triển khai các sáng kiến đổi mới mô hình kinh doanh phục vụ hàng nghìn thương hiệu trong và ngoài nước.",
 "url": "c-sherpa.html?p=dinh-mong-kha",
-"img": "",
+"img": "C-Sherpa/_web/dinh-mong-kha.jpg",
 "ini": "ĐK",
 "kw": "c-sherpa chuyen gia Song song với hoạt động kinh doanh và tư vấn, bà tham gia thỉnh giảng và chuyên gia đào tạo tại nhiều cơ sở giáo dục và tổ chức đào tạo, cũng như viết sách về công nghệ tiếp thị (MarTech) . Đồng hành cùng Talent Connect Plus trong vai trò C-Sherpa, bà mang đến cho mentee tư duy chuyển đổi số thực chất, kỹ năng xây dựng năng lực cốt lõi cho doanh nghiệp công nghệ và kinh nghiệm quản trị hậu M&A quốc tế."
 },
@@ -859,7 +859,7 @@ window.TCP_SEARCH = [
 "sub": "Sáng lập & Tổng Giám đốc · GEEK Up",
 "desc": "Với C-Sherpa Lê Hồng Hải Nhân – Nhà Sáng lập và Điều hành GEEK Up, làm công nghệ chỉ là điểm bắt đầu.",
 "url": "c-sherpa.html?p=hai-nhan",
-"img": "",
+"img": "C-Sherpa/_web/hai-nhan.jpg",
 "ini": "HN",
 "kw": "c-sherpa chuyen gia Không đóng khung mình trong vai trò kỹ thuật, ông Nhân chủ động học ngôn ngữ kinh doanh, trực tiếp làm bán hàng và dũng cảm đối diện với những xúc cảm tiêu cực sau thất bại để tự tái thiết chính mình. Triết lý của ông gói gọn trong việc \"Xây dựng doanh nghiệp bằng cách liên tục xây lại con người mình\", lấy sự thấu cảm và năng lực thấu hiểu nỗi đau khách hàng làm nền tảng phát triển sản phẩm công nghệ có giá trị. Trong vai trò C-Sherpa tại Talent Connect Plus, ông là người đồng hành truyền cảm hứng cho các kỹ sư và nhà quản lý công nghệ, giúp họ khai mở tư duy kinh doanh toàn diện và làm chủ nghệ thuật lãnh đạo bằng trí tuệ cảm xúc."
 },
@@ -870,7 +870,7 @@ window.TCP_SEARCH = [
 "sub": "Solopreneur",
 "desc": "Là tác giả của nhiều đầu sách kinh doanh - kỹ năng uy tín và là một trong những chuyên gia góp phần thúc đẩy phát triển phong trào Solopreneur tại Việt Nam, bà Linh Phan đã truyền cảm hứng và đào tạo hơn 25.000 chuyên gia, tác giả và người làm nghề độc lập (Solo Expert) tự tin đóng gói chuyên môn để kinh doanh dịch vụ và tri thức của chính mình.",
 "url": "c-sherpa.html?p=linh-phan",
-"img": "",
+"img": "C-Sherpa/_web/linh-phan.jpg",
 "ini": "LP",
 "kw": "c-sherpa chuyen gia Bà Linh theo đuổi triết lý \"Life-First Business\" – xây dựng sự nghiệp để phục vụ cuộc sống mình mong muốn thay vì để công việc cuốn trôi cuộc đời. Bà khẳng định làm việc độc lập không đồng nghĩa với đơn độc; sức mạnh của người làm solo nằm ở tính kỷ luật tự thân, năng lực quản trị năng lượng bền bỉ và nghệ thuật kết nối các mắt xích hợp tác linh hoạt trong hệ sinh thái. Tại Talent Connect Plus, C-Sherpa Linh Phan mang đến góc nhìn cố vấn độc bản về chiến lược đóng gói chuyên môn thành tài sản sinh lời, xây dựng thương hiệu cá nhân uy tín và kiến tạo con đường sự nghiệp tự chủ bền vững."
 },
