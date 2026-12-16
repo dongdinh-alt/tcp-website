@@ -626,7 +626,7 @@ img{display:block;max-width:100%}
 .impact-row.bare .impact-stat + .impact-stat{border-left:1px solid var(--hairline-inverse)}
 .impact-row.bare .uc-icon{display:none}
 .impact-row.bare .stat-num{color:#fff}
-.impact-row.bare .stat-num i{color:var(--secondary)}
+.impact-row.bare .stat-num i{color:#fff}
 .impact-row.bare .stat-label{color:var(--ink-inverse-soft);font-weight:600}
 
 /* ── ENTERPRISE / BOOK ── */
