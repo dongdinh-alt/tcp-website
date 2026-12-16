@@ -650,7 +650,8 @@ img{display:block;max-width:100%}
 .book-copy .tint{transition:color .9s var(--ease)}
 .book-copy .tint-b{transition-delay:.45s}
 .book-copy.lit .tint-a{color:var(--primary)}
-.book-copy.lit .tint-b,.book-copy.lit .solo .tint{color:var(--secondary)}   /* .solo: both lines in orange */
+.book-copy.lit .tint-b{color:var(--secondary)}
+.book-copy.lit .solo .tint{color:var(--primary)}   /* .solo (homepage): both lines in Primary */
 .book-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .book-badge{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:var(--r-full);background:rgba(242,85,44,.1);font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1;text-transform:uppercase;color:var(--secondary)}
 .book-badge.sold{background:#fff;letter-spacing:0;text-transform:none;font-size:13px;font-weight:500;color:var(--ink-muted)}
@@ -710,6 +711,7 @@ img{display:block;max-width:100%}
 /* contact: social proof and compact contact chips on the left; form with a header on the right */
 /* the copy stays in view while the taller form scrolls past */
 #ket-noi{overflow:clip}   /* overflow:hidden would stop sticky; clip still crops the pattern */
+#ket-noi.sheet{background:var(--primary)}   /* every contact-form section sits on solid Primary, not the Twilight gradient */
 .contact-copy{position:sticky;top:112px;align-self:start}
 .field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}   /* two short fields per row keeps the form shorter */
 .contact-copy .lead{margin-bottom:28px;max-width:400px;text-wrap:balance}

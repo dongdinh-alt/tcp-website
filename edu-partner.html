@@ -89,7 +89,7 @@
 .crumbs a:hover{color:var(--primary)}
 .crumbs [aria-current]{color:var(--ink);font-weight:600}
 .tr-hero{height:clamp(500px,40vw,640px);padding:0;margin-top:0;overflow:hidden;background:#000;display:flex;align-items:center}   /* same frame as the homepage hero: photo edge to edge, copy on a Primary gradient */
-.tr-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tr-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}   /* keeps the students on the bus top deck below the nav pill */
 .tr-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,64,.96) 0%,rgba(31,31,109,.9) 28%,rgba(31,31,109,.5) 40%,rgba(31,31,109,0) 50%)}   /* homepage hero overlay: Primary Deep at the left edge, clear by the middle */
 .tr-hero-copy{position:relative;z-index:2;width:100%;padding-top:72px}
 .tr-hero-card{position:relative;z-index:1;width:600px;max-width:100%}   /* 600 so "Đồng hành tăng trưởng." holds one line at Display 48 */
@@ -236,8 +236,7 @@
 /* partner logos: styleguide logo strip - grayscale in Ink Subtle tone, evenly spaced; colour on hover (as the site marquee) */
 .ep-logos-sheet .logos-title{text-align:center;margin-bottom:44px}
 .logo-strip.ep-logos{display:flex;flex-wrap:wrap;max-width:1000px;margin:0 auto;justify-content:space-between;gap:40px 64px;align-items:center}
-.ep-logos img{height:calc(var(--h) * 1.2);width:auto;filter:grayscale(1);opacity:.5;transition:filter var(--dur-base),opacity var(--dur-base)}
-.ep-logos img:hover{filter:none;opacity:1}
+.ep-logos img{height:calc(var(--h) * 1.2);width:auto}   /* partner logos in full colour */
 /* 4 pillars: Consulting difference cards in a 4-up grid */
 .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .ep-pillars .cs-diff{padding:20px;gap:16px}   /* styleguide content card: 20px padding, 16px between items */
@@ -334,13 +333,9 @@
 /* intro slideshow: one photo per title phrase; cross-fade with a slow settle-in zoom */
 .ep-intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 4s ease-out}
 .ep-intro-photo.is-on{opacity:1;transform:none}
-.ep-dots{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-full);background:rgba(13,15,21,.35);backdrop-filter:blur(8px)}
-.ep-dots button{width:8px;height:8px;padding:0;border:0;border-radius:var(--r-full);background:rgba(255,255,255,.5);cursor:pointer;transition:width .4s var(--ease),background var(--dur-base)}
-.ep-dots button.is-on{width:24px;background:#fff}
-.ep-dots button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ep-intro-title .ep-phrase{display:block;color:var(--ink);cursor:pointer;transition:color .4s}
 .ep-intro-title .ep-phrase.is-on,.ep-intro-title .ep-phrase:hover{color:var(--secondary)}   /* the phrase on show (or under the pointer) turns Secondary orange */
-.ep-logos img{transition:filter var(--dur-base),opacity var(--dur-base),transform var(--dur-base) var(--ease)}
+.ep-logos img{transition:transform var(--dur-base) var(--ease)}
 .ep-logos img:hover{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){
   .ep-intro-photo{transition:opacity var(--dur-base);transform:none}
@@ -593,7 +588,7 @@
 </header>
 <main id="main">
 <section class="sheet tr-hero" id="top-edupartner">
-  <img class="tr-hero-bg" src="Courses/_web/gallery/dmc-02674.jpg" alt="" aria-hidden="true">
+  <img class="tr-hero-bg" src="Courses/_web/gallery/wsu-graduation-bus.jpg" alt="" aria-hidden="true">
   <div class="wrap tr-hero-copy">
       <div class="tr-hero-card">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="homepage-option-2.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">EduPartner</span></nav>
@@ -612,7 +607,7 @@
       </div>
       <div class="ep-intro-ctas"><a class="btn btn-primary btn-md" href="#tru-cot">Khám phá giải pháp</a><a class="btn btn-secondary btn-md" href="#ket-noi">Trở thành đối tác</a></div>
     </div>
-    <div class="ep-intro-visual reveal" id="intro-slides"><img class="ep-intro-photo is-on" src="Courses/_web/gallery/dmc-02866.jpg" alt="" loading="lazy"><img class="ep-intro-photo" src="Courses/_web/gallery/dmc-03057.jpg" alt="" loading="lazy"><img class="ep-intro-photo" src="Courses/_web/leadership.jpg" alt="" loading="lazy"><div class="ep-dots"><button type="button" class="is-on" aria-label="Thương hiệu mạnh"></button><button type="button" aria-label="Tuyển sinh bền vững"></button><button type="button" aria-label="Quản trị vững vàng"></button></div></div>
+    <div class="ep-intro-visual reveal" id="intro-slides"><img class="ep-intro-photo is-on" src="Courses/_web/gallery/ags-talk.jpg" width="1600" height="1600" alt="Diễn giả chia sẻ tại hội thảo phụ huynh của Nam Úc Scotch AGS" loading="lazy"></div>
   </div>
 </section>
 
@@ -635,7 +630,7 @@
 
 <section class="sheet white cs-quote ep-bridge" id="cau-noi">
   <div class="wrap">
-    <div class="ep-banner reveal"><img src="Courses/_web/gallery/dmc-02758.jpg" alt="" loading="lazy"></div>
+    <div class="ep-banner reveal"><img src="Courses/_web/gallery/ags-christmas-show.jpg" width="1600" height="1066" alt="Học sinh Nam Úc Scotch AGS biểu diễn chương trình Giáng sinh" loading="lazy"></div>
     <div class="ep-bridge-grid">
       <figure class="tpl-bigquote reveal"><span class="cs-q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5.2C4 8.6 6.2 5.8 10 5v2.6c-2 .6-3 2-3.1 4.2H10V18H4zm10 0v-5.2c0-4.2 2.2-7 6-7.8v2.6c-2 .6-3 2-3.1 4.2H20V18h-6z"/></svg></span><blockquote>Từ giảng đường đến cơ hội nghề nghiệp thực tế</blockquote><span class="cs-q-rule" aria-hidden="true"></span></figure>
       <div class="ep-split-copy reveal">
@@ -652,7 +647,7 @@
 <section class="sheet indigo cs-quote ep-studio" id="creative-studio">
   <div class="wrap">
     <figure class="tpl-bigquote reveal"><span class="cs-q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5.2C4 8.6 6.2 5.8 10 5v2.6c-2 .6-3 2-3.1 4.2H10V18H4zm10 0v-5.2c0-4.2 2.2-7 6-7.8v2.6c-2 .6-3 2-3.1 4.2H20V18h-6z"/></svg></span><blockquote>Chuyển hóa mọi ý tưởng giáo dục thành những câu chuyện giá trị.</blockquote><span class="cs-q-rule" aria-hidden="true"></span></figure>
-    <div class="grid-3 card-grid sol-grid ep-cards"><article class="card reveal"><div class="img"><img src="Courses/_web/gallery/dmc-03147.jpg" alt="" loading="lazy"></div><h3>Sản xuất nội dung</h3><p>Phát triển nội dung phục vụ hoạt động truyền thông và các mục tiêu giáo dục.</p></article><article class="card reveal"><div class="img"><img src="Courses/_web/gallery/dmc-02831.jpg" alt="" loading="lazy"></div><h3>Phát triển tài nguyên học tập</h3><p>Xây dựng các tài liệu và tài nguyên hỗ trợ trải nghiệm học tập.</p></article><article class="card reveal"><div class="img"><img src="Courses/_web/gallery/dmc-03217.jpg" alt="" loading="lazy"></div><h3>Kể chuyện thương hiệu</h3><p>Truyền tải giá trị, bản sắc và câu chuyện thương hiệu giáo dục một cách nhất quán.</p></article></div>
+    <div class="grid-3 card-grid sol-grid ep-cards"><article class="card reveal"><div class="img"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><h3>Sản xuất nội dung</h3><p>Phát triển nội dung phục vụ hoạt động truyền thông và các mục tiêu giáo dục.</p></article><article class="card reveal"><div class="img"><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><h3>Phát triển tài nguyên học tập</h3><p>Xây dựng các tài liệu và tài nguyên hỗ trợ trải nghiệm học tập.</p></article><article class="card reveal"><div class="img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=840&q=75&auto=format&fit=crop" alt="" loading="lazy"></div><h3>Kể chuyện thương hiệu</h3><p>Truyền tải giá trị, bản sắc và câu chuyện thương hiệu giáo dục một cách nhất quán.</p></article></div>
   </div>
 </section>
 
@@ -1041,14 +1036,13 @@
     if (still) { jSec.classList.add('static'); setStep(at.length - 1); }
   }
 
-  // intro: three title phrases drive a three-photo slideshow; auto every 3s while on screen, paused under the pointer
+  // intro: one still photo; the three title phrases take turns in Secondary orange every 3s while on screen, paused under the pointer
   const iv = document.getElementById('intro-slides');
-  if (iv) {
-    const imgs = [...iv.querySelectorAll('.ep-intro-photo')], dots = [...iv.querySelectorAll('.ep-dots button')], phr = [...document.querySelectorAll('.ep-phrase')];
+  const phr = [...document.querySelectorAll('.ep-phrase')];
+  if (iv && phr.length) {
     let ii = 0, iT, iSeen = false, iHover = false;
-    const iShow = i => { ii = (i + imgs.length) % imgs.length; [imgs, dots, phr].forEach(l => l.forEach((el, k) => el.classList.toggle('is-on', k === ii))); dots.forEach((d, k) => d.setAttribute('aria-current', k === ii)); iRun(); };
+    const iShow = i => { ii = (i + phr.length) % phr.length; phr.forEach((el, k) => el.classList.toggle('is-on', k === ii)); iRun(); };
     const iRun = () => { clearTimeout(iT); if (still || !iSeen || iHover) return; iT = setTimeout(() => iShow(ii + 1), 3000); };
-    dots.forEach((d, i) => d.addEventListener('click', () => iShow(i)));
     phr.forEach((el, i) => { el.addEventListener('mouseenter', () => iShow(i)); el.addEventListener('click', () => iShow(i)); });
     const grid = iv.closest('.ep-intro-grid');
     grid.addEventListener('mouseenter', () => { iHover = true; clearTimeout(iT); });
