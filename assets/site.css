@@ -609,8 +609,8 @@ img{display:block;max-width:100%}
 .uc-grid .use-case{max-width:none}
 .uc-grid .uc-title{font-size:24px;line-height:30px;letter-spacing:-.3px}
 .uc-grid .btn-text{margin-top:auto;font-size:17px}
-/* Impact stat row: 5 cells, hairline gaps so any wrap keeps clean dividers */
-.impact .impact-row{margin-top:48px;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--hairline);border-color:var(--hairline);box-shadow:var(--shadow-card)}
+/* Impact stat row: 4 cells, hairline gaps so any wrap keeps clean dividers */
+.impact .impact-row{margin-top:48px;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--hairline);border-color:var(--hairline);box-shadow:var(--shadow-card)}
 .impact-stat{background:#fff;padding:28px 24px}
 .impact-stat + .impact-stat{border-left:0}
 .impact-stat .stat-num{font-variant-numeric:tabular-nums}
@@ -622,7 +622,7 @@ img{display:block;max-width:100%}
 .impact-row.bare .uc-icon{display:none}
 .impact-row.bare .stat-num{color:#fff}
 .impact-row.bare .stat-num i{color:var(--secondary)}
-.impact-row.bare .stat-label{color:var(--ink-inverse-soft)}
+.impact-row.bare .stat-label{color:var(--ink-inverse-soft);font-weight:600}
 
 /* ── ENTERPRISE / BOOK ── */
 .feature-list{list-style:none;display:flex;flex-direction:column;gap:28px;margin-top:-16px}
@@ -645,7 +645,7 @@ img{display:block;max-width:100%}
 .book-copy .tint{transition:color .9s var(--ease)}
 .book-copy .tint-b{transition-delay:.45s}
 .book-copy.lit .tint-a{color:var(--primary)}
-.book-copy.lit .tint-b{color:var(--secondary)}
+.book-copy.lit .tint-b,.book-copy.lit .solo .tint{color:var(--secondary)}   /* .solo: both lines in orange */
 .book-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .book-badge{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:var(--r-full);background:rgba(242,85,44,.1);font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1;text-transform:uppercase;color:var(--secondary)}
 .book-badge.sold{background:#fff;letter-spacing:0;text-transform:none;font-size:13px;font-weight:500;color:var(--ink-muted)}
@@ -774,11 +774,6 @@ img{display:block;max-width:100%}
   .hero-stats .stat-num{font-size:28px;line-height:33px}
 }
 @media(max-width:1199px){
-  .impact .impact-row{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .impact-stat{grid-column:span 2}
-  .impact-stat:nth-child(n+4){grid-column:span 3}
-  .impact-row.bare{row-gap:32px}
-  .impact-row.bare .impact-stat:nth-child(4){border-left:0}
   .nav-lang{display:none}
   .nav .nav-row{margin-left:16px;margin-right:16px;padding:0 6px 0 16px}   /* the pill keeps a 16px gap from the screen edges */
   .nav-link{padding:7px 7px;font-size:15px}
@@ -889,7 +884,6 @@ img{display:block;max-width:100%}
   .impact-stat,.impact-stat:nth-child(n+4){grid-column:auto;padding:20px 16px}
   .impact-row.bare{row-gap:32px}
   .impact-row.bare .impact-stat,.impact-row.bare .impact-stat + .impact-stat{padding:0 12px;border-left:0}
-  .impact-stat:last-child{grid-column:1/-1}
   .impact-stat .stat-num{font-size:34px;line-height:37px;letter-spacing:-0.85px}
   .wrap{padding:0 16px}
   .sheet{--pad:48px}
